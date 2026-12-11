@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
 import { api, errorMessage } from '../lib/api';
+import { AuroraBackground } from '../components/fx';
 import { HostHeader, StatusChip, Spinner, Toast, ConfirmModal, Toggle, FullPageSpinner } from '../components/ui';
-import { QUESTION_TYPES, cx } from '../lib/utils';
+import { QUESTION_TYPES, cx, gradientOf } from '../lib/utils';
 
 const LETTERS = 'abcdefgh';
 const blankQuestion = (type = 'mcq') => ({
@@ -118,7 +120,8 @@ export default function Builder() {
   const preview = questions.find((q) => q.id === previewId) || questions[0];
 
   return (
-    <div className="min-h-screen">
+    <div className="relative min-h-screen">
+      <AuroraBackground intensity={0.4} />
       <HostHeader>
         <Link to="/dashboard" className="hidden text-sm font-semibold text-slate-500 hover:text-primary sm:inline">← Dashboard</Link>
       </HostHeader>
@@ -140,9 +143,15 @@ export default function Builder() {
           />
 
           <ol className="mt-6 space-y-3">
+            <AnimatePresence initial={false}>
             {questions.map((q, i) => (
-              <li
+              <motion.li
                 key={q.id}
+                layout
+                initial={{ opacity: 0, y: 20, scale: 0.97 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, x: -80, scale: 0.9 }}
+                transition={{ type: 'spring', stiffness: 260, damping: 24 }}
                 draggable={!readOnly && editing !== q.id}
                 onDragStart={() => (dragFrom.current = i)}
                 onDragOver={(e) => {
@@ -165,7 +174,7 @@ export default function Builder() {
                     onClick={() => setPreviewId(q.id)}
                   >
                     {!readOnly && <span className="cursor-grab select-none text-slate-300" title="Drag to reorder" aria-hidden="true">⠿</span>}
-                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-primary-soft font-data font-extrabold text-primary-dark">{i + 1}</span>
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl font-data font-extrabold text-white shadow-md" style={{ backgroundImage: gradientOf(i) }}>{i + 1}</span>
                     <div className="min-w-0 flex-1">
                       <p className="truncate font-semibold">{q.text}</p>
                       <p className="text-xs font-medium text-slate-500">
@@ -187,28 +196,35 @@ export default function Builder() {
                     )}
                   </div>
                 )}
-              </li>
+              </motion.li>
             ))}
+            </AnimatePresence>
           </ol>
 
           {!readOnly &&
             (editing === 'new' ? (
-              <div className="mt-3">
+              <motion.div className="mt-3" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
                 <QuestionEditor sessionId={id} onCancel={questions.length ? () => setEditing(null) : null} onSaved={(q) => onSaved(q, true)} />
-              </div>
+              </motion.div>
             ) : (
-              <button className="mt-3 w-full rounded-2xl border-2 border-dashed border-slate-300 py-5 font-semibold text-slate-500 transition hover:border-primary hover:text-primary" onClick={() => setEditing('new')}>
-                ＋ Add question
-              </button>
+              <motion.button
+                whileHover={{ scale: 1.01, y: -2 }}
+                whileTap={{ scale: 0.98 }}
+                className="group mt-3 flex w-full items-center justify-center gap-3 rounded-3xl border-2 border-dashed border-violet-300 bg-white/50 py-6 font-bold text-violet-500 backdrop-blur transition hover:border-fuchsia-400 hover:bg-white hover:text-fuchsia-600"
+                onClick={() => setEditing('new')}
+              >
+                <span className="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-violet-500 to-pink-500 text-xl text-white shadow-md transition group-hover:rotate-90">＋</span>
+                Add question
+              </motion.button>
             ))}
         </section>
 
         <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
           <div className="card p-5">
             {session.status === 'draft' && (
-              <button className="btn btn-primary w-full text-lg" onClick={goLive} disabled={starting || questions.length === 0}>
-                {starting ? <Spinner className="h-5 w-5" /> : '▶'} Go live
-              </button>
+              <motion.button animate={questions.length ? { scale: [1, 1.03, 1] } : {}} transition={{ duration: 1.8, repeat: Infinity }} className="btn btn-primary w-full py-3.5 text-lg" onClick={goLive} disabled={starting || questions.length === 0}>
+                {starting ? <Spinner className="h-5 w-5" /> : '🚀'} Go live
+              </motion.button>
             )}
             {session.status === 'live' && <Link to={`/sessions/${id}/present`} className="btn btn-primary w-full text-lg">▶ Open presenter</Link>}
             {session.status === 'ended' && <Link to={`/sessions/${id}/summary`} className="btn btn-primary w-full">View summary</Link>}
@@ -288,20 +304,23 @@ function QuestionEditor({ sessionId, initial, onSaved, onCancel }) {
   };
 
   return (
-    <form onSubmit={save} className="card border-primary/40 p-5 ring-4 ring-primary/10">
+    <form onSubmit={save} className="card gradient-border p-6 shadow-2xl shadow-violet-500/10">
       <p className="label">Question type</p>
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
         {Object.entries(QUESTION_TYPES).map(([type, t]) => (
-          <button
+          <motion.button
             type="button"
             key={type}
+            whileHover={{ y: -3 }}
+            whileTap={{ scale: 0.95 }}
             onClick={() => setType(type)}
-            className={cx('rounded-xl border p-3 text-left transition', q.type === type ? 'border-primary bg-primary-soft/60' : 'border-slate-200 hover:border-primary/50')}
+            className={cx('relative overflow-hidden rounded-2xl border p-3 text-left transition-colors', q.type === type ? 'border-transparent text-white' : 'border-violet-100 bg-white hover:border-primary/50')}
             aria-pressed={q.type === type}
           >
-            <span className="text-lg">{t.icon}</span>
-            <span className="block text-sm font-bold">{t.short}</span>
-          </button>
+            {q.type === type && <motion.span layoutId="type-pick" className="absolute inset-0 bg-gradient-to-br from-violet-600 to-fuchsia-500" transition={{ type: 'spring', stiffness: 400, damping: 30 }} />}
+            <span className="relative text-lg">{t.icon}</span>
+            <span className="relative block text-sm font-bold">{t.short}</span>
+          </motion.button>
         ))}
       </div>
       <p className="mt-1 text-xs text-slate-500">{QUESTION_TYPES[q.type].hint}</p>
@@ -368,17 +387,29 @@ function QuestionEditor({ sessionId, initial, onSaved, onCancel }) {
 
 function PhonePreview({ question }) {
   return (
-    <div className="mx-auto w-64 rounded-[2.2rem] border-[10px] border-ink bg-surface p-4 shadow-xl">
-      <div className="mx-auto mb-4 h-1.5 w-16 rounded-full bg-slate-300" />
-      <p className="text-sm font-bold">{question.text}</p>
-      <div className="mt-3 space-y-2">
-        {(question.type === 'mcq' || question.type === 'multi') &&
-          question.options.map((o) => <div key={o.id} className="rounded-xl border-2 border-slate-200 bg-white px-3 py-2 text-xs font-semibold">{o.label}</div>)}
-        {question.type === 'rating' && <div className="flex justify-between text-2xl text-accent">{'★★★★★'.split('').map((s, i) => <span key={i}>{s}</span>)}</div>}
-        {(question.type === 'cloud' || question.type === 'open') && (
-          <div className="rounded-xl border-2 border-slate-200 bg-white px-3 py-6 text-xs text-slate-400">{question.type === 'cloud' ? 'Type a word…' : 'Type your answer…'}</div>
-        )}
-        <div className="rounded-xl bg-primary py-2 text-center text-xs font-bold text-white">Submit</div>
+    <div className="relative mx-auto w-64 animate-float">
+      <div className="absolute -inset-6 -z-10 rounded-full bg-gradient-to-br from-violet-400/40 to-pink-400/40 blur-2xl" />
+      <div className="rounded-[2.4rem] border-[10px] border-night bg-surface p-4 shadow-2xl shadow-violet-900/30">
+        <div className="mx-auto mb-4 h-1.5 w-16 rounded-full bg-slate-300" />
+        <AnimatePresence mode="wait">
+          <motion.div key={question.id + question.text} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }}>
+            <p className="text-sm font-extrabold">{question.text}</p>
+            <div className="mt-3 space-y-2">
+              {(question.type === 'mcq' || question.type === 'multi') &&
+                question.options.map((o, i) => (
+                  <motion.div key={o.id} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.06 }} className="flex items-center gap-2 rounded-xl border-2 border-violet-100 bg-white px-2 py-1.5 text-xs font-bold">
+                    <span className="grid h-5 w-5 place-items-center rounded-md text-[10px] text-white" style={{ backgroundImage: gradientOf(i) }}>{String.fromCharCode(65 + i)}</span>
+                    {o.label}
+                  </motion.div>
+                ))}
+              {question.type === 'rating' && <div className="flex justify-between text-2xl text-amber-400">{'★★★★★'.split('').map((s, i) => <motion.span key={i} animate={{ scale: [1, 1.25, 1] }} transition={{ duration: 1.5, repeat: Infinity, delay: i * 0.15 }}>{s}</motion.span>)}</div>}
+              {(question.type === 'cloud' || question.type === 'open') && (
+                <div className="rounded-xl border-2 border-violet-100 bg-white px-3 py-6 text-xs text-slate-400">{question.type === 'cloud' ? 'Type a word…' : 'Type your answer…'}</div>
+              )}
+              <div className="rounded-xl bg-gradient-to-r from-violet-600 to-pink-500 py-2 text-center text-xs font-bold text-white">Submit ✨</div>
+            </div>
+          </motion.div>
+        </AnimatePresence>
       </div>
     </div>
   );

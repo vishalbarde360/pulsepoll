@@ -57,4 +57,20 @@ export function formatDate(d) {
 
 export const cx = (...classes) => classes.filter(Boolean).join(' ');
 
-export const OPTION_COLORS = ['#0D9488', '#0891B2', '#6366F1', '#EC4899', '#F59E0B', '#84CC16', '#EF4444', '#8B5CF6'];
+export const OPTION_COLORS = ['#7C3AED', '#EC4899', '#06B6D4', '#F59E0B', '#22C55E', '#F43F5E', '#6366F1', '#14B8A6'];
+
+// Gradient pairs used for bars, option buttons and avatars.
+export const OPTION_GRADIENTS = [
+  ['#8B5CF6', '#6D28D9'],
+  ['#F472B6', '#DB2777'],
+  ['#22D3EE', '#0891B2'],
+  ['#FBBF24', '#F97316'],
+  ['#4ADE80', '#16A34A'],
+  ['#FB7185', '#E11D48'],
+  ['#818CF8', '#4F46E5'],
+  ['#2DD4BF', '#0D9488'],
+];
+export const gradientOf = (i) => {
+  const [a, b] = OPTION_GRADIENTS[i % OPTION_GRADIENTS.length];
+  return `linear-gradient(135deg, ${a}, ${b})`;
+};
