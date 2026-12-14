@@ -16,7 +16,7 @@ export function Logo({ className = '', to = '/', light = false }) {
           <motion.path
             d="M8 34h10l5-12 8 22 6-14 3 4h16"
             fill="none"
-            stroke="#205C3C"
+            stroke="#6E8456"
             strokeWidth="5.5"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -81,7 +81,7 @@ export function StatusChip({ status, dark = false }) {
       animate={{ scale: 1, opacity: 1 }}
       className={cx('chip', (dark && darkStyles[status]) || STATUS[status] || STATUS.draft)}
     >
-      {(status === 'live' || status === 'open') && <LiveDot tone="cream" className="!h-1.5 !w-1.5" />}
+      {(status === 'live' || status === 'open') && <LiveDot tone="ink" className="!h-1.5 !w-1.5" />}
       {status}
     </motion.span>
   );

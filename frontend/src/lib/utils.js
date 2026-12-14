@@ -61,13 +61,13 @@ export const cx = (...classes) => classes.filter(Boolean).join(' ');
 export const PALETTE = {
   ink: '#181B17',
   inkSoft: '#5F665C',
-  sage: '#4F9572',
-  sageDeep: '#205C3C',
-  sageLight: '#ADD1BC',
+  sage: '#A3B888',
+  sageDeep: '#6E8456',
+  sageLight: '#D2DFC0',
   cream: '#F5F2EA',
 };
-export const OPTION_COLORS = ['#181B17', '#4F9572', '#5F665C', '#205C3C', '#A9AFA6', '#ADD1BC', '#343933', '#7FB597'];
-export const OPTION_COLORS_DARK = ['#4F9572', '#F5F2EA', '#205C3C', '#ADD1BC', '#A9AFA6', '#7FB597', '#7F877C', '#D6E8DD'];
+export const OPTION_COLORS = ['#181B17', '#A3B888', '#5F665C', '#6E8456', '#A9AFA6', '#D2DFC0', '#343933', '#BACC9F'];
+export const OPTION_COLORS_DARK = ['#A3B888', '#F5F2EA', '#6E8456', '#D2DFC0', '#A9AFA6', '#BACC9F', '#7F877C', '#E7EEDD'];
 export const letter = (i) => String.fromCharCode(65 + i);
 export const initials = (name = '') =>
   name

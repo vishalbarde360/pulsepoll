@@ -97,10 +97,10 @@ export default function Dashboard() {
           {stats.map((s, i) => (
             <motion.div key={s.label} variants={fadeUp} className={cx('flex items-center justify-between rounded-3xl p-6', i === 0 ? 'neu-sage' : 'card')}>
               <div>
-                <p className={cx('text-sm', i === 0 ? 'text-cream-50/70' : 'text-ink-500')}>{s.label} {s.note && <span className="text-xs opacity-70">· {s.note}</span>}</p>
+                <p className={cx('text-sm', i === 0 ? 'text-ink-800/70' : 'text-ink-500')}>{s.label} {s.note && <span className="text-xs opacity-70">· {s.note}</span>}</p>
                 <p className="mt-1 font-data text-4xl font-semibold tracking-tight"><AnimatedNumber value={s.v} /></p>
               </div>
-              <span className={cx('grid h-12 w-12 place-items-center rounded-2xl', i === 0 ? 'neu-sage-inset' : 'neu-inset-sm text-ink-700')}>
+              <span className={cx('grid h-12 w-12 place-items-center rounded-2xl', i === 0 ? 'neu-inset-sm text-ink-900' : 'neu-inset-sm text-ink-700')}>
                 <Icon name={s.icon} />
               </span>
             </motion.div>

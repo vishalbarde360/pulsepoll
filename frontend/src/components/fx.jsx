@@ -32,7 +32,7 @@ export function Backdrop({ dark = false, glow = true, className = '' }) {
 }
 
 /* ---------- Confetti in the three brand colours ---------- */
-const CONFETTI = ['#181B17', '#4F9572', '#205C3C', '#ADD1BC', '#F5F2EA'];
+const CONFETTI = ['#181B17', '#A3B888', '#6E8456', '#D2DFC0', '#F5F2EA'];
 
 export function useConfetti() {
   const [bursts, setBursts] = useState([]);

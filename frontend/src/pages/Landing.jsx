@@ -220,7 +220,7 @@ export default function Landing() {
         <section className="mx-auto max-w-6xl px-5 pb-10 pt-20 text-center sm:pt-28">
           <motion.div variants={stagger(0.12, 0.15)} initial="hidden" animate="show">
             <motion.div variants={fadeUp} className="inline-flex items-center gap-2.5 rounded-full neu-sm py-1.5 pl-1.5 pr-4 text-sm font-medium text-ink-600">
-              <span className="chip neu-sage"><LiveDot tone="cream" className="!h-1.5 !w-1.5" /> New</span>
+              <span className="chip neu-sage"><LiveDot tone="ink" className="!h-1.5 !w-1.5" /> New</span>
               Real-time polls, word clouds &amp; Q&amp;A
             </motion.div>
             <motion.h1 variants={fadeUp} className="mx-auto mt-8 max-w-4xl text-[clamp(2.8rem,7vw,5.8rem)] font-semibold leading-[0.98] text-ink-900">
@@ -349,13 +349,13 @@ export default function Landing() {
             </motion.div>
             <motion.div variants={fadeUp} className="md:col-span-2">
               <Spotlight className="h-full rounded-3xl bg-sage-400">
-                <div className="flex h-full flex-col p-8 text-cream-50">
+                <div className="flex h-full flex-col p-8 text-ink-950">
                   <span className="grid h-11 w-11 place-items-center rounded-2xl neu-sm text-sage-700"><Icon name="shield" /></span>
                   <h3 className="mt-6 text-xl font-semibold">Fair by design</h3>
-                  <p className="mt-2 text-cream-50/75">One vote per person, rate limits, a profanity filter and host moderation.</p>
+                  <p className="mt-2 text-ink-800/80">One vote per person, rate limits, a profanity filter and host moderation.</p>
                   <div className="mt-auto flex flex-wrap gap-2 pt-8">
                     {['1 vote each', 'Rate limited', 'Filtered'].map((t) => (
-                      <span key={t} className="rounded-full bg-cream-50/15 px-3 py-1 text-xs font-semibold">{t}</span>
+                      <span key={t} className="rounded-full bg-ink-950/10 px-3 py-1 text-xs font-semibold">{t}</span>
                     ))}
                   </div>
                 </div>
@@ -375,7 +375,7 @@ export default function Landing() {
             </Reveal>
             <div className="relative mt-20 grid gap-10 md:grid-cols-3">
               <svg className="absolute left-[16%] right-[16%] top-7 hidden h-2 w-[68%] md:block" viewBox="0 0 100 2" preserveAspectRatio="none" aria-hidden="true">
-                <motion.line x1="0" y1="1" x2="100" y2="1" stroke="#4F9572" strokeWidth="0.4" strokeDasharray="1.5 1.5" initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 1.6, ease: 'easeInOut' }} />
+                <motion.line x1="0" y1="1" x2="100" y2="1" stroke="#A3B888" strokeWidth="0.4" strokeDasharray="1.5 1.5" initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 1.6, ease: 'easeInOut' }} />
               </svg>
               {STEPS.map((s, i) => (
                 <Reveal key={s.n} delay={i * 0.15} className="relative text-center">
@@ -459,14 +459,14 @@ function Sparkline() {
       <svg viewBox="0 0 300 100" className="h-40 w-full overflow-visible" aria-hidden="true">
         <defs>
           <linearGradient id="spark-fill" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0" stopColor="#4F9572" stopOpacity=".35" />
-            <stop offset="1" stopColor="#4F9572" stopOpacity="0" />
+            <stop offset="0" stopColor="#A3B888" stopOpacity=".35" />
+            <stop offset="1" stopColor="#A3B888" stopOpacity="0" />
           </linearGradient>
         </defs>
         {[25, 50, 75].map((y) => <line key={y} x1="0" x2="300" y1={y} y2={y} stroke="#181B17" strokeOpacity=".07" />)}
         <path d={`M ${d} L 300,100 L 0,100 Z`} fill="url(#spark-fill)" style={{ transition: 'd .6s ease' }} />
-        <path d={`M ${d}`} fill="none" stroke="#205C3C" strokeWidth="2.5" strokeLinejoin="round" style={{ transition: 'd .6s ease' }} />
-        <circle cx="300" cy={100 - pts[pts.length - 1]} r="5" fill="#205C3C" style={{ transition: 'cy .6s ease' }} />
+        <path d={`M ${d}`} fill="none" stroke="#6E8456" strokeWidth="2.5" strokeLinejoin="round" style={{ transition: 'd .6s ease' }} />
+        <circle cx="300" cy={100 - pts[pts.length - 1]} r="5" fill="#6E8456" style={{ transition: 'cy .6s ease' }} />
       </svg>
     </div>
   );
