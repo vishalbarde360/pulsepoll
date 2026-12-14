@@ -183,7 +183,6 @@ export default function Landing() {
   const cta = authed ? '/dashboard' : '/register';
   const { scrollY } = useScroll();
   const mockY = useTransform(scrollY, [0, 600], [0, -60]);
-  const mockRotate = useTransform(scrollY, [0, 600], [6, 0]);
 
   const submit = (e) => {
     e.preventDefault();
@@ -260,21 +259,32 @@ export default function Landing() {
             initial={{ opacity: 0, y: 80 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.1, delay: 0.5, ease: [0.2, 0.8, 0.2, 1] }}
-            style={{ y: mockY, rotateX: mockRotate, transformPerspective: 1400 }}
-            className="relative mx-auto mt-20 max-w-5xl text-left"
+            style={{ y: mockY }}
+            className="relative mx-auto mt-24 max-w-6xl text-left"
           >
-            <PresenterMock />
-            <motion.div className="absolute -bottom-14 -right-4 hidden sm:block lg:-right-16" animate={{ y: [0, -12, 0] }} transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}>
-              <PhoneMock />
-            </motion.div>
-            <motion.div
-              className="absolute -left-6 top-24 hidden items-center gap-3 rounded-2xl neu-lg p-3 pr-5 md:flex lg:-left-16"
-              animate={{ y: [0, -10, 0] }}
-              transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-            >
-              <span className="grid h-9 w-9 place-items-center rounded-xl neu-sage"><Icon name="zap" className="h-4 w-4" /></span>
-              <span className="text-sm"><b className="font-data font-semibold">120 ms</b><span className="block text-xs text-ink-400">vote to screen</span></span>
-            </motion.div>
+            {/* Presenter window and phone sit side by side, so nothing covers the screen */}
+            <div className="grid items-center gap-10 lg:grid-cols-[1fr_auto] lg:gap-14">
+              <div className="relative pt-8">
+                <motion.div
+                  className="neu absolute left-6 top-0 z-20 hidden items-center gap-3 rounded-2xl p-2.5 pr-5 sm:flex"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: [0, -6, 0] }}
+                  transition={{ opacity: { delay: 1.2 }, y: { duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 1.2 } }}
+                >
+                  <span className="neu-sage grid h-9 w-9 place-items-center rounded-xl"><Icon name="zap" className="h-4 w-4" /></span>
+                  <span className="text-sm"><b className="font-data font-semibold">120 ms</b><span className="block text-xs text-ink-400">vote to screen</span></span>
+                </motion.div>
+                <PresenterMock />
+              </div>
+              <motion.div
+                className="hidden justify-center lg:flex"
+                initial={{ opacity: 0, x: 40 }}
+                animate={{ opacity: 1, x: 0, y: [0, -12, 0] }}
+                transition={{ opacity: { delay: 0.9, duration: 0.8 }, x: { delay: 0.9, duration: 0.8 }, y: { duration: 6, repeat: Infinity, ease: 'easeInOut', delay: 1.7 } }}
+              >
+                <PhoneMock />
+              </motion.div>
+            </div>
           </motion.div>
         </section>
 
