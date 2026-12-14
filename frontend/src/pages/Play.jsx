@@ -2,17 +2,18 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { createParticipantSocket, emitAck } from '../lib/socket';
-import { getDeviceToken, storage, cx, gradientOf, OPTION_GRADIENTS } from '../lib/utils';
-import { FullPageSpinner, Logo, Spinner, Toast } from '../components/ui';
-import { AuroraBackground, useConfetti, AnimatedNumber, LiveDot } from '../components/fx';
+import { getDeviceToken, storage, cx, letter } from '../lib/utils';
+import { FullPageSpinner, Logo, Spinner, Toast, Avatar } from '../components/ui';
+import Icon from '../components/Icon';
+import { Backdrop, useConfetti, AnimatedNumber, LiveDot } from '../components/fx';
 import ResultsView from '../components/Results';
 import Countdown from '../components/Countdown';
 
 const FATAL = {
-  SESSION_ENDED: { icon: '👋', title: 'This session has ended', text: 'Thanks for taking part!' },
-  CODE_NOT_FOUND: { icon: '🔍', title: 'Session not found', text: 'Check the code on screen and try again.' },
-  INVALID_CODE: { icon: '🔍', title: 'That code looks wrong', text: 'Codes have 6 letters and numbers.' },
-  BANNED: { icon: '🚫', title: 'You were removed', text: 'The host removed you from this session.' },
+  SESSION_ENDED: { icon: 'check', title: 'This session has ended', text: 'Thanks for taking part.' },
+  CODE_NOT_FOUND: { icon: 'search', title: 'Session not found', text: 'Check the code on screen and try again.' },
+  INVALID_CODE: { icon: 'search', title: 'That code looks wrong', text: 'Codes have 6 letters and numbers.' },
+  BANNED: { icon: 'ban', title: 'You were removed', text: 'The host removed you from this session.' },
 };
 
 export default function Play() {
@@ -111,51 +112,53 @@ export default function Play() {
     const f = FATAL[fatal];
     return (
       <div className="relative grid min-h-screen place-items-center p-6 text-center">
-        <AuroraBackground intensity={0.6} />
-        <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ type: 'spring' }} className="card max-w-sm p-10">
-          <motion.div animate={{ rotate: [0, 14, -8, 14, 0] }} transition={{ duration: 1.5, repeat: Infinity, repeatDelay: 1 }} className="text-7xl">{f.icon}</motion.div>
-          <h1 className="mt-4 text-2xl font-semibold">{f.title}</h1>
-          <p className="mt-1 text-stone-500">{f.text}</p>
-          <Link to="/join" className="btn btn-primary mt-6">Join another session</Link>
+        <Backdrop />
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="card max-w-sm p-10">
+          <motion.div initial={{ scale: 0, rotate: -30 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring', delay: 0.15 }} className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-ink-900 text-sage-300">
+            <Icon name={f.icon} className="h-7 w-7" />
+          </motion.div>
+          <h1 className="mt-6 text-2xl font-semibold">{f.title}</h1>
+          <p className="mt-1.5 text-ink-500">{f.text}</p>
+          <Link to="/join" className="btn btn-primary mt-8">Join another session</Link>
         </motion.div>
       </div>
     );
   }
-  if (!snap) return <FullPageSpinner label={connected ? 'Joining…' : 'Connecting…'} />;
+  if (!snap) return <FullPageSpinner label={connected ? 'Joining' : 'Connecting'} />;
 
   const qnaEnabled = snap.session.settings?.qnaEnabled;
 
   return (
     <div className="relative mx-auto flex min-h-screen max-w-lg flex-col px-4 pb-10">
-      <AuroraBackground intensity={0.5} />
+      <Backdrop />
       {confetti}
       <header className="flex items-center justify-between py-4">
-        <Logo className="scale-90" to="/join" />
-        <div className="flex items-center gap-2 text-sm font-bold">
-          <span className="rounded-full bg-white/80 px-3 py-1 text-stone-600 shadow-sm">👥 <AnimatedNumber value={participants} /></span>
-          <span className={cx('chip', connected ? 'bg-sage-100 text-sage-700' : 'bg-gold-100 text-gold-700')} role="status">
-            <LiveDot color={connected ? 'bg-sage-500' : 'bg-gold-500'} className="!h-2 !w-2" />
+        <Logo to="/join" />
+        <div className="flex items-center gap-2 text-sm">
+          <span className="flex items-center gap-1.5 rounded-full border hairline bg-cream-50 px-3 py-1 font-data font-medium">
+            <Icon name="users" className="h-3.5 w-3.5 text-ink-400" /> <AnimatedNumber value={participants} />
+          </span>
+          <span className={cx('chip', connected ? 'bg-ink-900 text-cream-50' : 'border border-ink-900/20 text-ink-600')} role="status">
+            <LiveDot tone={connected ? 'sage' : 'ink'} className="!h-1.5 !w-1.5" />
             {connected ? 'Live' : 'Reconnecting'}
           </span>
         </div>
       </header>
 
-      <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="relative mb-4 flex items-center gap-3 overflow-hidden rounded-3xl bg-gradient-to-r from-sage-600 via-olive-600 to-sand-500 bg-[length:200%_100%] px-4 py-3.5 text-white shadow-lg shadow-olive-500/30 animate-gradient">
-        <div className="grid h-11 w-11 place-items-center rounded-full bg-white/25 text-lg font-semibold backdrop-blur" aria-hidden="true">
-          {snap.me.nickname[0]?.toUpperCase()}
-        </div>
+      <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} className="mb-4 flex items-center gap-3 rounded-3xl bg-ink-900 px-4 py-3.5 text-cream-50">
+        <Avatar name={snap.me.nickname} tone="sage" className="h-10 w-10 text-sm" />
         <div className="min-w-0">
-          <p className="truncate font-semibold">{snap.session.title}</p>
-          <p className="truncate text-xs text-white/80">You are <b>{snap.me.nickname}</b></p>
+          <p className="truncate text-sm font-semibold">{snap.session.title}</p>
+          <p className="truncate text-xs text-cream-50/55">You are {snap.me.nickname}</p>
         </div>
-        <span className="absolute -right-4 -top-6 text-7xl opacity-20">✦</span>
       </motion.div>
 
       {qnaEnabled && (
-        <div className="relative mb-4 flex rounded-2xl bg-white/70 p-1.5 font-bold shadow-sm backdrop-blur" role="tablist">
-          {[['poll', '📊 Poll'], ['qna', `🙋 Q&A${qna.length ? ` · ${qna.length}` : ''}`]].map(([k, label]) => (
-            <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={cx('relative min-h-11 flex-1 rounded-xl transition-colors', tab === k ? 'text-white' : 'text-stone-500')}>
-              {tab === k && <motion.span layoutId="play-tab" className="absolute inset-0 rounded-xl bg-gradient-to-r from-sage-600 to-olive-500 shadow-md shadow-olive-500/30" transition={{ type: 'spring', stiffness: 400, damping: 30 }} />}
+        <div className="mb-4 flex rounded-full border hairline bg-cream-50 p-1 text-sm font-semibold" role="tablist">
+          {[['poll', 'Poll', 'chart'], ['qna', `Q&A${qna.length ? ` · ${qna.length}` : ''}`, 'message']].map(([k, label, icon]) => (
+            <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={cx('relative flex min-h-10 flex-1 items-center justify-center gap-2 rounded-full transition-colors', tab === k ? 'text-cream-50' : 'text-ink-500')}>
+              {tab === k && <motion.span layoutId="play-tab" className="absolute inset-0 rounded-full bg-ink-900" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}
+              <Icon name={icon} className="relative h-4 w-4" />
               <span className="relative">{label}</span>
             </button>
           ))}
@@ -164,26 +167,19 @@ export default function Play() {
 
       <AnimatePresence mode="wait">
         {tab === 'poll' || !qnaEnabled ? (
-          <motion.div key="poll" initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -30 }}>
+          <motion.div key="poll" initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }}>
             <PollPanel
               socket={socketRef.current}
               question={question}
               results={results}
               myVote={myVote}
-              onVoted={(choice) => { setMyVote(choice); fireConfetti({ count: 60, y: 55 }); }}
+              onVoted={(choice) => { setMyVote(choice); fireConfetti({ count: 50, y: 55 }); }}
               onError={(m) => setToast({ message: m, tone: 'error' })}
             />
           </motion.div>
         ) : (
-          <motion.div key="qna" initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 30 }}>
-            <QnaPanel
-              socket={socketRef.current}
-              items={qna}
-              myUpvotes={myUpvotes}
-              setMyUpvotes={setMyUpvotes}
-              preModeration={snap.session.settings?.qnaPreModeration}
-              onToast={setToast}
-            />
+          <motion.div key="qna" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 20 }}>
+            <QnaPanel socket={socketRef.current} items={qna} myUpvotes={myUpvotes} setMyUpvotes={setMyUpvotes} preModeration={snap.session.settings?.qnaPreModeration} onToast={setToast} />
           </motion.div>
         )}
       </AnimatePresence>
@@ -197,28 +193,24 @@ export default function Play() {
 function Waiting() {
   return (
     <div className="flex flex-1 flex-col items-center justify-center py-16 text-center">
-      <div className="relative h-36 w-36">
+      <div className="relative grid h-40 w-40 place-items-center">
         {[0, 1, 2].map((i) => (
           <motion.span
             key={i}
-            className="absolute inset-0 rounded-full border-2 border-olive-400/60"
-            animate={{ scale: [0.6, 1.5], opacity: [0.8, 0] }}
-            transition={{ duration: 2.4, repeat: Infinity, delay: i * 0.8, ease: 'easeOut' }}
+            className="absolute inset-0 rounded-full border border-ink-900/20"
+            animate={{ scale: [0.5, 1.35], opacity: [0.9, 0] }}
+            transition={{ duration: 2.6, repeat: Infinity, delay: i * 0.85, ease: 'easeOut' }}
           />
         ))}
-        <motion.div
-          animate={{ y: [0, -8, 0], rotate: [0, 6, -6, 0] }}
-          transition={{ duration: 3, repeat: Infinity }}
-          className="absolute inset-6 grid place-items-center rounded-full bg-gradient-to-br from-sage-500 via-olive-500 to-sand-500 text-5xl shadow-2xl shadow-olive-500/50"
-        >
-          🎯
+        <motion.div animate={{ y: [0, -6, 0] }} transition={{ duration: 3, repeat: Infinity }} className="grid h-20 w-20 place-items-center rounded-full bg-ink-900 text-sage-300">
+          <Icon name="target" className="h-9 w-9" />
         </motion.div>
       </div>
-      <h2 className="mt-8 text-2xl font-semibold">You’re in! 🎉</h2>
-      <p className="mt-1 text-stone-500">Waiting for the host to start the next question</p>
-      <div className="mt-4 flex gap-1.5">
+      <h2 className="mt-8 text-3xl font-semibold">You’re <span className="serif text-sage-600">in.</span></h2>
+      <p className="mt-2 text-ink-500">Waiting for the host to start the next question</p>
+      <div className="mt-5 flex gap-1.5">
         {[0, 1, 2].map((i) => (
-          <motion.span key={i} className="h-2.5 w-2.5 rounded-full bg-gradient-to-br from-sage-500 to-sand-500" animate={{ y: [0, -10, 0] }} transition={{ duration: 0.8, repeat: Infinity, delay: i * 0.15 }} />
+          <motion.span key={i} className="h-1.5 w-6 rounded-full bg-ink-900" animate={{ opacity: [0.15, 1, 0.15] }} transition={{ duration: 1.2, repeat: Infinity, delay: i * 0.2 }} />
         ))}
       </div>
     </div>
@@ -233,17 +225,11 @@ function PollPanel({ socket, question, results, myVote, onVoted, onError }) {
   const showResults = !!results && (question.state === 'revealed' || voted || !isOpen);
 
   return (
-    <motion.section
-      key={question.id}
-      initial={{ opacity: 0, y: 40, rotateX: -15, scale: 0.95 }}
-      animate={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
-      transition={{ type: 'spring', stiffness: 140, damping: 18 }}
-      className="card p-6"
-      style={{ transformPerspective: 1000 }}
-    >
-      <div className="mb-3 flex items-center justify-between">
-        <span className={cx('chip', isOpen ? 'bg-gradient-to-r from-sage-400 to-sage-600 text-white' : question.state === 'revealed' ? 'bg-gradient-to-r from-mist-400 to-mist-600 text-white' : 'bg-gold-100 text-gold-700')}>
-          {isOpen ? '● Voting open' : question.state === 'revealed' ? '✦ Results' : 'Voting closed'}
+    <motion.section key={question.id} initial={{ opacity: 0, y: 30, filter: 'blur(8px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} transition={{ duration: 0.6, ease: [0.2, 0.8, 0.2, 1] }} className="card p-6">
+      <div className="mb-4 flex items-center justify-between">
+        <span className={cx('chip', isOpen ? 'bg-sage-400 text-ink-950' : question.state === 'revealed' ? 'bg-ink-900 text-sage-300' : 'bg-ink-900/[0.06] text-ink-600')}>
+          {isOpen && <LiveDot tone="ink" className="!h-1.5 !w-1.5" />}
+          {isOpen ? 'Voting open' : question.state === 'revealed' ? 'Results' : 'Voting closed'}
         </span>
         {isOpen && <Countdown closesAt={question.closesAt} total={question.timerSec} />}
       </div>
@@ -255,18 +241,22 @@ function PollPanel({ socket, question, results, myVote, onVoted, onError }) {
         ) : isOpen ? (
           <VoteForm socket={socket} question={question} onVoted={onVoted} onError={onError} />
         ) : (
-          <p className="rounded-2xl bg-stone-100 px-4 py-4 text-center font-bold text-stone-500">⏹ Voting for this question has closed.</p>
+          <p className="flex items-center justify-center gap-2 rounded-2xl bg-ink-900/[0.05] px-4 py-4 font-medium text-ink-500">
+            <Icon name="lock" className="h-4 w-4" /> Voting for this question has closed.
+          </p>
         )}
       </div>
 
       <AnimatePresence>
         {showResults && (
-          <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} className="mt-6 border-t border-sage-100 pt-6">
+          <motion.div initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} className="mt-6 border-t hairline pt-6">
             <ResultsView question={question} results={results} showCorrect={question.state === 'revealed'} />
           </motion.div>
         )}
       </AnimatePresence>
-      {!showResults && voted && isOpen && <p className="mt-4 text-center text-sm font-semibold text-stone-500">👀 Results will appear on the big screen.</p>}
+      {!showResults && voted && isOpen && (
+        <p className="mt-4 flex items-center justify-center gap-2 text-sm text-ink-400"><Icon name="monitor" className="h-4 w-4" /> Results will appear on the big screen.</p>
+      )}
     </motion.section>
   );
 }
@@ -276,42 +266,45 @@ function VotedBadge({ question, myVote }) {
     question.type === 'mcq' || question.type === 'multi'
       ? myVote.map((id) => question.options.find((o) => o.id === id)?.label || id)
       : question.type === 'rating'
-        ? ['★'.repeat(Number(myVote[0]))]
+        ? [`${myVote[0]} of 5 stars`]
         : myVote;
   const correct = question.state === 'revealed' && question.correctOptionIds?.length > 0
     ? myVote.every((v) => question.correctOptionIds.includes(v)) && myVote.length === question.correctOptionIds.length
     : null;
   return (
     <motion.div
-      initial={{ scale: 0.6, opacity: 0 }}
+      initial={{ scale: 0.9, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
-      transition={{ type: 'spring', stiffness: 300, damping: 16 }}
-      className={cx('relative flex items-center gap-4 overflow-hidden rounded-3xl p-5 text-white shadow-xl',
-        correct === false ? 'bg-gradient-to-r from-stone-500 to-stone-600' : correct ? 'bg-gradient-to-r from-gold-400 to-clay-500 shadow-gold-500/30' : 'bg-gradient-to-r from-sage-400 to-sage-600 shadow-sage-500/30')}
+      transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+      className={cx('relative flex items-center gap-4 overflow-hidden rounded-3xl p-5', correct === false ? 'bg-ink-900/[0.06] text-ink-900' : 'bg-ink-900 text-cream-50')}
     >
-      <span className="absolute inset-y-0 left-0 w-1/3 animate-shine bg-gradient-to-r from-transparent via-white/30 to-transparent" />
-      <div className="relative grid h-14 w-14 shrink-0 place-items-center rounded-full bg-white/25">
-        <svg viewBox="0 0 24 24" className="h-8 w-8" fill="none" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-          <motion.path d="M5 12.5l4.5 4.5L19 7.5" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.5, delay: 0.15 }} />
+      {correct !== false && <span className="absolute inset-y-0 left-0 w-1/3 animate-shine bg-gradient-to-r from-transparent via-white/10 to-transparent" />}
+      <div className={cx('relative grid h-12 w-12 shrink-0 place-items-center rounded-full', correct === false ? 'bg-ink-900 text-cream-50' : 'bg-sage-400 text-ink-950')}>
+        <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
+          {correct === false ? (
+            <motion.path d="M7 7l10 10M17 7 7 17" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.4 }} />
+          ) : (
+            <motion.path d="M5 12.5l4.5 4.5L19 7.5" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.45, delay: 0.1 }} />
+          )}
         </svg>
       </div>
       <div className="relative min-w-0">
-        <p className="text-lg font-semibold">
-          {correct === true ? '🎉 Correct!' : correct === false ? 'Not quite this time' : 'Vote received!'}
-        </p>
-        <p className="truncate text-sm text-white/90">{labels.join(', ')}</p>
+        <p className="text-lg font-semibold">{correct === true ? 'Correct!' : correct === false ? 'Not quite this time' : 'Vote received'}</p>
+        <p className={cx('truncate text-sm', correct === false ? 'text-ink-500' : 'text-cream-50/60')}>{labels.join(', ')}</p>
       </div>
     </motion.div>
   );
 }
 
-function SubmitBtn({ disabled, busy, onClick, label = 'Submit' }) {
+function SubmitBtn({ disabled, busy, onClick }) {
   return (
-    <motion.button whileTap={{ scale: 0.95 }} className="btn btn-primary mt-5 h-14 w-full text-lg" disabled={disabled || busy} onClick={onClick}>
-      {busy ? <Spinner /> : <>{label} ✨</>}
+    <motion.button whileTap={{ scale: 0.97 }} className="btn btn-primary mt-6 h-13 w-full text-[15px]" disabled={disabled || busy} onClick={onClick}>
+      {busy ? <Spinner /> : <>Submit answer <Icon name="arrowRight" className="h-4 w-4" /></>}
     </motion.button>
   );
 }
+
+const RATING_WORDS = ['Poor', 'Fair', 'Good', 'Great', 'Excellent'];
 
 function VoteForm({ socket, question, onVoted, onError }) {
   const [selected, setSelected] = useState([]);
@@ -340,36 +333,27 @@ function VoteForm({ socket, question, onVoted, onError }) {
   if (question.type === 'mcq' || question.type === 'multi') {
     return (
       <div>
-        {question.type === 'multi' && <p className="mb-2 text-sm font-semibold text-stone-500">Select all that apply</p>}
-        <motion.div
-          className="space-y-3"
-          role={question.type === 'mcq' ? 'radiogroup' : 'group'}
-          initial="hidden"
-          animate="show"
-          variants={{ show: { transition: { staggerChildren: 0.06 } } }}
-        >
+        {question.type === 'multi' && <p className="mb-3 text-sm text-ink-400">Select all that apply</p>}
+        <motion.div className="space-y-2.5" role={question.type === 'mcq' ? 'radiogroup' : 'group'} initial="hidden" animate="show" variants={{ show: { transition: { staggerChildren: 0.05 } } }}>
           {question.options.map((o, i) => {
             const on = selected.includes(o.id);
             return (
               <motion.button
                 key={o.id}
-                variants={{ hidden: { opacity: 0, x: -24 }, show: { opacity: 1, x: 0 } }}
-                whileTap={{ scale: 0.96 }}
-                whileHover={{ x: 4 }}
+                variants={{ hidden: { opacity: 0, y: 10 }, show: { opacity: 1, y: 0 } }}
+                whileTap={{ scale: 0.98 }}
                 role={question.type === 'mcq' ? 'radio' : 'checkbox'}
                 aria-checked={on}
                 onClick={() => toggle(o.id)}
-                className={cx('relative flex min-h-16 w-full items-center gap-3 overflow-hidden rounded-2xl border-2 px-4 py-3 text-left text-lg font-bold transition-colors',
-                  on ? 'border-transparent text-white shadow-lg' : 'border-sage-100 bg-white text-ink')}
-                style={on ? { backgroundImage: gradientOf(i), boxShadow: `0 12px 24px -10px ${OPTION_GRADIENTS[i % 8][0]}` } : undefined}
+                className={cx('flex min-h-15 w-full items-center gap-3.5 rounded-2xl border px-4 py-3.5 text-left text-base font-medium transition-all duration-300', on ? 'border-ink-900 bg-ink-900 text-cream-50 shadow-[0_14px_30px_-16px_rgba(15,17,14,0.7)]' : 'border-ink-900/10 bg-white hover:border-ink-900/30')}
               >
-                <motion.span
-                  animate={on ? { scale: [1, 1.3, 1], rotate: [0, 15, 0] } : { scale: 1 }}
-                  className={cx('grid h-9 w-9 shrink-0 place-items-center rounded-xl text-sm font-semibold', on ? 'bg-white/25 text-white' : 'text-white')}
-                  style={on ? undefined : { backgroundImage: gradientOf(i) }}
-                >
-                  {on ? '✓' : String.fromCharCode(65 + i)}
-                </motion.span>
+                <span className={cx('grid h-8 w-8 shrink-0 place-items-center rounded-xl font-data text-sm font-semibold transition-colors', on ? 'bg-sage-400 text-ink-950' : 'bg-ink-900/[0.06] text-ink-700')}>
+                  <AnimatePresence mode="popLayout" initial={false}>
+                    <motion.span key={on ? 'on' : 'off'} initial={{ scale: 0.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.4, opacity: 0 }}>
+                      {on ? <Icon name="check" className="h-4 w-4" strokeWidth={2.8} /> : letter(i)}
+                    </motion.span>
+                  </AnimatePresence>
+                </span>
                 {o.label}
               </motion.button>
             );
@@ -382,35 +366,34 @@ function VoteForm({ socket, question, onVoted, onError }) {
 
   if (question.type === 'rating') {
     const value = Number(selected[0] || 0);
-    const faces = ['😞', '😕', '😐', '🙂', '🤩'];
     return (
       <div>
-        <div className="h-16 text-center text-6xl">
-          <AnimatePresence mode="popLayout">
-            {value > 0 && (
-              <motion.span key={value} className="inline-block" initial={{ scale: 0, rotate: -40 }} animate={{ scale: 1, rotate: 0 }} exit={{ scale: 0 }} transition={{ type: 'spring', stiffness: 400, damping: 14 }}>
-                {faces[value - 1]}
-              </motion.span>
-            )}
-          </AnimatePresence>
-        </div>
-        <div className="mt-2 flex justify-between gap-1" role="radiogroup" aria-label="Rating">
+        <div className="flex justify-between gap-2" role="radiogroup" aria-label="Rating">
           {[1, 2, 3, 4, 5].map((n) => (
             <motion.button
               key={n}
-              whileTap={{ scale: 0.7 }}
-              whileHover={{ scale: 1.2, rotate: 10 }}
-              animate={n <= value ? { scale: [1, 1.35, 1] } : { scale: 1 }}
-              transition={{ delay: n * 0.03 }}
+              whileTap={{ scale: 0.85 }}
+              whileHover={{ y: -3 }}
               role="radio"
               aria-checked={value === n}
               aria-label={`${n} star${n > 1 ? 's' : ''}`}
               onClick={() => setSelected([String(n)])}
-              className={cx('grid h-16 flex-1 place-items-center text-5xl transition-colors', n <= value ? 'text-gold-400 drop-shadow-[0_4px_10px_rgba(201,166,107,0.6)]' : 'text-sage-100')}
+              className={cx('grid h-16 flex-1 place-items-center rounded-2xl border transition-colors duration-300', n <= value ? 'border-ink-900 bg-ink-900 text-sage-300' : 'border-ink-900/10 bg-white text-ink-200')}
             >
-              ★
+              <motion.span animate={n <= value ? { scale: [1, 1.3, 1] } : { scale: 1 }} transition={{ delay: n * 0.04 }}>
+                <Icon name={n <= value ? 'starFill' : 'star'} className="h-7 w-7" />
+              </motion.span>
             </motion.button>
           ))}
+        </div>
+        <div className="mt-4 h-8 text-center">
+          <AnimatePresence mode="wait">
+            {value > 0 && (
+              <motion.p key={value} className="serif text-2xl text-ink-900" initial={{ y: 10, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -10, opacity: 0 }}>
+                {RATING_WORDS[value - 1]}
+              </motion.p>
+            )}
+          </AnimatePresence>
         </div>
         <SubmitBtn disabled={!value} busy={busy} onClick={() => submit(String(value))} />
       </div>
@@ -425,19 +408,10 @@ function VoteForm({ socket, question, onVoted, onError }) {
     };
     return (
       <div>
-        <p className="mb-2 text-sm font-semibold text-stone-500">☁️ Add up to 3 words</p>
+        <p className="mb-3 text-sm text-ink-400">Add up to 3 words</p>
         <div className="flex gap-2">
-          <input
-            className="input h-14 text-lg"
-            placeholder="Type a word"
-            maxLength={25}
-            value={text}
-            disabled={words.length >= 3}
-            onChange={(e) => setText(e.target.value)}
-            onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), add())}
-            aria-label="Word"
-          />
-          <button className="btn btn-secondary h-14" onClick={add} disabled={!text.trim() || words.length >= 3}>Add</button>
+          <input className="input h-13" placeholder="Type a word" maxLength={25} value={text} disabled={words.length >= 3} onChange={(e) => setText(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && (e.preventDefault(), add())} aria-label="Word" />
+          <button className="btn btn-secondary h-13" onClick={add} disabled={!text.trim() || words.length >= 3}><Icon name="plus" className="h-4 w-4" /> Add</button>
         </div>
         <div className="mt-3 flex min-h-9 flex-wrap gap-2">
           <AnimatePresence>
@@ -445,15 +419,14 @@ function VoteForm({ socket, question, onVoted, onError }) {
               <motion.button
                 key={w}
                 layout
-                initial={{ scale: 0, y: 10 }}
+                initial={{ scale: 0, y: 8 }}
                 animate={{ scale: 1, y: 0 }}
                 exit={{ scale: 0 }}
-                className="chip px-3 py-1.5 text-sm normal-case text-white shadow-md"
-                style={{ backgroundImage: gradientOf(i) }}
+                className={cx('flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium', i % 2 ? 'bg-sage-300 text-ink-950' : 'bg-ink-900 text-cream-50')}
                 onClick={() => setWords(words.filter((x) => x !== w))}
                 aria-label={`Remove ${w}`}
               >
-                {w} ✕
+                {w} <Icon name="x" className="h-3 w-3" />
               </motion.button>
             ))}
           </AnimatePresence>
@@ -469,18 +442,13 @@ function VoteForm({ socket, question, onVoted, onError }) {
 
   return (
     <div>
-      <textarea
-        className="input min-h-36 resize-none text-lg"
-        placeholder="Type your answer…"
-        maxLength={280}
-        value={text}
-        onChange={(e) => setText(e.target.value)}
-        aria-label="Your answer"
-      />
-      <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-sage-100">
-        <motion.div className="h-full rounded-full bg-gradient-to-r from-sage-500 to-sand-500" animate={{ width: `${(text.length / 280) * 100}%` }} />
+      <textarea className="input min-h-36 resize-none text-base" placeholder="Type your answer" maxLength={280} value={text} onChange={(e) => setText(e.target.value)} aria-label="Your answer" />
+      <div className="mt-2 flex items-center gap-3">
+        <div className="h-1 flex-1 overflow-hidden rounded-full bg-ink-900/10">
+          <motion.div className="h-full rounded-full bg-ink-900" animate={{ width: `${(text.length / 280) * 100}%` }} />
+        </div>
+        <span className="font-data text-xs text-ink-400">{text.length}/280</span>
       </div>
-      <p className="mt-1 text-right text-xs font-semibold text-stone-400">{text.length}/280</p>
       <SubmitBtn disabled={!text.trim()} busy={busy} onClick={() => submit(text.trim())} />
     </div>
   );
@@ -506,7 +474,7 @@ function QnaPanel({ socket, items, myUpvotes, setMyUpvotes, preModeration, onToa
     setBusy(false);
     if (res.ok) {
       setText('');
-      onToast({ message: res.pending ? 'Sent! It will appear once the host approves it.' : 'Question posted' });
+      onToast({ message: res.pending ? 'Sent. It will appear once the host approves it.' : 'Question posted' });
     } else onToast({ message: res.message || 'Could not send', tone: 'error' });
   };
 
@@ -523,24 +491,24 @@ function QnaPanel({ socket, items, myUpvotes, setMyUpvotes, preModeration, onToa
   return (
     <section>
       <form onSubmit={submit} className="card p-5">
-        <label htmlFor="qna-text" className="label">💭 Ask the host a question</label>
-        <textarea id="qna-text" className="input min-h-24 resize-none" maxLength={280} placeholder="Type your question…" value={text} onChange={(e) => setText(e.target.value)} />
-        <div className="mt-2 flex items-center justify-between">
-          <label className="flex items-center gap-2 text-sm font-semibold text-stone-600">
-            <input type="checkbox" className="h-4 w-4 accent-sage-600" checked={anonymous} onChange={(e) => setAnonymous(e.target.checked)} />
-            🥷 Ask anonymously
+        <label htmlFor="qna-text" className="label">Ask the host a question</label>
+        <textarea id="qna-text" className="input min-h-24 resize-none" maxLength={280} placeholder="Type your question" value={text} onChange={(e) => setText(e.target.value)} />
+        <div className="mt-3 flex items-center justify-between">
+          <label className="flex cursor-pointer items-center gap-2 text-sm text-ink-600">
+            <input type="checkbox" className="h-4 w-4 accent-ink-900" checked={anonymous} onChange={(e) => setAnonymous(e.target.checked)} />
+            Ask anonymously
           </label>
-          <span className="text-xs font-semibold text-stone-400">{text.length}/280</span>
+          <span className="font-data text-xs text-ink-400">{text.length}/280</span>
         </div>
-        <button className="btn btn-primary mt-3 w-full" disabled={busy || !text.trim()}>{busy ? <Spinner className="h-4 w-4" /> : 'Send question 🚀'}</button>
-        {preModeration && <p className="mt-2 text-center text-xs text-stone-400">The host reviews questions before they appear.</p>}
+        <button className="btn btn-primary mt-4 w-full" disabled={busy || !text.trim()}>{busy ? <Spinner className="h-4 w-4" /> : <>Send question <Icon name="arrowUpRight" className="h-4 w-4" /></>}</button>
+        {preModeration && <p className="mt-3 text-center text-xs text-ink-400">The host reviews questions before they appear.</p>}
       </form>
 
-      <ul className="mt-4 space-y-3">
+      <ul className="mt-4 space-y-2.5">
         {sorted.length === 0 && (
-          <li className="py-10 text-center">
-            <span className="inline-block animate-float text-5xl">🙋</span>
-            <p className="mt-2 font-semibold text-stone-400">No questions yet. Be the first!</p>
+          <li className="flex flex-col items-center py-12 text-ink-300">
+            <Icon name="message" className="h-10 w-10 animate-float" />
+            <p className="mt-3 text-sm font-medium text-ink-400">No questions yet. Be the first.</p>
           </li>
         )}
         <AnimatePresence initial={false}>
@@ -550,29 +518,28 @@ function QnaPanel({ socket, items, myUpvotes, setMyUpvotes, preModeration, onToa
               <motion.li
                 key={item.id}
                 layout
-                initial={{ opacity: 0, y: 20, scale: 0.9 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, x: 60 }}
-                transition={{ type: 'spring', stiffness: 260, damping: 22 }}
-                className={cx('card flex gap-3 p-4', item.pinned && 'gradient-border', item.status === 'answered' && 'opacity-60')}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, x: 40 }}
+                transition={{ type: 'spring', stiffness: 280, damping: 26 }}
+                className={cx('flex gap-3 rounded-3xl border p-4', item.pinned ? 'border-ink-900 bg-ink-900 text-cream-50' : 'hairline bg-cream-50', item.status === 'answered' && 'opacity-55')}
               >
                 <motion.button
-                  whileTap={{ scale: 0.8 }}
+                  whileTap={{ scale: 0.85 }}
                   onClick={() => upvote(item.id)}
                   disabled={mine || item.status === 'answered'}
                   aria-label={mine ? 'Upvoted' : 'Upvote'}
                   aria-pressed={mine}
-                  className={cx('flex min-h-14 w-14 shrink-0 flex-col items-center justify-center rounded-2xl border-2 font-data font-semibold transition',
-                    mine ? 'border-transparent bg-gradient-to-br from-sage-600 to-sand-500 text-white shadow-lg shadow-olive-500/30' : 'border-sage-100 text-stone-600 hover:border-primary hover:text-primary')}
+                  className={cx('flex h-14 w-12 shrink-0 flex-col items-center justify-center rounded-2xl font-data text-sm font-semibold transition', mine ? 'bg-sage-400 text-ink-950' : item.pinned ? 'bg-cream-50/10' : 'border hairline bg-white hover:border-ink-900/30')}
                 >
-                  <motion.span animate={mine ? { y: [0, -6, 0] } : {}} className="text-xs">▲</motion.span>
+                  <motion.span animate={mine ? { y: [0, -4, 0] } : {}}><Icon name="arrowUp" className="h-3.5 w-3.5" strokeWidth={2.5} /></motion.span>
                   <AnimatedNumber value={item.upvotes} />
                 </motion.button>
                 <div className="min-w-0">
-                  <p className="break-words font-bold">{item.text}</p>
-                  <p className="mt-1 text-xs font-semibold text-stone-500">
-                    {item.pinned && '📌 Pinned · '}
-                    {item.status === 'answered' && '✓ Answered · '}
+                  <p className="break-words font-medium">{item.text}</p>
+                  <p className={cx('mt-1.5 flex items-center gap-2 text-xs', item.pinned ? 'text-cream-50/55' : 'text-ink-400')}>
+                    {item.pinned && <span className="flex items-center gap-1"><Icon name="pin" className="h-3 w-3" /> Pinned</span>}
+                    {item.status === 'answered' && <span className="flex items-center gap-1"><Icon name="check" className="h-3 w-3" /> Answered</span>}
                     {item.authorName}
                   </p>
                 </div>

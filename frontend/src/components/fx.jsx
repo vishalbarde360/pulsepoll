@@ -1,63 +1,33 @@
-// Visual effects: animated backgrounds, confetti, counters, tilt cards, rotating words.
+// Motion and texture helpers. Everything uses ink, sage and cream only.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AnimatePresence, animate, motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { AnimatePresence, animate, motion, useMotionTemplate, useMotionValue, useSpring } from 'framer-motion';
 import { cx } from '../lib/utils';
 
-/* ---------- Background: large calm sage circles (like editorial print) + drifting seeds ---------- */
-export function AuroraBackground({ dark = false, intensity = 1, className = '' }) {
-  const seeds = useMemo(
-    () =>
-      Array.from({ length: Math.round(10 * intensity) }, (_, i) => ({
-        id: i,
-        left: Math.random() * 100,
-        top: Math.random() * 100,
-        size: 4 + Math.random() * 5,
-        delay: Math.random() * 8,
-        duration: 10 + Math.random() * 10,
-      })),
-    [intensity]
-  );
+/* ---------- Page background: grid, soft sage glow, grain ---------- */
+export function Backdrop({ dark = false, glow = true, className = '' }) {
   return (
-    <div aria-hidden="true" className={cx('pointer-events-none fixed inset-0 -z-10 overflow-hidden', dark ? 'bg-night' : 'bg-surface', className)}>
-      {dark ? (
+    <div aria-hidden="true" className={cx('grain pointer-events-none fixed inset-0 -z-10 overflow-hidden', dark ? 'bg-ink-950' : 'bg-cream-100', className)}>
+      <div className={cx('absolute inset-0', dark ? 'bg-grid-dark' : 'bg-grid', '[mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,black,transparent)]')} />
+      {glow && (
         <>
-          <div className="absolute -left-40 -top-40 h-[36rem] w-[36rem] animate-blob rounded-full bg-sage-700/40 blur-3xl" />
-          <div className="absolute -bottom-48 -right-32 h-[38rem] w-[38rem] animate-blob rounded-full bg-olive-700/35 blur-3xl [animation-delay:-10s]" />
-        </>
-      ) : (
-        <>
-          {/* solid sage shapes in the corners, as in the reference */}
           <motion.div
-            className="absolute -left-[18rem] -top-[14rem] h-[40rem] w-[40rem] rounded-full bg-sage-500/70"
-            animate={{ x: [0, 18, 0], y: [0, 12, 0] }}
-            transition={{ duration: 22, repeat: Infinity, ease: 'easeInOut' }}
+            className={cx('absolute -top-40 left-1/2 h-[36rem] w-[60rem] -translate-x-1/2 rounded-full blur-3xl', dark ? 'bg-sage-500/20' : 'bg-sage-300/35')}
+            animate={{ opacity: [0.6, 1, 0.6], scale: [1, 1.06, 1] }}
+            transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
           />
           <motion.div
-            className="absolute -bottom-[16rem] -right-[14rem] h-[34rem] w-[34rem] rounded-full bg-sage-500/60"
-            animate={{ x: [0, -16, 0], y: [0, -10, 0] }}
-            transition={{ duration: 26, repeat: Infinity, ease: 'easeInOut' }}
+            className={cx('absolute -bottom-60 -right-40 h-[30rem] w-[30rem] rounded-full blur-3xl', dark ? 'bg-sage-600/15' : 'bg-cream-300/60')}
+            animate={{ x: [0, -30, 0], y: [0, -20, 0] }}
+            transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
           />
-          <div className="absolute -right-24 top-1/3 h-[26rem] w-[26rem] rounded-full border border-sage-300/60" />
-          <div className="absolute -left-20 bottom-10 h-[20rem] w-[20rem] animate-spin-slow rounded-full border border-dashed border-sand-300/70" />
-          <div className="absolute inset-x-0 top-1/2 h-[45%] bg-gradient-to-b from-transparent via-sand-100/40 to-transparent" />
         </>
       )}
-      <div className={cx('absolute inset-0', dark ? 'bg-grid-dark' : 'bg-grid', '[mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_70%)]')} />
-      {seeds.map((s) => (
-        <motion.span
-          key={s.id}
-          className={cx('absolute rounded-full', dark ? 'bg-sage-200/40' : 'bg-sage-600/25')}
-          style={{ left: `${s.left}%`, top: `${s.top}%`, width: s.size, height: s.size }}
-          animate={{ y: [0, -50, 0], x: [0, 12, 0], opacity: [0, 0.9, 0] }}
-          transition={{ duration: s.duration, delay: s.delay, repeat: Infinity, ease: 'easeInOut' }}
-        />
-      ))}
     </div>
   );
 }
 
-/* ---------- Confetti ---------- */
-const CONFETTI_COLORS = ['#5E6C52', '#AD8259', '#C9A66B', '#6C7F75', '#7E9A6A', '#B5654A', '#AEBB9F'];
+/* ---------- Confetti in the three brand colours ---------- */
+const CONFETTI = ['#181B17', '#A3B888', '#6E8456', '#D2DFC0', '#F5F2EA'];
 
 export function useConfetti() {
   const [bursts, setBursts] = useState([]);
@@ -67,16 +37,16 @@ export function useConfetti() {
     const count = opts.count || 70;
     const pieces = Array.from({ length: count }, (_, i) => {
       const angle = (Math.PI * 2 * i) / count + Math.random() * 0.5;
-      const power = 180 + Math.random() * 320;
+      const power = 160 + Math.random() * 300;
       return {
         i,
         x: Math.cos(angle) * power,
-        y: Math.sin(angle) * power - 160,
+        y: Math.sin(angle) * power - 150,
         rotate: Math.random() * 720 - 360,
-        color: CONFETTI_COLORS[i % CONFETTI_COLORS.length],
-        w: 6 + Math.random() * 8,
+        color: CONFETTI[i % CONFETTI.length],
+        w: 5 + Math.random() * 7,
         h: 8 + Math.random() * 10,
-        round: Math.random() > 0.6,
+        round: Math.random() > 0.65,
       };
     });
     setBursts((b) => [...b, { id, pieces, x: opts.x ?? 50, y: opts.y ?? 45 }]);
@@ -91,7 +61,7 @@ export function useConfetti() {
             <motion.span
               key={p.i}
               className="absolute block"
-              style={{ width: p.w, height: p.h, backgroundColor: p.color, borderRadius: p.round ? '50%' : 2 }}
+              style={{ width: p.w, height: p.h, backgroundColor: p.color, borderRadius: p.round ? '50%' : 2, boxShadow: '0 0 0 1px rgba(15,17,14,.08)' }}
               initial={{ x: 0, y: 0, opacity: 1, rotate: 0, scale: 0.4 }}
               animate={{ x: p.x, y: [0, p.y, p.y + 420], opacity: [1, 1, 0], rotate: p.rotate, scale: 1 }}
               transition={{ duration: 2.3, ease: [0.15, 0.7, 0.35, 1], times: [0, 0.35, 1] }}
@@ -104,13 +74,13 @@ export function useConfetti() {
   return [node, fire];
 }
 
-/* ---------- Counter that springs to its new value ---------- */
+/* ---------- Counter that eases to its new value ---------- */
 export function AnimatedNumber({ value = 0, decimals = 0, className = '' }) {
   const ref = useRef(null);
   const prev = useRef(0);
   useEffect(() => {
     const controls = animate(prev.current, value, {
-      duration: 0.8,
+      duration: 0.9,
       ease: [0.2, 0.8, 0.2, 1],
       onUpdate: (v) => {
         if (ref.current) ref.current.textContent = v.toFixed(decimals);
@@ -122,51 +92,64 @@ export function AnimatedNumber({ value = 0, decimals = 0, className = '' }) {
   return <span ref={ref} className={cx('tabular-nums', className)}>{Number(value).toFixed(decimals)}</span>;
 }
 
-/* ---------- 3D tilt on hover ---------- */
-export function TiltCard({ children, className = '', max = 8 }) {
-  const x = useMotionValue(0.5);
-  const y = useMotionValue(0.5);
-  const rx = useSpring(useTransform(y, [0, 1], [max, -max]), { stiffness: 200, damping: 18 });
-  const ry = useSpring(useTransform(x, [0, 1], [-max, max]), { stiffness: 200, damping: 18 });
-  const glowX = useTransform(x, (v) => `${v * 100}%`);
-  const glowY = useTransform(y, (v) => `${v * 100}%`);
+/* ---------- Card with a soft spotlight that follows the cursor ---------- */
+export function Spotlight({ children, className = '', dark = false }) {
+  const x = useMotionValue(-200);
+  const y = useMotionValue(-200);
+  const bg = useMotionTemplate`radial-gradient(360px circle at ${x}px ${y}px, ${dark ? 'rgba(163,184,136,0.16)' : 'rgba(163,184,136,0.28)'}, transparent 65%)`;
   return (
-    <motion.div
-      className={cx('group relative [transform-style:preserve-3d]', className)}
-      style={{ rotateX: rx, rotateY: ry, transformPerspective: 900 }}
+    <div
+      className={cx('group relative overflow-hidden', className)}
       onMouseMove={(e) => {
         const r = e.currentTarget.getBoundingClientRect();
-        x.set((e.clientX - r.left) / r.width);
-        y.set((e.clientY - r.top) / r.height);
+        x.set(e.clientX - r.left);
+        y.set(e.clientY - r.top);
       }}
-      onMouseLeave={() => { x.set(0.5); y.set(0.5); }}
+      onMouseLeave={() => { x.set(-200); y.set(-200); }}
+    >
+      <motion.div className="pointer-events-none absolute inset-0 z-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100" style={{ background: bg }} />
+      <div className="relative z-10 h-full">{children}</div>
+    </div>
+  );
+}
+
+/* ---------- Button that leans toward the cursor ---------- */
+export function Magnetic({ children, strength = 0.25, className = '' }) {
+  const x = useSpring(0, { stiffness: 200, damping: 15 });
+  const y = useSpring(0, { stiffness: 200, damping: 15 });
+  return (
+    <motion.div
+      className={cx('inline-block', className)}
+      style={{ x, y }}
+      onMouseMove={(e) => {
+        const r = e.currentTarget.getBoundingClientRect();
+        x.set((e.clientX - r.left - r.width / 2) * strength);
+        y.set((e.clientY - r.top - r.height / 2) * strength);
+      }}
+      onMouseLeave={() => { x.set(0); y.set(0); }}
     >
       {children}
-      <motion.div
-        className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-        style={{ background: useTransform([glowX, glowY], ([gx, gy]) => `radial-gradient(400px circle at ${gx} ${gy}, rgba(174,187,159,0.25), transparent 45%)`) }}
-      />
     </motion.div>
   );
 }
 
-/* ---------- Rotating highlighted word ---------- */
-export function RotatingWords({ words, interval = 2200, className = '' }) {
+/* ---------- Rotating word in serif italic ---------- */
+export function RotatingWords({ words, interval = 2400, className = '' }) {
   const [i, setI] = useState(0);
   useEffect(() => {
     const t = setInterval(() => setI((n) => (n + 1) % words.length), interval);
     return () => clearInterval(t);
   }, [words.length, interval]);
   return (
-    <span className={cx('relative inline-grid align-bottom', className)}>
-      <AnimatePresence mode="wait">
+    <span className={cx('relative inline-grid overflow-hidden pb-[0.08em] align-bottom', className)}>
+      <AnimatePresence mode="wait" initial={false}>
         <motion.span
           key={words[i]}
-          className="text-gradient col-start-1 row-start-1 whitespace-nowrap"
-          initial={{ y: '60%', opacity: 0, filter: 'blur(8px)' }}
-          animate={{ y: 0, opacity: 1, filter: 'blur(0px)' }}
-          exit={{ y: '-60%', opacity: 0, filter: 'blur(8px)' }}
-          transition={{ duration: 0.45, ease: [0.2, 0.8, 0.2, 1] }}
+          className="serif col-start-1 row-start-1 whitespace-nowrap"
+          initial={{ y: '100%', opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          exit={{ y: '-100%', opacity: 0 }}
+          transition={{ duration: 0.55, ease: [0.2, 0.8, 0.2, 1] }}
         >
           {words[i]}
         </motion.span>
@@ -175,50 +158,76 @@ export function RotatingWords({ words, interval = 2200, className = '' }) {
   );
 }
 
-/* ---------- Page and list entrance helpers ---------- */
+/* ---------- Words that rise in one after another ---------- */
+export function SplitText({ text, className = '', delay = 0, stagger: gap = 0.05 }) {
+  const words = useMemo(() => text.split(' '), [text]);
+  return (
+    <motion.span className={className} initial="hidden" whileInView="show" viewport={{ once: true }} transition={{ staggerChildren: gap, delayChildren: delay }}>
+      {words.map((w, i) => (
+        <span key={i} className="inline-block overflow-hidden pb-[0.1em] align-bottom">
+          <motion.span
+            className="inline-block"
+            variants={{ hidden: { y: '110%' }, show: { y: 0, transition: { duration: 0.7, ease: [0.2, 0.8, 0.2, 1] } } }}
+          >
+            {w}&nbsp;
+          </motion.span>
+        </span>
+      ))}
+    </motion.span>
+  );
+}
+
+/* ---------- Entrance helpers ---------- */
 export const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
-  show: { opacity: 1, y: 0, transition: { type: 'spring', stiffness: 120, damping: 18 } },
+  hidden: { opacity: 0, y: 24, filter: 'blur(6px)' },
+  show: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0.7, ease: [0.2, 0.8, 0.2, 1] } },
 };
 export const stagger = (gap = 0.08, delay = 0) => ({
   hidden: {},
   show: { transition: { staggerChildren: gap, delayChildren: delay } },
 });
 
-export function Page({ children, className = '' }) {
+export function Reveal({ children, className = '', delay = 0, y = 30 }) {
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y: 14, filter: 'blur(6px)' }}
-      animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-      transition={{ duration: 0.5, ease: [0.2, 0.8, 0.2, 1] }}
+      initial={{ opacity: 0, y, filter: 'blur(6px)' }}
+      whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+      viewport={{ once: true, margin: '-60px' }}
+      transition={{ duration: 0.8, ease: [0.2, 0.8, 0.2, 1], delay }}
     >
       {children}
     </motion.div>
   );
 }
 
-/** Reveals children when scrolled into view. */
-export function Reveal({ children, className = '', delay = 0 }) {
+export function Page({ children, className = '' }) {
   return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-60px' }}
-      transition={{ type: 'spring', stiffness: 90, damping: 18, delay }}
-    >
+    <motion.div className={className} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.2, 0.8, 0.2, 1] }}>
       {children}
     </motion.div>
   );
 }
 
 /* ---------- Pulsing live dot ---------- */
-export function LiveDot({ color = 'bg-terra-500', className = '' }) {
+export function LiveDot({ className = '', tone = 'sage' }) {
+  const c = tone === 'ink' ? 'bg-ink-900' : tone === 'cream' ? 'bg-cream-50' : 'bg-sage-500';
   return (
-    <span className={cx('relative inline-flex h-2.5 w-2.5', className)}>
-      <span className={cx('absolute inset-0 animate-pulse-ring rounded-full', color)} />
-      <span className={cx('relative inline-flex h-2.5 w-2.5 rounded-full', color)} />
+    <span className={cx('relative inline-flex h-2 w-2', className)}>
+      <span className={cx('absolute inset-0 animate-pulse-ring rounded-full', c)} />
+      <span className={cx('relative inline-flex h-2 w-2 rounded-full', c)} />
     </span>
+  );
+}
+
+/* ---------- Endless horizontal strip ---------- */
+export function Marquee({ children, className = '' }) {
+  return (
+    <div className={cx('relative overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_12%,black_88%,transparent)]', className)}>
+      <div className="flex w-max animate-marquee gap-3 hover:[animation-play-state:paused]">
+        {children}
+        {children}
+      </div>
+    </div>
   );
 }

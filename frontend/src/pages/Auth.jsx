@@ -1,51 +1,57 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { api, errorMessage } from '../lib/api';
 import { useAuth } from '../store/authStore';
-import { Logo, Spinner } from '../components/ui';
-import { AuroraBackground, fadeUp, stagger } from '../components/fx';
-import { OPTION_GRADIENTS } from '../lib/utils';
+import { Logo, Spinner, ErrorNote } from '../components/ui';
+import Icon from '../components/Icon';
+import { AnimatedNumber, LiveDot, fadeUp, stagger } from '../components/fx';
+import { cx } from '../lib/utils';
 
+/* Right-hand panel: a calm, live product vignette */
 function Showcase() {
-  const bars = [72, 48, 90, 35];
+  const [bars, setBars] = useState([62, 38, 84, 46, 70]);
+  const [people, setPeople] = useState(96);
+  useEffect(() => {
+    const t = setInterval(() => {
+      setBars((b) => b.map((v) => Math.max(18, Math.min(96, v + (Math.random() - 0.5) * 26))));
+      setPeople((p) => (p > 180 ? 96 : p + Math.ceil(Math.random() * 3)));
+    }, 1100);
+    return () => clearInterval(t);
+  }, []);
   return (
-    <div className="relative hidden overflow-hidden bg-night lg:block">
-      <div className="absolute -left-20 top-10 h-96 w-96 animate-blob rounded-full bg-sage-600/50 blur-3xl" />
-      <div className="absolute -bottom-20 right-0 h-96 w-96 animate-blob rounded-full bg-sand-500/40 blur-3xl [animation-delay:-7s]" />
-      <div className="absolute right-20 top-1/3 h-64 w-64 animate-blob rounded-full bg-mist-400/30 blur-3xl [animation-delay:-12s]" />
-      <div className="absolute inset-0 bg-grid-dark" />
+    <div className="relative hidden overflow-hidden bg-ink-950 lg:block">
+      <div className="absolute inset-0 bg-grid-dark [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" />
+      <div className="absolute -right-32 -top-32 h-[32rem] w-[32rem] animate-glow rounded-full bg-sage-500/20 blur-3xl" />
+      <div className="relative flex h-full flex-col justify-between p-14 text-cream-50">
+        <div className="flex items-center gap-2 text-sm text-cream-50/50"><LiveDot /> Live preview</div>
 
-      <div className="relative flex h-full flex-col justify-between p-14 text-white">
-        <motion.div
-          initial={{ opacity: 0, y: 30, rotate: -3 }}
-          animate={{ opacity: 1, y: 0, rotate: -3 }}
-          transition={{ delay: 0.3, type: 'spring' }}
-          className="card-dark ml-auto mt-10 w-80 animate-float p-6"
-        >
-          <p className="text-sm font-bold text-white/60">Live results</p>
-          <div className="mt-4 flex h-40 items-end gap-3">
+        <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3, duration: 0.9, ease: [0.2, 0.8, 0.2, 1] }} className="card-dark mx-auto w-full max-w-md p-7">
+          <div className="flex items-center justify-between">
+            <span className="text-sm font-medium text-cream-50/60">Team pulse · Q4</span>
+            <span className="flex items-center gap-1.5 rounded-full bg-cream-50/[0.06] px-3 py-1 font-data text-xs">
+              <Icon name="users" className="h-3.5 w-3.5" /> <AnimatedNumber value={people} />
+            </span>
+          </div>
+          <div className="mt-8 flex h-44 items-end gap-3">
             {bars.map((h, i) => (
-              <motion.div
-                key={i}
-                className="flex-1 rounded-t-xl"
-                style={{ backgroundImage: `linear-gradient(180deg, ${OPTION_GRADIENTS[i][0]}, ${OPTION_GRADIENTS[i][1]})`, boxShadow: `0 0 20px ${OPTION_GRADIENTS[i][0]}66` }}
-                initial={{ height: 0 }}
-                animate={{ height: [`${h}%`, `${Math.max(20, h - 25)}%`, `${h}%`] }}
-                transition={{ duration: 3 + i * 0.5, repeat: Infinity, ease: 'easeInOut', delay: i * 0.2 }}
-              />
+              <div key={i} className="flex flex-1 flex-col items-center gap-2">
+                <motion.div
+                  className={cx('w-full rounded-xl', i === bars.indexOf(Math.max(...bars)) ? 'bg-sage-400' : 'bg-cream-50/15')}
+                  animate={{ height: `${h}%` }}
+                  transition={{ type: 'spring', stiffness: 80, damping: 16 }}
+                />
+                <span className="font-data text-[11px] text-cream-50/40">{i + 1}</span>
+              </div>
             ))}
           </div>
         </motion.div>
-        <motion.div initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.5, type: 'spring' }} className="card-dark w-72 animate-float-slow p-5">
-          <p className="text-3xl">☁️</p>
-          <p className="mt-2 font-semibold"><span className="text-gradient text-2xl">innovation</span> <span className="text-olive-300">teamwork</span> <span className="text-sm text-mist-300">fun</span></p>
-        </motion.div>
+
         <div>
-          <p className="text-5xl font-semibold leading-tight">
-            Engage any audience <span className="text-gradient">in seconds.</span>
-          </p>
-          <p className="mt-3 text-lg text-white/60">Polls, word clouds and Q&amp;A that come alive on the big screen.</p>
+          <h2 className="max-w-md text-4xl font-semibold leading-tight">
+            Engage any audience <span className="serif text-sage-300">in seconds.</span>
+          </h2>
+          <p className="mt-3 max-w-sm text-cream-50/50">Polls, word clouds and Q&amp;A that come alive on the big screen.</p>
         </div>
       </div>
     </div>
@@ -54,16 +60,16 @@ function Showcase() {
 
 function AuthLayout({ title, subtitle, children, footer }) {
   return (
-    <div className="relative grid min-h-screen lg:grid-cols-2">
-      <AuroraBackground intensity={0.6} />
-      <div className="flex flex-col justify-center px-6 py-10 sm:px-16">
+    <div className="grid min-h-screen bg-cream-100 lg:grid-cols-[1fr_1.05fr]">
+      <div className="relative flex flex-col px-6 py-8 sm:px-14">
         <Logo />
-        <motion.div variants={stagger(0.08, 0.1)} initial="hidden" animate="show" className="card mt-10 w-full max-w-md p-8">
-          <motion.h1 variants={fadeUp} className="text-3xl font-semibold">{title}</motion.h1>
-          <motion.p variants={fadeUp} className="mt-1 text-stone-500">{subtitle}</motion.p>
-          <motion.div variants={fadeUp} className="mt-8">{children}</motion.div>
-          <motion.p variants={fadeUp} className="mt-6 text-sm text-stone-500">{footer}</motion.p>
+        <motion.div variants={stagger(0.08, 0.1)} initial="hidden" animate="show" className="my-auto w-full max-w-sm py-12">
+          <motion.h1 variants={fadeUp} className="text-4xl font-semibold leading-tight">{title}</motion.h1>
+          <motion.p variants={fadeUp} className="mt-2 text-ink-500">{subtitle}</motion.p>
+          <motion.div variants={fadeUp} className="mt-10">{children}</motion.div>
+          <motion.p variants={fadeUp} className="mt-8 text-sm text-ink-500">{footer}</motion.p>
         </motion.div>
+        <p className="text-xs text-ink-400">Protected with encrypted passwords and short-lived sessions.</p>
       </div>
       <Showcase />
     </div>
@@ -73,7 +79,7 @@ function AuthLayout({ title, subtitle, children, footer }) {
 function useAuthSubmit(path) {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
-  const [shake, setShake] = useState(0);
+  const [attempt, setAttempt] = useState(0);
   const setAuth = useAuth((s) => s.setAuth);
   const navigate = useNavigate();
   const location = useLocation();
@@ -86,61 +92,47 @@ function useAuthSubmit(path) {
       navigate(location.state?.from || '/dashboard', { replace: true });
     } catch (err) {
       setError(errorMessage(err));
-      setShake((n) => n + 1);
+      setAttempt((n) => n + 1);
     } finally {
       setBusy(false);
     }
   };
-  return { error, busy, submit, shake };
+  return { error, busy, submit, attempt };
 }
 
-function Field({ id, label, icon, hint, hintError, ...props }) {
+function Field({ id, label, icon, hint, hintStrong, ...props }) {
   return (
     <div>
       <label className="label" htmlFor={id}>{label}</label>
       <div className="relative">
-        <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-lg" aria-hidden="true">{icon}</span>
-        <input id={id} className="input pl-12" {...props} />
+        <Icon name={icon} className="pointer-events-none absolute left-4 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-ink-400" />
+        <input id={id} className="input pl-11" {...props} />
       </div>
-      {hint && <p className={hintError ? 'mt-1 text-xs font-semibold text-terra-600' : 'mt-1 text-xs text-stone-400'}>{hint}</p>}
+      {hint && <p className={cx('mt-1.5 text-xs', hintStrong ? 'font-semibold text-ink-900' : 'text-ink-400')}>{hint}</p>}
     </div>
   );
 }
 
-function ErrorBox({ error, shake }) {
-  return (
-    <AnimatePresence>
-      {error && (
-        <motion.p
-          key={shake}
-          role="alert"
-          initial={{ opacity: 0, x: 0 }}
-          animate={{ opacity: 1, x: [0, -10, 10, -6, 6, 0] }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.45 }}
-          className="rounded-xl border border-terra-200 bg-terra-50 px-4 py-3 text-sm font-semibold text-terra-700"
-        >
-          {error}
-        </motion.p>
-      )}
-    </AnimatePresence>
-  );
+function Errors({ error, attempt }) {
+  return <AnimatePresence>{error && <div key={attempt}><ErrorNote>{error}</ErrorNote></div>}</AnimatePresence>;
 }
 
 export function Login() {
   const [form, setForm] = useState({ email: '', password: '' });
-  const { error, busy, submit, shake } = useAuthSubmit('/auth/login');
+  const { error, busy, submit, attempt } = useAuthSubmit('/auth/login');
   return (
     <AuthLayout
-      title="Welcome back 👋"
+      title={<>Welcome <span className="serif text-sage-600">back</span></>}
       subtitle="Log in to run your live sessions."
-      footer={<>New here? <Link to="/register" className="font-bold text-primary hover:underline">Create an account</Link></>}
+      footer={<>New to PulsePoll? <Link to="/register" className="font-semibold text-ink-900 underline decoration-sage-400 decoration-2 underline-offset-4">Create an account</Link></>}
     >
-      <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); submit(form); }} noValidate>
-        <Field id="email" label="Email" icon="✉️" type="email" autoComplete="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
-        <Field id="password" label="Password" icon="🔒" type="password" autoComplete="current-password" required value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} />
-        <ErrorBox error={error} shake={shake} />
-        <button className="btn btn-primary w-full py-3 text-base" disabled={busy}>{busy && <Spinner className="h-4 w-4" />} Log in →</button>
+      <form className="space-y-5" onSubmit={(e) => { e.preventDefault(); submit(form); }} noValidate>
+        <Field id="email" label="Email" icon="mail" type="email" autoComplete="email" placeholder="you@company.com" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
+        <Field id="password" label="Password" icon="lock" type="password" autoComplete="current-password" placeholder="••••••••" required value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} />
+        <Errors error={error} attempt={attempt} />
+        <button className="btn btn-primary h-12 w-full" disabled={busy}>
+          {busy ? <Spinner className="h-4 w-4" /> : <>Log in <Icon name="arrowRight" className="h-4 w-4" /></>}
+        </button>
       </form>
     </AuthLayout>
   );
@@ -148,32 +140,32 @@ export function Login() {
 
 export function Register() {
   const [form, setForm] = useState({ name: '', email: '', password: '' });
-  const { error, busy, submit, shake } = useAuthSubmit('/auth/register');
+  const { error, busy, submit, attempt } = useAuthSubmit('/auth/register');
   const short = form.password.length > 0 && form.password.length < 8;
   const strength = Math.min(4, Math.floor(form.password.length / 3));
   return (
     <AuthLayout
-      title="Create your account ✨"
+      title={<>Create your <span className="serif text-sage-600">account</span></>}
       subtitle="Free for hosts. Participants never need one."
-      footer={<>Already have an account? <Link to="/login" className="font-bold text-primary hover:underline">Log in</Link></>}
+      footer={<>Already have an account? <Link to="/login" className="font-semibold text-ink-900 underline decoration-sage-400 decoration-2 underline-offset-4">Log in</Link></>}
     >
-      <form className="space-y-4" onSubmit={(e) => { e.preventDefault(); submit(form); }} noValidate>
-        <Field id="name" label="Name" icon="🙂" autoComplete="name" required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
-        <Field id="email" label="Email" icon="✉️" type="email" autoComplete="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
+      <form className="space-y-5" onSubmit={(e) => { e.preventDefault(); submit(form); }} noValidate>
+        <Field id="name" label="Name" icon="user" autoComplete="name" placeholder="Your name" required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} />
+        <Field id="email" label="Email" icon="mail" type="email" autoComplete="email" placeholder="you@company.com" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
         <div>
-          <Field id="password" label="Password" icon="🔒" type="password" autoComplete="new-password" required minLength={8} value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} hint="At least 8 characters" hintError={short} />
-          <div className="mt-2 flex gap-1.5" aria-hidden="true">
+          <Field id="password" label="Password" icon="lock" type="password" autoComplete="new-password" placeholder="At least 8 characters" required minLength={8} value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} hint={short ? 'Use at least 8 characters' : undefined} hintStrong />
+          <div className="mt-2.5 flex gap-1.5" aria-hidden="true">
             {[0, 1, 2, 3].map((i) => (
-              <motion.span
-                key={i}
-                className="h-1.5 flex-1 rounded-full"
-                animate={{ backgroundColor: i < strength ? ['#B5654A', '#C9A66B', '#8E9D7E', '#7E9A6A'][strength - 1] : '#E6EBDF' }}
-              />
+              <span key={i} className="h-1 flex-1 overflow-hidden rounded-full bg-ink-900/10">
+                <motion.span className={cx('block h-full rounded-full', strength >= 3 ? 'bg-sage-500' : 'bg-ink-900')} animate={{ width: i < strength ? '100%' : '0%' }} transition={{ duration: 0.4 }} />
+              </span>
             ))}
           </div>
         </div>
-        <ErrorBox error={error} shake={shake} />
-        <button className="btn btn-primary w-full py-3 text-base" disabled={busy || short}>{busy && <Spinner className="h-4 w-4" />} Create account →</button>
+        <Errors error={error} attempt={attempt} />
+        <button className="btn btn-primary h-12 w-full" disabled={busy || short}>
+          {busy ? <Spinner className="h-4 w-4" /> : <>Create account <Icon name="arrowRight" className="h-4 w-4" /></>}
+        </button>
       </form>
     </AuthLayout>
   );

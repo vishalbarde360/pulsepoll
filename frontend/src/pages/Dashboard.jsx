@@ -3,15 +3,16 @@ import { Link, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { api, errorMessage } from '../lib/api';
 import { useAuth } from '../store/authStore';
-import { HostHeader, StatusChip, Modal, ConfirmModal, EmptyState, Spinner, Toast } from '../components/ui';
-import { AuroraBackground, TiltCard, AnimatedNumber, fadeUp, stagger } from '../components/fx';
-import { formatDate, cx, gradientOf } from '../lib/utils';
+import { HostHeader, StatusChip, Modal, ConfirmModal, EmptyState, Spinner, Toast, ErrorNote } from '../components/ui';
+import Icon from '../components/Icon';
+import { Backdrop, Spotlight, AnimatedNumber, fadeUp, stagger } from '../components/fx';
+import { formatDate, cx } from '../lib/utils';
 
 const FILTERS = [
-  { value: '', label: 'All', icon: '✦' },
-  { value: 'draft', label: 'Drafts', icon: '✏️' },
-  { value: 'live', label: 'Live', icon: '🔴' },
-  { value: 'ended', label: 'Ended', icon: '✅' },
+  { value: '', label: 'All' },
+  { value: 'draft', label: 'Drafts' },
+  { value: 'live', label: 'Live' },
+  { value: 'ended', label: 'Ended' },
 ];
 
 export default function Dashboard() {
@@ -65,93 +66,87 @@ export default function Dashboard() {
   };
 
   const items = data?.items || [];
-  const totals = {
-    sessions: data?.total || 0,
-    participants: items.reduce((a, s) => a + s.participantCount, 0),
-    live: items.filter((s) => s.status === 'live').length,
-  };
   const hour = new Date().getHours();
   const greet = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+  const stats = [
+    { label: 'Sessions', v: data?.total || 0, icon: 'layers' },
+    { label: 'Participants', v: items.reduce((a, s) => a + s.participantCount, 0), icon: 'users', note: 'on this page' },
+    { label: 'Live now', v: items.filter((s) => s.status === 'live').length, icon: 'wifi' },
+  ];
 
   return (
     <div className="relative min-h-screen">
-      <AuroraBackground intensity={0.5} />
+      <Backdrop glow={false} />
       <HostHeader />
-      <main className="mx-auto max-w-6xl px-4 py-8">
-        {/* Welcome banner */}
-        <motion.section
-          initial={{ opacity: 0, y: 20, scale: 0.98 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ type: 'spring', stiffness: 120, damping: 18 }}
-          className="relative overflow-hidden rounded-[2rem] bg-sage-800 p-8 text-paper shadow-2xl shadow-sage-900/30"
-        >
-          <div className="absolute -right-10 -top-20 h-72 w-72 animate-blob rounded-full bg-olive-500/50 blur-3xl" />
-          <div className="absolute -bottom-24 left-10 h-72 w-72 animate-blob rounded-full bg-sage-600/50 blur-3xl [animation-delay:-6s]" />
-          <div className="absolute inset-0 bg-grid-dark" />
-          <div className="relative flex flex-wrap items-end justify-between gap-6">
-            <div>
-              <p className="font-semibold text-white/60">{greet},</p>
-              <h1 className="mt-1 text-4xl font-semibold">
-                {user?.name?.split(' ')[0]} <motion.span className="inline-block" animate={{ rotate: [0, 18, -8, 18, 0] }} transition={{ duration: 1.6, repeat: Infinity, repeatDelay: 2 }}>👋</motion.span>
-              </h1>
-              <p className="mt-2 text-white/70">Build a poll, go live, and watch the room light up.</p>
-            </div>
-            <motion.button whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="btn btn-primary px-7 py-3.5 text-base" onClick={() => setCreating(true)}>
-              ＋ New session
-            </motion.button>
+      <main className="mx-auto max-w-6xl px-5 py-10">
+        {/* Heading */}
+        <motion.div variants={stagger(0.08)} initial="hidden" animate="show" className="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <motion.p variants={fadeUp} className="eyebrow">{greet}</motion.p>
+            <motion.h1 variants={fadeUp} className="mt-3 text-5xl font-semibold">
+              {user?.name?.split(' ')[0]}<span className="serif text-sage-600">’s sessions</span>
+            </motion.h1>
           </div>
-          <div className="relative mt-8 grid grid-cols-3 gap-3">
-            {[
-              { label: 'Sessions', v: totals.sessions, icon: '🗂️' },
-              { label: 'Participants (this page)', v: totals.participants, icon: '👥' },
-              { label: 'Live now', v: totals.live, icon: '🔴' },
-            ].map((t, i) => (
-              <motion.div key={t.label} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 + i * 0.1 }} className="card-dark p-4">
-                <p className="text-xs font-bold text-white/60 sm:text-sm">{t.icon} {t.label}</p>
-                <p className="mt-1 font-data text-3xl font-semibold"><AnimatedNumber value={t.v} /></p>
-              </motion.div>
-            ))}
-          </div>
-        </motion.section>
+          <motion.button variants={fadeUp} whileTap={{ scale: 0.96 }} className="btn btn-primary h-12 px-6" onClick={() => setCreating(true)}>
+            <Icon name="plus" className="h-4 w-4" /> New session
+          </motion.button>
+        </motion.div>
 
-        <div className="mt-8 flex flex-wrap items-center gap-3">
-          <div className="relative w-full max-w-xs">
-            <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2" aria-hidden="true">🔎</span>
-            <input className="input pl-11" placeholder="Search sessions…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search sessions" />
-          </div>
-          <div className="flex rounded-2xl border border-sage-100 bg-white/80 p-1 backdrop-blur" role="tablist">
+        {/* Stats */}
+        <motion.div className="mt-10 grid gap-3 sm:grid-cols-3" variants={stagger(0.08, 0.2)} initial="hidden" animate="show">
+          {stats.map((s, i) => (
+            <motion.div key={s.label} variants={fadeUp} className={cx('flex items-center justify-between rounded-3xl p-6', i === 0 ? 'bg-ink-900 text-cream-50' : 'card')}>
+              <div>
+                <p className={cx('text-sm', i === 0 ? 'text-cream-50/55' : 'text-ink-500')}>{s.label} {s.note && <span className="text-xs opacity-70">· {s.note}</span>}</p>
+                <p className="mt-1 font-data text-4xl font-semibold tracking-tight"><AnimatedNumber value={s.v} /></p>
+              </div>
+              <span className={cx('grid h-12 w-12 place-items-center rounded-2xl', i === 0 ? 'bg-sage-400 text-ink-950' : 'bg-ink-900/[0.05] text-ink-700')}>
+                <Icon name={s.icon} />
+              </span>
+            </motion.div>
+          ))}
+        </motion.div>
+
+        {/* Toolbar */}
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex rounded-full border hairline bg-cream-50 p-1" role="tablist">
             {FILTERS.map((f) => (
               <button
                 key={f.value}
                 role="tab"
                 aria-selected={status === f.value}
                 onClick={() => { setStatus(f.value); setPage(1); }}
-                className={cx('relative rounded-xl px-3.5 py-2 text-sm font-bold transition-colors', status === f.value ? 'text-white' : 'text-stone-600 hover:text-primary')}
+                className={cx('relative rounded-full px-4 py-2 text-sm font-semibold transition-colors', status === f.value ? 'text-cream-50' : 'text-ink-500 hover:text-ink-900')}
               >
-                {status === f.value && <motion.span layoutId="dash-filter" className="absolute inset-0 rounded-xl bg-gradient-to-r from-sage-600 to-olive-500 shadow-md shadow-olive-500/30" transition={{ type: 'spring', stiffness: 400, damping: 30 }} />}
-                <span className="relative">{f.icon} {f.label}</span>
+                {status === f.value && <motion.span layoutId="dash-filter" className="absolute inset-0 rounded-full bg-ink-900" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}
+                <span className="relative">{f.label}</span>
               </button>
             ))}
           </div>
+          <div className="relative w-full max-w-xs">
+            <Icon name="search" className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-400" />
+            <input className="input h-11 min-h-0 rounded-full pl-11" placeholder="Search sessions" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search sessions" />
+          </div>
         </div>
 
+        {/* Grid */}
         <div className="mt-6">
           {!data ? (
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {Array.from({ length: 6 }).map((_, i) => <div key={i} className="skeleton h-52 rounded-3xl" />)}
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {Array.from({ length: 6 }).map((_, i) => <div key={i} className="skeleton h-56 rounded-3xl" />)}
             </div>
           ) : items.length === 0 ? (
             <EmptyState
-              icon="🗳️"
+              icon="layers"
               title={query || status ? 'No sessions match' : 'No sessions yet'}
               text={query || status ? 'Try another search or filter.' : 'Create your first session and add a question. It takes under a minute.'}
-              action={!query && !status && <button className="btn btn-primary" onClick={() => setCreating(true)}>Create a session ✨</button>}
+              action={!query && !status && <button className="btn btn-primary" onClick={() => setCreating(true)}><Icon name="plus" className="h-4 w-4" /> Create a session</button>}
             />
           ) : (
-            <motion.div key={`${status}-${query}-${page}`} className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" variants={stagger(0.07)} initial="hidden" animate="show">
-              {items.map((s, i) => (
+            <motion.div key={`${status}-${query}-${page}`} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" variants={stagger(0.06)} initial="hidden" animate="show">
+              {items.map((s) => (
                 <motion.div key={s.id} variants={fadeUp}>
-                  <SessionCard s={s} index={i} onDuplicate={() => duplicate(s)} onDelete={() => setToDelete(s)} />
+                  <SessionCard s={s} onDuplicate={() => duplicate(s)} onDelete={() => setToDelete(s)} />
                 </motion.div>
               ))}
             </motion.div>
@@ -160,9 +155,9 @@ export default function Dashboard() {
 
         {data && data.pages > 1 && (
           <div className="mt-10 flex items-center justify-center gap-3">
-            <button className="btn btn-secondary" disabled={page <= 1} onClick={() => setPage((p) => p - 1)}>← Prev</button>
-            <span className="rounded-full bg-white px-4 py-2 text-sm font-bold text-stone-500 shadow-sm">Page {page} of {data.pages}</span>
-            <button className="btn btn-secondary" disabled={page >= data.pages} onClick={() => setPage((p) => p + 1)}>Next →</button>
+            <button className="btn btn-secondary" disabled={page <= 1} onClick={() => setPage((p) => p - 1)}><Icon name="arrowLeft" className="h-4 w-4" /> Prev</button>
+            <span className="font-data text-sm text-ink-500">{page} / {data.pages}</span>
+            <button className="btn btn-secondary" disabled={page >= data.pages} onClick={() => setPage((p) => p + 1)}>Next <Icon name="arrowRight" className="h-4 w-4" /></button>
           </div>
         )}
       </main>
@@ -182,36 +177,42 @@ export default function Dashboard() {
   );
 }
 
-function SessionCard({ s, index, onDuplicate, onDelete }) {
-  const primary =
-    s.status === 'live'
-      ? { to: `/sessions/${s.id}/present`, label: 'Present ▶' }
-      : s.status === 'ended'
-        ? { to: `/sessions/${s.id}/summary`, label: 'View summary' }
-        : { to: `/sessions/${s.id}/edit`, label: 'Edit ✏️' };
+function SessionCard({ s, onDuplicate, onDelete }) {
+  const live = s.status === 'live';
+  const primary = live
+    ? { to: `/sessions/${s.id}/present`, label: 'Present', icon: 'play' }
+    : s.status === 'ended'
+      ? { to: `/sessions/${s.id}/summary`, label: 'Summary', icon: 'chart' }
+      : { to: `/sessions/${s.id}/edit`, label: 'Edit', icon: 'edit' };
   return (
-    <TiltCard className="h-full rounded-3xl" max={6}>
-      <article className="card relative flex h-full flex-col overflow-hidden p-5">
-        <div className="absolute inset-x-0 top-0 h-1.5" style={{ backgroundImage: gradientOf(index) }} />
-        <div className="absolute -right-10 -top-10 h-28 w-28 rounded-full opacity-20 blur-2xl" style={{ backgroundImage: gradientOf(index) }} />
-        <div className="relative flex items-start justify-between gap-2">
-          <StatusChip status={s.status} />
-          {s.status === 'live' && s.code && <span className="text-gradient font-data text-sm font-semibold tracking-widest">{s.code}</span>}
-        </div>
-        <h2 className="relative mt-4 line-clamp-2 text-lg font-semibold">{s.title}</h2>
-        <p className="relative mt-1 text-sm font-medium text-stone-500">📅 {formatDate(s.createdAt)}</p>
-        <div className="relative mb-5 mt-4 flex gap-2 text-sm font-bold">
-          <span className="rounded-full bg-sage-50 px-3 py-1 text-sage-700">❓ {s.questionCount}</span>
-          <span className="rounded-full bg-sand-50 px-3 py-1 text-sand-700">👥 {s.participantCount}</span>
-        </div>
-        <div className="relative mt-auto flex items-center gap-1.5 border-t border-sage-50 pt-4">
-          <Link to={primary.to} className="btn btn-primary min-h-10 flex-1 py-2 text-sm">{primary.label}</Link>
-          {s.status === 'live' && <Link to={`/sessions/${s.id}/edit`} className="btn btn-ghost min-h-10 px-3 text-sm">Edit</Link>}
-          <motion.button whileHover={{ rotate: 12 }} className="btn btn-ghost min-h-10 px-3 text-sm" onClick={onDuplicate} title="Duplicate" aria-label="Duplicate session">⧉</motion.button>
-          <motion.button whileHover={{ rotate: -12 }} className="btn btn-ghost min-h-10 px-3 text-sm text-terra-600 hover:bg-terra-50 hover:text-terra-700" onClick={onDelete} title="Delete" aria-label="Delete session">🗑</motion.button>
-        </div>
-      </article>
-    </TiltCard>
+    <motion.div whileHover={{ y: -4 }} transition={{ type: 'spring', stiffness: 300, damping: 22 }} className="h-full">
+      <Spotlight dark={live} className={cx('h-full rounded-3xl', live ? 'border-beam bg-ink-900 text-cream-50' : 'card')}>
+        <article className="flex h-full flex-col p-6">
+          <div className="flex items-start justify-between gap-2">
+            <StatusChip status={s.status} dark={live} />
+            {live && s.code && <span className="font-data text-sm font-semibold tracking-[0.2em] text-sage-300">{s.code}</span>}
+          </div>
+          <h2 className="mt-5 line-clamp-2 text-xl font-semibold leading-snug">{s.title}</h2>
+          <p className={cx('mt-2 flex items-center gap-1.5 text-sm', live ? 'text-cream-50/50' : 'text-ink-400')}>
+            <Icon name="calendar" className="h-3.5 w-3.5" /> {formatDate(s.createdAt)}
+          </p>
+          <div className={cx('mt-5 flex gap-5 text-sm', live ? 'text-cream-50/70' : 'text-ink-600')}>
+            <span className="flex items-center gap-1.5"><Icon name="help" className="h-4 w-4" /> {s.questionCount} questions</span>
+            <span className="flex items-center gap-1.5"><Icon name="users" className="h-4 w-4" /> {s.participantCount}</span>
+          </div>
+          <div className={cx('mt-auto flex items-center gap-1 pt-6', live ? 'border-cream-50/10' : '')}>
+            <Link to={primary.to} className={cx('btn min-h-10 flex-1', live ? 'btn-accent' : 'btn-primary')}>
+              <Icon name={primary.icon} className="h-4 w-4" /> {primary.label}
+            </Link>
+            {live && (
+              <Link to={`/sessions/${s.id}/edit`} className="btn btn-glass min-h-10 px-3" aria-label="Edit questions"><Icon name="edit" className="h-4 w-4" /></Link>
+            )}
+            <button className={cx('btn min-h-10 px-3', live ? 'btn-glass' : 'btn-ghost')} onClick={onDuplicate} title="Duplicate" aria-label="Duplicate session"><Icon name="copy" className="h-4 w-4" /></button>
+            <button className={cx('btn min-h-10 px-3', live ? 'btn-glass' : 'btn-ghost')} onClick={onDelete} title="Delete" aria-label="Delete session"><Icon name="trash" className="h-4 w-4" /></button>
+          </div>
+        </article>
+      </Spotlight>
+    </motion.div>
   );
 }
 
@@ -237,7 +238,7 @@ function CreateModal({ open, onClose, onCreated }) {
     }
   };
   return (
-    <Modal open={open} onClose={onClose} title="✨ New session">
+    <Modal open={open} onClose={onClose} title="New session">
       <form onSubmit={submit}>
         <label className="label" htmlFor="session-title">Session name</label>
         <input id="session-title" className="input" autoFocus maxLength={120} placeholder="e.g. Friday all-hands" value={title} onChange={(e) => setTitle(e.target.value)} />
@@ -247,22 +248,21 @@ function CreateModal({ open, onClose, onCreated }) {
               <motion.button
                 type="button"
                 key={idea}
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1 + i * 0.05 }}
-                whileHover={{ y: -2 }}
                 onClick={() => setTitle(idea)}
-                className="rounded-full border border-sage-100 bg-sage-50 px-3 py-1 text-xs font-bold text-sage-700 hover:border-primary"
+                className="rounded-full border hairline bg-white px-3 py-1 text-xs font-medium text-ink-600 transition hover:border-ink-900 hover:text-ink-900"
               >
                 {idea}
               </motion.button>
             ))}
           </AnimatePresence>
         </div>
-        {error && <p className="mt-2 text-sm font-semibold text-terra-600">{error}</p>}
-        <div className="mt-6 flex justify-end gap-2">
+        {error && <div className="mt-3"><ErrorNote>{error}</ErrorNote></div>}
+        <div className="mt-7 flex justify-end gap-2">
           <button type="button" className="btn btn-ghost" onClick={onClose}>Cancel</button>
-          <button className="btn btn-primary" disabled={busy || !title.trim()}>{busy && <Spinner className="h-4 w-4" />} Create →</button>
+          <button className="btn btn-primary" disabled={busy || !title.trim()}>{busy ? <Spinner className="h-4 w-4" /> : <>Create <Icon name="arrowRight" className="h-4 w-4" /></>}</button>
         </div>
       </form>
     </Modal>

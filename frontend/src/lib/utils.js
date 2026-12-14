@@ -43,11 +43,11 @@ export function cleanCode(input) {
 export const joinUrl = (code) => `${window.location.origin}/join/${code}`;
 
 export const QUESTION_TYPES = {
-  mcq: { label: 'Multiple choice', short: 'Choice', icon: '◉', hint: 'One answer from 2 to 8 options' },
-  multi: { label: 'Multiple select', short: 'Multi', icon: '☑', hint: 'Pick several options' },
-  rating: { label: 'Rating scale', short: 'Rating', icon: '★', hint: '1 to 5 stars' },
-  cloud: { label: 'Word cloud', short: 'Cloud', icon: '☁', hint: 'Up to 3 short words' },
-  open: { label: 'Open text', short: 'Open', icon: '✎', hint: 'Free text answers' },
+  mcq: { label: 'Multiple choice', short: 'Choice', icon: 'radio', hint: 'One answer from 2 to 8 options' },
+  multi: { label: 'Multiple select', short: 'Multi', icon: 'listCheck', hint: 'Pick several options' },
+  rating: { label: 'Rating scale', short: 'Rating', icon: 'star', hint: '1 to 5 stars' },
+  cloud: { label: 'Word cloud', short: 'Cloud', icon: 'cloud', hint: 'Up to 3 short words' },
+  open: { label: 'Open text', short: 'Open', icon: 'text', hint: 'Free text answers' },
 };
 
 export function formatDate(d) {
@@ -57,20 +57,22 @@ export function formatDate(d) {
 
 export const cx = (...classes) => classes.filter(Boolean).join(' ');
 
-export const OPTION_COLORS = ['#5E6C52', '#AD8259', '#6C7F75', '#C9A66B', '#7E784C', '#B5654A', '#8E9D7E', '#57402D'];
-
-// Earthy gradient pairs used for bars, option buttons and avatars.
-export const OPTION_GRADIENTS = [
-  ['#738365', '#4B5742'], // sage
-  ['#C29C72', '#8F6A47'], // sand
-  ['#889A90', '#56675E'], // mist
-  ['#D9BE86', '#B18C50'], // gold
-  ['#9B9463', '#65603C'], // olive
-  ['#C77F64', '#9B5039'], // terracotta
-  ['#AEBB9F', '#738365'], // light sage
-  ['#72543A', '#3E2E21'], // walnut
-];
-export const gradientOf = (i) => {
-  const [a, b] = OPTION_GRADIENTS[i % OPTION_GRADIENTS.length];
-  return `linear-gradient(135deg, ${a}, ${b})`;
+// Only ink and sage tones: options are told apart by letter (A, B, C...) and position, not by colour.
+export const PALETTE = {
+  ink: '#181B17',
+  inkSoft: '#5F665C',
+  sage: '#A3B888',
+  sageDeep: '#6E8456',
+  sageLight: '#D2DFC0',
+  cream: '#F5F2EA',
 };
+export const OPTION_COLORS = ['#181B17', '#A3B888', '#5F665C', '#6E8456', '#A9AFA6', '#D2DFC0', '#343933', '#BACC9F'];
+export const OPTION_COLORS_DARK = ['#A3B888', '#F5F2EA', '#6E8456', '#D2DFC0', '#A9AFA6', '#BACC9F', '#7F877C', '#E7EEDD'];
+export const letter = (i) => String.fromCharCode(65 + i);
+export const initials = (name = '') =>
+  name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((w) => w[0].toUpperCase())
+    .join('') || '?';

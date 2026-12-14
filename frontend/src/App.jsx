@@ -60,11 +60,14 @@ export default function App() {
 
 function NotFound() {
   return (
-    <div className="grid min-h-screen place-items-center p-6 text-center">
+    <div className="grid min-h-screen place-items-center bg-cream-100 p-6 text-center">
       <div>
-        <p className="font-data text-7xl font-semibold text-primary">404</p>
-        <p className="mt-2 text-lg text-stone-600">This page wandered off.</p>
-        <a href="/" className="btn btn-primary mt-6">Go home</a>
+        <p className="eyebrow">Error 404</p>
+        <p className="mt-3 font-data text-8xl font-semibold tracking-tight text-ink-900">
+          4<span className="serif text-sage-600">0</span>4
+        </p>
+        <p className="mt-3 text-lg text-ink-500">This page wandered off.</p>
+        <a href="/" className="btn btn-primary mt-8">Back home</a>
       </div>
     </div>
   );

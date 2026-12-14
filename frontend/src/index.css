@@ -1,220 +1,199 @@
 @import "tailwindcss";
 
 /* ============================================================
-   PulsePoll · Earthy editorial theme
-   Cream paper, sage greens, dark olive, warm sand accents.
+   PulsePoll · premium, modern, 3 colours only
+   1. Ink    – deep green-black   (text, dark surfaces, buttons)
+   2. Sage   – soft green accent  (highlights, charts, live states)
+   3. Cream  – warm off-white     (backgrounds, cards)
+   Every other shade below is a tint of one of these three.
    ============================================================ */
 @theme {
-  --color-primary: #3f4a37;
-  --color-primary-dark: #2f3829;
-  --color-primary-soft: #e6ebdf;
-  --color-secondary: #ad8259;
-  --color-accent: #c9a66b;
-  --color-ink: #23231f;
-  --color-night: #262722;
-  --color-surface: #efebe4;
-  --color-paper: #faf8f4;
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-transparent: transparent;
+  --color-current: currentColor;
 
-  /* sage (main green) */
-  --color-sage-50: #f3f5ef;
-  --color-sage-100: #e6ebdf;
-  --color-sage-200: #cdd6c2;
-  --color-sage-300: #aebb9f;
-  --color-sage-400: #8e9d7e;
-  --color-sage-500: #738365;
-  --color-sage-600: #5e6c52;
-  --color-sage-700: #4b5742;
-  --color-sage-800: #3a4434;
-  --color-sage-900: #2a3126;
+  --color-ink-50: #f4f5f3;
+  --color-ink-100: #e6e8e4;
+  --color-ink-200: #cdd1cb;
+  --color-ink-300: #a9afa6;
+  --color-ink-400: #7f877c;
+  --color-ink-500: #5f665c;
+  --color-ink-600: #474d45;
+  --color-ink-700: #343933;
+  --color-ink-800: #232722;
+  --color-ink-900: #181b17;
+  --color-ink-950: #0f110e;
 
-  /* olive (deeper, browner green) */
-  --color-olive-50: #f5f4ec;
-  --color-olive-100: #e8e6d4;
-  --color-olive-200: #d3cfaf;
-  --color-olive-300: #b7b184;
-  --color-olive-400: #9b9463;
-  --color-olive-500: #7e784c;
-  --color-olive-600: #65603c;
-  --color-olive-700: #4f4b30;
-  --color-olive-800: #3c3925;
-  --color-olive-900: #2c2a1c;
+  --color-sage-50: #f4f7f0;
+  --color-sage-100: #e7eedd;
+  --color-sage-200: #d2dfc0;
+  --color-sage-300: #bacc9f;
+  --color-sage-400: #a3b888;
+  --color-sage-500: #8aa06e;
+  --color-sage-600: #6e8456;
+  --color-sage-700: #566845;
+  --color-sage-800: #445237;
+  --color-sage-900: #36412d;
 
-  /* sand (warm beige / tan) */
-  --color-sand-50: #faf6f0;
-  --color-sand-100: #f2e9dc;
-  --color-sand-200: #e5d3ba;
-  --color-sand-300: #d4b894;
-  --color-sand-400: #c29c72;
-  --color-sand-500: #ad8259;
-  --color-sand-600: #8f6a47;
-  --color-sand-700: #72543a;
-  --color-sand-800: #57402d;
-  --color-sand-900: #3e2e21;
-
-  /* mist (grey-green) */
-  --color-mist-50: #f2f5f3;
-  --color-mist-100: #e2e9e5;
-  --color-mist-200: #c7d3cc;
-  --color-mist-300: #a9b8b0;
-  --color-mist-400: #889a90;
-  --color-mist-500: #6c7f75;
-  --color-mist-600: #56675e;
-  --color-mist-700: #44524b;
-
-  /* gold, clay and terracotta for highlights and warnings */
-  --color-gold-50: #fbf7ee;
-  --color-gold-100: #f4ead3;
-  --color-gold-300: #d9be86;
-  --color-gold-400: #c9a66b;
-  --color-gold-500: #b18c50;
-  --color-gold-700: #7a5f33;
-  --color-clay-400: #c8915f;
-  --color-clay-500: #b97a45;
-  --color-terra-50: #f8efeb;
-  --color-terra-100: #f0ddd5;
-  --color-terra-200: #e3bfb0;
-  --color-terra-300: #d59f8a;
-  --color-terra-400: #c77f64;
-  --color-terra-500: #b5654a;
-  --color-terra-600: #9b5039;
-  --color-terra-700: #7d3f2d;
+  --color-cream-50: #fbfaf6;
+  --color-cream-100: #f5f2ea;
+  --color-cream-200: #ece7db;
+  --color-cream-300: #ded6c5;
+  --color-cream-400: #c9bea8;
 
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
   --font-data: "Inter", ui-sans-serif, system-ui, sans-serif;
 
   --animate-float: float 7s ease-in-out infinite;
-  --animate-float-slow: float 10s ease-in-out infinite;
-  --animate-blob: blob 26s ease-in-out infinite;
-  --animate-gradient: gradient-pan 10s ease infinite;
-  --animate-shine: shine 3.6s ease-in-out infinite;
-  --animate-spin-slow: spin 30s linear infinite;
-  --animate-marquee: marquee 40s linear infinite;
-  --animate-pulse-ring: pulse-ring 2.4s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
-  --animate-wiggle: wiggle 1.6s ease-in-out infinite;
-  --animate-rise: rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-pulse-ring: pulse-ring 2.2s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+  --animate-spin-slow: spin 18s linear infinite;
+  --animate-shine: shine 3.4s ease-in-out infinite;
+  --animate-glow: glow 6s ease-in-out infinite;
 }
 
-/* keyframes are global so plain CSS can use them too */
 @keyframes float {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-10px); }
-}
-@keyframes blob {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(24px, -18px) scale(1.04); }
-}
-@keyframes gradient-pan {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-}
-@keyframes shine {
-  0% { transform: translateX(-120%) skewX(-20deg); }
-  60%, 100% { transform: translateX(260%) skewX(-20deg); }
 }
 @keyframes marquee {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
 @keyframes pulse-ring {
-  0% { transform: scale(0.8); opacity: 0.6; }
-  100% { transform: scale(2.1); opacity: 0; }
+  0% { transform: scale(0.8); opacity: 0.7; }
+  100% { transform: scale(2.2); opacity: 0; }
 }
-@keyframes wiggle {
-  0%, 100% { transform: rotate(-5deg); }
-  50% { transform: rotate(5deg); }
+@keyframes shine {
+  0% { transform: translateX(-120%) skewX(-20deg); }
+  60%, 100% { transform: translateX(300%) skewX(-20deg); }
 }
-@keyframes rise {
-  from { opacity: 0; transform: translateY(18px); }
-  to { opacity: 1; transform: translateY(0); }
+@keyframes glow {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.08); }
+}
+@keyframes beam {
+  to { --beam-angle: 360deg; }
+}
+@property --beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
 }
 
 @layer base {
   html, body, #root { min-height: 100%; }
   body {
-    @apply bg-surface text-ink font-sans antialiased;
+    @apply bg-cream-100 font-sans text-ink-900 antialiased;
+    font-feature-settings: "ss01", "cv11";
   }
-  h1, h2, h3 { letter-spacing: -0.02em; }
-  ::selection { background: #cdd6c2; color: #23231f; }
-  :focus-visible { @apply outline-none ring-2 ring-sage-600 ring-offset-2 ring-offset-paper; }
+  h1, h2, h3 { letter-spacing: -0.035em; }
+  ::selection { background: var(--color-sage-300); color: var(--color-ink-950); }
+  :focus-visible { @apply outline-none ring-2 ring-sage-500 ring-offset-2 ring-offset-cream-100; }
   ::-webkit-scrollbar { width: 10px; height: 10px; }
-  ::-webkit-scrollbar-thumb { background: #aebb9f; border-radius: 99px; border: 3px solid transparent; background-clip: content-box; }
+  ::-webkit-scrollbar-thumb { background: var(--color-ink-200); border-radius: 99px; border: 3px solid transparent; background-clip: content-box; }
 }
 
 @layer components {
-  /* Pill buttons, like the reference design */
   .btn {
-    @apply relative inline-flex min-h-11 items-center justify-center gap-2 overflow-hidden rounded-full px-6 py-2.5 font-semibold
-      transition duration-300 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50;
+    @apply relative inline-flex min-h-11 items-center justify-center gap-2 overflow-hidden rounded-full px-6 py-2.5 text-sm font-semibold
+      transition duration-300 ease-out active:scale-[0.97] disabled:pointer-events-none disabled:opacity-40;
   }
   .btn-primary {
-    @apply bg-primary text-paper shadow-md shadow-sage-900/15 hover:-translate-y-0.5 hover:bg-primary-dark hover:shadow-lg hover:shadow-sage-900/20;
+    @apply bg-ink-900 text-cream-50 shadow-[0_8px_24px_-10px_rgba(15,17,14,0.6)] hover:-translate-y-0.5 hover:bg-ink-800;
   }
-  .btn-primary::after {
+  .btn-primary::after,
+  .btn-accent::after {
     content: "";
     position: absolute;
     inset: 0;
-    width: 35%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
+    width: 40%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
     transform: translateX(-120%) skewX(-20deg);
-    transition: transform 0.7s ease;
+    transition: transform 0.8s ease;
     pointer-events: none;
   }
-  .btn-primary:hover::after { transform: translateX(320%) skewX(-20deg); }
+  .btn-primary:hover::after,
+  .btn-accent:hover::after { transform: translateX(320%) skewX(-20deg); }
+  .btn-accent {
+    @apply bg-sage-400 text-ink-950 shadow-[0_8px_30px_-10px_rgba(163,184,136,0.9)] hover:-translate-y-0.5 hover:bg-sage-300;
+  }
   .btn-light {
-    @apply bg-paper text-ink shadow-md hover:-translate-y-0.5 hover:bg-white;
+    @apply bg-cream-50 text-ink-900 hover:-translate-y-0.5 hover:bg-white;
   }
   .btn-secondary {
-    @apply border border-sage-200 bg-paper text-ink hover:-translate-y-0.5 hover:border-sage-500 hover:shadow-md hover:shadow-sage-900/10;
+    @apply border border-ink-900/10 bg-cream-50 text-ink-900 hover:-translate-y-0.5 hover:border-ink-900/25 hover:shadow-[0_10px_30px_-15px_rgba(15,17,14,0.35)];
   }
   .btn-ghost {
-    @apply text-sage-800 hover:bg-sage-100;
+    @apply text-ink-600 hover:bg-ink-900/5 hover:text-ink-900;
   }
   .btn-danger {
-    @apply bg-terra-500 text-white shadow-md shadow-terra-500/25 hover:-translate-y-0.5 hover:bg-terra-600;
+    @apply border border-ink-900 bg-cream-50 text-ink-900 hover:bg-ink-900 hover:text-cream-50;
   }
   .btn-glass {
-    @apply border border-white/15 bg-white/10 text-paper backdrop-blur-md hover:bg-white/20;
+    @apply border border-cream-50/10 bg-cream-50/[0.06] text-cream-100 backdrop-blur-md hover:border-cream-50/25 hover:bg-cream-50/[0.12];
   }
   .card {
-    @apply rounded-[1.75rem] border border-sand-100 bg-paper shadow-[0_10px_40px_-18px_rgba(42,49,38,0.25)];
+    @apply rounded-3xl border border-ink-900/[0.07] bg-cream-50 shadow-[0_1px_0_rgba(255,255,255,0.8)_inset,0_20px_50px_-30px_rgba(15,17,14,0.35)];
   }
   .card-dark {
-    @apply rounded-[1.75rem] border border-white/10 bg-white/[0.06] shadow-2xl backdrop-blur-xl;
+    @apply rounded-3xl border border-cream-50/[0.08] bg-cream-50/[0.04] backdrop-blur-xl;
   }
   .input {
-    @apply min-h-11 w-full rounded-2xl border border-sand-200 bg-white px-4 py-2.5 text-ink transition placeholder:text-sand-400
-      focus:border-sage-500 focus:outline-none focus:ring-4 focus:ring-sage-500/15;
+    @apply min-h-12 w-full rounded-2xl border border-ink-900/10 bg-white px-4 py-3 text-ink-900 transition placeholder:text-ink-300
+      focus:border-ink-900/40 focus:outline-none focus:ring-4 focus:ring-sage-300/40;
   }
-  .label { @apply mb-1.5 block text-sm font-semibold text-sage-800; }
-  .chip { @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wider; }
-  .eyebrow { @apply text-xs font-semibold uppercase tracking-[0.2em] text-sage-600; }
-  /* Kept for compatibility: a quiet olive tone instead of a loud rainbow */
-  .text-gradient {
-    @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(100deg, #4b5742, #8e9d7e, #ad8259, #4b5742);
-    background-size: 300% 100%;
-    animation: gradient-pan 10s ease infinite;
-  }
-  .gradient-border {
+  .label { @apply mb-2 block text-[13px] font-semibold text-ink-700; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em]; }
+  .eyebrow { @apply inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.25em] text-ink-500; }
+  .serif { font-family: var(--font-serif); font-weight: 400; font-style: italic; letter-spacing: -0.01em; }
+  .hairline { @apply border-ink-900/[0.07]; }
+
+  /* Animated conic border, used on highlighted cards */
+  .border-beam {
     position: relative;
-    background: linear-gradient(#faf8f4, #faf8f4) padding-box,
-      linear-gradient(120deg, #8e9d7e, #d4b894, #5e6c52) border-box;
-    border: 1.5px solid transparent;
+    isolation: isolate;
+  }
+  .border-beam::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: conic-gradient(from var(--beam-angle), transparent 0deg, var(--color-sage-400) 60deg, transparent 120deg, transparent 360deg);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    animation: beam 5s linear infinite;
   }
 }
 
-/* Very faint paper grain */
+/* Background textures */
 .bg-grid {
-  background-image: radial-gradient(rgba(94, 108, 82, 0.12) 1px, transparent 1px);
-  background-size: 24px 24px;
+  background-image: linear-gradient(rgba(15, 17, 14, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(15, 17, 14, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
 }
 .bg-grid-dark {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
-  background-size: 26px 26px;
+  background-image: linear-gradient(rgba(245, 242, 234, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(245, 242, 234, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.07;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 .skeleton {
-  background: linear-gradient(90deg, #ece6dc 25%, #e2dacd 37%, #ece6dc 63%);
+  background: linear-gradient(90deg, var(--color-cream-200) 25%, var(--color-cream-300) 37%, var(--color-cream-200) 63%);
   background-size: 400% 100%;
   animation: shimmer 1.6s ease infinite;
 }

@@ -1,38 +1,32 @@
 import { PieChart, Pie, Cell, ResponsiveContainer, Legend, Tooltip } from 'recharts';
 
 export default function PieResults({ rows, size, dark }) {
-  const data = rows.map((r) => ({ name: r.label, value: r.count, color: r.color }));
+  const data = rows.map((r) => ({ name: `${r.tag}. ${r.label}`, value: r.count, color: r.color }));
   const hasVotes = data.some((d) => d.value > 0);
-  const empty = [{ name: 'No votes yet', value: 1, color: dark ? 'rgba(255,255,255,.12)' : '#E6EBDF' }];
+  const empty = [{ name: 'No votes yet', value: 1, color: dark ? 'rgba(245,242,234,.08)' : 'rgba(24,27,23,.06)' }];
+  const shown = hasVotes ? data : empty;
   return (
     <div style={{ height: size === 'lg' ? '55vh' : 300 }}>
       <ResponsiveContainer width="100%" height="100%">
         <PieChart>
-          <defs>
-            {data.map((d, i) => (
-              <radialGradient key={i} id={`pie-g-${i}`} cx="50%" cy="50%" r="70%">
-                <stop offset="30%" stopColor={d.color} stopOpacity={0.75} />
-                <stop offset="100%" stopColor={d.color} stopOpacity={1} />
-              </radialGradient>
-            ))}
-          </defs>
           <Pie
-            data={hasVotes ? data : empty}
+            data={shown}
             dataKey="value"
             nameKey="name"
-            innerRadius="48%"
-            outerRadius="82%"
-            paddingAngle={3}
-            cornerRadius={10}
-            animationDuration={700}
-            label={hasVotes ? ({ percent }) => (percent > 0.04 ? `${Math.round(percent * 100)}%` : '') : false}
+            innerRadius="58%"
+            outerRadius="84%"
+            paddingAngle={2}
+            cornerRadius={8}
+            animationDuration={800}
+            stroke="none"
+            label={hasVotes ? ({ percent }) => (percent > 0.05 ? `${Math.round(percent * 100)}%` : '') : false}
           >
-            {(hasVotes ? data : empty).map((d, i) => (
-              <Cell key={i} fill={hasVotes ? `url(#pie-g-${i})` : d.color} stroke={dark ? '#262722' : '#fff'} strokeWidth={3} />
+            {shown.map((d, i) => (
+              <Cell key={i} fill={d.color} />
             ))}
           </Pie>
-          {hasVotes && <Tooltip contentStyle={{ borderRadius: 14, border: 'none', boxShadow: '0 10px 30px rgba(42,49,38,.18)' }} />}
-          <Legend wrapperStyle={{ fontSize: size === 'lg' ? 22 : 13, fontWeight: 700, color: dark ? '#fff' : '#23231F' }} />
+          {hasVotes && <Tooltip contentStyle={{ borderRadius: 14, border: 'none', background: '#181B17', color: '#F5F2EA' }} itemStyle={{ color: '#F5F2EA' }} />}
+          <Legend iconType="circle" wrapperStyle={{ fontSize: size === 'lg' ? 20 : 13, fontWeight: 500, color: dark ? '#F5F2EA' : '#181B17' }} />
         </PieChart>
       </ResponsiveContainer>
     </div>

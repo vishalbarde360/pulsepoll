@@ -2,23 +2,17 @@ import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { api, errorMessage } from '../lib/api';
-import { Logo, Spinner } from '../components/ui';
-import { AuroraBackground } from '../components/fx';
-import { cleanCode, storage, cx } from '../lib/utils';
+import { Logo, Spinner, ErrorNote } from '../components/ui';
+import Icon from '../components/Icon';
+import { Backdrop } from '../components/fx';
+import { cleanCode, storage, cx, initials } from '../lib/utils';
 
-const AVATARS = ['🦊', '🐼', '🦄', '🐯', '🐙', '🦉', '🐸', '🐧'];
-
-/** Six animated boxes in front of one real input (keeps paste + mobile keyboards working). */
+/** Six animated boxes in front of one real input (keeps paste and mobile keyboards working). */
 function CodeBoxes({ value, onChange, invalid }) {
   const ref = useRef(null);
   const [focused, setFocused] = useState(false);
   return (
-    <motion.div
-      className="relative mt-7 cursor-text"
-      onClick={() => ref.current?.focus()}
-      animate={invalid ? { x: [0, -12, 12, -8, 8, 0] } : { x: 0 }}
-      transition={{ duration: 0.45 }}
-    >
+    <motion.div className="relative mt-8 cursor-text" onClick={() => ref.current?.focus()} animate={invalid ? { x: [0, -10, 10, -6, 6, 0] } : { x: 0 }} transition={{ duration: 0.4 }}>
       <input
         ref={ref}
         id="code"
@@ -37,25 +31,23 @@ function CodeBoxes({ value, onChange, invalid }) {
           const ch = value[i];
           const active = focused && i === Math.min(value.length, 5);
           return (
-            <motion.div
+            <div
               key={i}
               className={cx(
-                'grid aspect-[4/5] place-items-center rounded-2xl border-2 bg-white font-data text-3xl font-semibold transition-colors',
-                invalid ? 'border-terra-300' : ch ? 'border-primary text-primary shadow-lg shadow-sage-500/20' : active ? 'border-olive-400' : 'border-sage-100'
+                'relative grid aspect-[4/5] place-items-center rounded-2xl border bg-white font-data text-3xl font-semibold transition-all duration-300',
+                ch ? 'border-ink-900 bg-ink-900 text-cream-50' : active ? 'border-ink-900/40 ring-4 ring-sage-300/50' : invalid ? 'border-ink-900/30' : 'border-ink-900/10'
               )}
-              animate={active ? { scale: [1, 1.06, 1] } : { scale: 1 }}
-              transition={active ? { duration: 1.2, repeat: Infinity } : undefined}
             >
               <AnimatePresence mode="popLayout">
                 {ch ? (
-                  <motion.span key={ch + i} initial={{ y: 20, opacity: 0, scale: 0.4 }} animate={{ y: 0, opacity: 1, scale: 1 }} exit={{ y: -20, opacity: 0 }} transition={{ type: 'spring', stiffness: 500, damping: 20 }}>
+                  <motion.span key={ch + i} initial={{ y: 18, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -18, opacity: 0 }} transition={{ type: 'spring', stiffness: 500, damping: 26 }}>
                     {ch}
                   </motion.span>
                 ) : active ? (
-                  <motion.span className="h-8 w-0.5 rounded bg-olive-500" animate={{ opacity: [1, 0, 1] }} transition={{ duration: 1, repeat: Infinity }} />
+                  <motion.span className="h-7 w-0.5 rounded bg-ink-900" animate={{ opacity: [1, 0, 1] }} transition={{ duration: 1, repeat: Infinity }} />
                 ) : null}
               </AnimatePresence>
-            </motion.div>
+            </div>
           );
         })}
       </div>
@@ -69,7 +61,6 @@ export default function Join() {
   const [code, setCode] = useState(cleanCode(params.code));
   const [session, setSession] = useState(null);
   const [nickname, setNickname] = useState(storage.get('pp_nick') || '');
-  const [avatar, setAvatar] = useState(0);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
 
@@ -93,13 +84,6 @@ export default function Join() {
     if (c.length === 6) check(c);
   }, [params.code]);
 
-  // Spin through avatars for a playful touch.
-  useEffect(() => {
-    if (!session) return undefined;
-    const t = setInterval(() => setAvatar((a) => (a + 1) % AVATARS.length), 1400);
-    return () => clearInterval(t);
-  }, [session]);
-
   const enter = (e) => {
     e.preventDefault();
     storage.set('pp_nick', nickname.trim().slice(0, 30));
@@ -108,74 +92,64 @@ export default function Join() {
 
   return (
     <div className="relative flex min-h-screen flex-col px-5 py-6">
-      <AuroraBackground intensity={0.8} />
+      <Backdrop />
       <Logo className="mx-auto" />
-      <div className="mx-auto mt-10 w-full max-w-sm">
+      <div className="mx-auto my-auto w-full max-w-sm py-10">
         <AnimatePresence mode="wait">
           {!session ? (
             <motion.form
               key="code"
               onSubmit={(e) => { e.preventDefault(); check(); }}
-              className="card p-7"
-              initial={{ opacity: 0, y: 30, scale: 0.95 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, x: -60, rotate: -4 }}
-              transition={{ type: 'spring', stiffness: 160, damping: 20 }}
+              className="card p-8"
+              initial={{ opacity: 0, y: 30, filter: 'blur(8px)' }}
+              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+              exit={{ opacity: 0, x: -50, filter: 'blur(8px)' }}
+              transition={{ duration: 0.6, ease: [0.2, 0.8, 0.2, 1] }}
             >
-              <motion.div animate={{ rotate: [0, -10, 10, 0] }} transition={{ duration: 2, repeat: Infinity, repeatDelay: 1.5 }} className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-gradient-to-br from-sage-500 to-sand-500 text-3xl shadow-lg shadow-olive-500/40">
-                🎟️
-              </motion.div>
-              <h1 className="mt-4 text-center text-2xl font-semibold">Join a session</h1>
-              <p className="mt-1 text-center text-stone-500">Enter the code shown on screen</p>
+              <div className="grid h-12 w-12 place-items-center rounded-2xl bg-ink-900 text-sage-300">
+                <Icon name="ticket" className="h-6 w-6" />
+              </div>
+              <h1 className="mt-6 text-3xl font-semibold">Join a <span className="serif text-sage-600">session</span></h1>
+              <p className="mt-1.5 text-ink-500">Enter the 6-character code shown on screen.</p>
               <CodeBoxes value={code} onChange={(v) => { setCode(v); setError(''); }} invalid={!!error} />
-              <AnimatePresence>
-                {error && (
-                  <motion.p initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} role="alert" className="mt-4 rounded-xl bg-terra-50 px-4 py-3 text-center text-sm font-semibold text-terra-700">
-                    {error}
-                  </motion.p>
-                )}
-              </AnimatePresence>
-              <button className="btn btn-primary mt-5 h-14 w-full text-lg" disabled={code.length !== 6 || busy}>
-                {busy ? <Spinner /> : 'Continue →'}
+              <AnimatePresence>{error && <motion.div className="mt-4" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }}><ErrorNote>{error}</ErrorNote></motion.div>}</AnimatePresence>
+              <button className="btn btn-primary mt-6 h-13 w-full text-[15px]" disabled={code.length !== 6 || busy}>
+                {busy ? <Spinner /> : <>Continue <Icon name="arrowRight" className="h-4 w-4" /></>}
               </button>
             </motion.form>
           ) : (
             <motion.form
               key="nick"
               onSubmit={enter}
-              className="card p-7 text-center"
-              initial={{ opacity: 0, x: 60, rotate: 4 }}
-              animate={{ opacity: 1, x: 0, rotate: 0 }}
-              transition={{ type: 'spring', stiffness: 160, damping: 20 }}
+              className="card p-8"
+              initial={{ opacity: 0, x: 50, filter: 'blur(8px)' }}
+              animate={{ opacity: 1, x: 0, filter: 'blur(0px)' }}
+              transition={{ duration: 0.6, ease: [0.2, 0.8, 0.2, 1] }}
             >
-              <div className="relative mx-auto h-24 w-24">
-                <span className="absolute inset-0 animate-pulse-ring rounded-full bg-olive-300" />
-                <div className="relative grid h-24 w-24 place-items-center rounded-full bg-gradient-to-br from-sage-500 via-olive-500 to-sand-500 shadow-xl shadow-olive-500/40">
+              <div className="relative mx-auto h-20 w-20">
+                <span className="absolute inset-0 animate-pulse-ring rounded-full bg-sage-300" />
+                <motion.div layout className="relative grid h-20 w-20 place-items-center rounded-full bg-ink-900 text-2xl font-semibold text-sage-300">
                   <AnimatePresence mode="popLayout">
-                    <motion.span key={avatar} className="text-5xl" initial={{ scale: 0, rotate: -90 }} animate={{ scale: 1, rotate: 0 }} exit={{ scale: 0, rotate: 90 }} transition={{ type: 'spring', stiffness: 300, damping: 15 }}>
-                      {AVATARS[avatar]}
+                    <motion.span key={initials(nickname)} initial={{ y: 12, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -12, opacity: 0 }}>
+                      {nickname.trim() ? initials(nickname) : <Icon name="user" className="h-8 w-8" />}
                     </motion.span>
                   </AnimatePresence>
-                </div>
+                </motion.div>
               </div>
-              <p className="mt-5 text-sm font-bold text-primary">You are joining</p>
-              <h1 className="mt-1 text-2xl font-semibold">{session.title}</h1>
-              <label htmlFor="nick" className="label mt-6 text-left">Nickname <span className="font-normal text-stone-400">(optional)</span></label>
-              <input
-                id="nick"
-                className="input h-14 text-lg"
-                placeholder="Leave empty for a fun random name"
-                maxLength={30}
-                autoComplete="nickname"
-                value={nickname}
-                onChange={(e) => setNickname(e.target.value)}
-              />
-              <button className="btn btn-primary mt-4 h-14 w-full text-lg" autoFocus>Let’s go 🚀</button>
+              <p className="eyebrow mt-6 w-full justify-center">You are joining</p>
+              <h1 className="mt-2 text-center text-2xl font-semibold">{session.title}</h1>
+              <label htmlFor="nick" className="label mt-8">Nickname <span className="font-normal text-ink-400">(optional)</span></label>
+              <input id="nick" className="input h-13" placeholder="Leave empty for a random name" maxLength={30} autoComplete="nickname" value={nickname} onChange={(e) => setNickname(e.target.value)} />
+              <button className="btn btn-primary mt-4 h-13 w-full text-[15px]" autoFocus>
+                Enter session <Icon name="arrowRight" className="h-4 w-4" />
+              </button>
               <button type="button" className="btn btn-ghost mt-2 w-full" onClick={() => { setSession(null); setCode(''); }}>Use a different code</button>
             </motion.form>
           )}
         </AnimatePresence>
-        <p className="mt-6 text-center text-xs font-semibold text-stone-400">🔒 No account needed. We don’t store any personal data.</p>
+        <p className="mt-6 flex items-center justify-center gap-2 text-center text-xs text-ink-400">
+          <Icon name="lock" className="h-3.5 w-3.5" /> No account needed. No personal data stored.
+        </p>
       </div>
     </div>
   );

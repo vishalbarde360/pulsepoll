@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { cx } from '../lib/utils';
 
 /** Countdown ring to a server-provided closesAt. The server closes the question; this only renders. */
-export default function Countdown({ closesAt, total, size = 'sm' }) {
+export default function Countdown({ closesAt, total, size = 'sm', dark = false }) {
   const [now, setNow] = useState(Date.now());
   useEffect(() => {
     if (!closesAt) return undefined;
@@ -17,22 +17,16 @@ export default function Countdown({ closesAt, total, size = 'sm' }) {
   const lg = size === 'lg';
   return (
     <motion.div
-      className={cx('flex items-center gap-2 font-data font-semibold', urgent ? 'text-terra-500' : 'text-primary', lg ? 'text-4xl' : 'text-lg')}
-      animate={urgent ? { scale: [1, 1.12, 1] } : { scale: 1 }}
+      className={cx('flex items-center gap-2.5 font-data font-semibold', dark ? 'text-cream-50' : 'text-ink-900', lg ? 'text-4xl' : 'text-base')}
+      animate={urgent ? { scale: [1, 1.08, 1] } : { scale: 1 }}
       transition={urgent ? { duration: 0.6, repeat: Infinity } : undefined}
       aria-live="polite"
       aria-label={`${left} seconds left`}
     >
       <svg viewBox="0 0 36 36" className={lg ? 'h-14 w-14' : 'h-8 w-8'} aria-hidden="true">
-        <defs>
-          <linearGradient id="cd-g" x1="0" x2="1" y1="0" y2="1">
-            <stop offset="0" stopColor={urgent ? '#B5654A' : '#5E6C52'} />
-            <stop offset="1" stopColor={urgent ? '#B97A45' : '#AD8259'} />
-          </linearGradient>
-        </defs>
-        <circle cx="18" cy="18" r="15" fill="none" stroke="currentColor" strokeOpacity=".15" strokeWidth="4" />
+        <circle cx="18" cy="18" r="15" fill="none" stroke="currentColor" strokeOpacity=".12" strokeWidth="3.5" />
         <circle
-          cx="18" cy="18" r="15" fill="none" stroke="url(#cd-g)" strokeWidth="4" strokeLinecap="round"
+          cx="18" cy="18" r="15" fill="none" stroke={urgent ? 'currentColor' : '#A3B888'} strokeWidth="3.5" strokeLinecap="round"
           strokeDasharray={`${(pct / 100) * 94.25} 94.25`} transform="rotate(-90 18 18)"
           style={{ transition: 'stroke-dasharray .2s linear' }}
         />
