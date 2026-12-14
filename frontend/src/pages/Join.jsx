@@ -34,8 +34,8 @@ function CodeBoxes({ value, onChange, invalid }) {
             <div
               key={i}
               className={cx(
-                'relative grid aspect-[4/5] place-items-center rounded-2xl border bg-white font-data text-3xl font-semibold transition-all duration-300',
-                ch ? 'border-ink-900 bg-ink-900 text-cream-50' : active ? 'border-ink-900/40 ring-4 ring-sage-300/50' : invalid ? 'border-ink-900/30' : 'border-ink-900/10'
+                'relative grid aspect-[4/5] place-items-center rounded-2xl font-data text-3xl font-semibold transition-all duration-300',
+                ch ? 'neu-sm text-ink-900' : active ? 'neu-inset ring-2 ring-sage-500/60' : invalid ? 'neu-inset ring-2 ring-ink-900/30' : 'neu-inset'
               )}
             >
               <AnimatePresence mode="popLayout">
@@ -44,7 +44,7 @@ function CodeBoxes({ value, onChange, invalid }) {
                     {ch}
                   </motion.span>
                 ) : active ? (
-                  <motion.span className="h-7 w-0.5 rounded bg-ink-900" animate={{ opacity: [1, 0, 1] }} transition={{ duration: 1, repeat: Infinity }} />
+                  <motion.span className="h-7 w-0.5 rounded bg-sage-600" animate={{ opacity: [1, 0, 1] }} transition={{ duration: 1, repeat: Infinity }} />
                 ) : null}
               </AnimatePresence>
             </div>
@@ -106,7 +106,7 @@ export default function Join() {
               exit={{ opacity: 0, x: -50, filter: 'blur(8px)' }}
               transition={{ duration: 0.6, ease: [0.2, 0.8, 0.2, 1] }}
             >
-              <div className="grid h-12 w-12 place-items-center rounded-2xl bg-ink-900 text-sage-300">
+              <div className="grid h-12 w-12 place-items-center rounded-2xl neu-sm text-sage-700">
                 <Icon name="ticket" className="h-6 w-6" />
               </div>
               <h1 className="mt-6 text-3xl font-semibold">Join a <span className="serif text-sage-600">session</span></h1>
@@ -128,7 +128,7 @@ export default function Join() {
             >
               <div className="relative mx-auto h-20 w-20">
                 <span className="absolute inset-0 animate-pulse-ring rounded-full bg-sage-300" />
-                <motion.div layout className="relative grid h-20 w-20 place-items-center rounded-full bg-ink-900 text-2xl font-semibold text-sage-300">
+                <motion.div layout className="neu-lg relative grid h-20 w-20 place-items-center rounded-full text-2xl font-semibold text-sage-700">
                   <AnimatePresence mode="popLayout">
                     <motion.span key={initials(nickname)} initial={{ y: 12, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -12, opacity: 0 }}>
                       {nickname.trim() ? initials(nickname) : <Icon name="user" className="h-8 w-8" />}

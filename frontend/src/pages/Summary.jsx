@@ -91,10 +91,10 @@ export default function Summary() {
 
         <motion.div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4" variants={stagger(0.08, 0.2)} initial="hidden" animate="show">
           {tiles.map((t, i) => (
-            <motion.div key={t.label} variants={fadeUp} whileHover={{ y: -4 }} className={cx('rounded-3xl p-6', i === 0 ? 'bg-ink-900 text-cream-50' : i === 1 ? 'bg-sage-400 text-ink-950' : 'card')}>
-              <Icon name={t.icon} className={cx('h-5 w-5', i === 0 ? 'text-sage-300' : i === 1 ? 'text-ink-900' : 'text-ink-400')} />
+            <motion.div key={t.label} variants={fadeUp} whileHover={{ y: -4 }} className={cx('rounded-3xl p-6', i === 0 ? 'neu-lg' : i === 1 ? 'neu-sage' : 'card')}>
+              <Icon name={t.icon} className={cx('h-5 w-5', i === 0 ? 'text-sage-700' : i === 1 ? 'text-ink-900' : 'text-ink-400')} />
               <p className="mt-6 font-data text-4xl font-semibold tracking-tight"><AnimatedNumber value={t.value} /></p>
-              <p className={cx('mt-1 text-sm', i === 0 ? 'text-cream-50/55' : i === 1 ? 'text-ink-800/70' : 'text-ink-500')}>{t.label}</p>
+              <p className={cx('mt-1 text-sm', i === 0 ? 'text-ink-500' : i === 1 ? 'text-ink-800/70' : 'text-ink-500')}>{t.label}</p>
             </motion.div>
           ))}
         </motion.div>
@@ -113,7 +113,7 @@ export default function Summary() {
                 </div>
                 <h2 className="mt-3 text-2xl font-semibold leading-snug">{item.question.text}</h2>
                 {item.top && item.question.type !== 'open' && (
-                  <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-sage-100 px-3.5 py-1.5 text-sm text-sage-800">
+                  <p className="mt-3 inline-flex items-center gap-2 rounded-full neu-inset-sm px-3.5 py-1.5 text-sm text-sage-800">
                     <Icon name="crown" className="h-4 w-4" /> Top answer: <b className="font-semibold">{item.top.label}</b> <span className="font-data">({item.top.count})</span>
                   </p>
                 )}

@@ -73,7 +73,7 @@ function Bars({ rows, total, size, correctIds, dark }) {
         const correct = correctIds.includes(r.id);
         const leader = !revealing && r.count > 0 && r.count === leaderCount;
         const strong = revealing ? correct : leader;
-        const fill = dark ? (strong ? 'bg-sage-400' : 'bg-cream-50/25') : strong ? 'bg-ink-900' : 'bg-sage-300';
+        const fill = dark ? (strong ? 'bg-gradient-to-r from-sage-500 to-sage-300' : 'bg-cream-50/25') : strong ? 'bg-gradient-to-r from-sage-700 to-sage-500' : 'bg-gradient-to-r from-sage-400 to-sage-300';
         return (
           <motion.li key={r.id} variants={{ hidden: { opacity: 0, y: 12 }, show: { opacity: 1, y: 0 } }} className={cx('transition-opacity duration-500', revealing && !correct && 'opacity-40')}>
             <div className={cx('mb-2 flex items-center justify-between gap-4', lg ? 'text-2xl xl:text-3xl' : 'text-sm')}>
@@ -82,14 +82,14 @@ function Bars({ rows, total, size, correctIds, dark }) {
                   className={cx(
                     'grid shrink-0 place-items-center rounded-lg font-data font-semibold',
                     lg ? 'h-11 w-11 text-lg' : 'h-6 w-6 text-[11px]',
-                    strong ? (dark ? 'bg-sage-400 text-ink-950' : 'bg-ink-900 text-cream-50') : dark ? 'bg-cream-50/10 text-cream-50' : 'bg-ink-900/[0.06] text-ink-700'
+                    strong ? 'neu-sage' : dark ? 'neu-inset-sm text-cream-50' : 'neu-inset-sm text-ink-700'
                   )}
                 >
                   {r.tag}
                 </span>
                 <span className={cx('truncate font-medium', dark ? 'text-cream-50' : 'text-ink-900')}>{r.label}</span>
                 {correct && (
-                  <motion.span initial={{ scale: 0, rotate: -30 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring', stiffness: 400, damping: 14 }} className={cx('chip', dark ? 'bg-sage-400 text-ink-950' : 'bg-sage-400 text-ink-950')}>
+                  <motion.span initial={{ scale: 0, rotate: -30 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring', stiffness: 400, damping: 14 }} className="chip neu-sage">
                     <Icon name="check" className="h-3 w-3" strokeWidth={3} /> correct
                   </motion.span>
                 )}
@@ -106,7 +106,7 @@ function Bars({ rows, total, size, correctIds, dark }) {
                 </span>
               </span>
             </div>
-            <div className={cx('relative overflow-hidden rounded-full', lg ? 'h-4 xl:h-5' : 'h-2', dark ? 'bg-cream-50/[0.07]' : 'bg-ink-900/[0.06]')}>
+            <div className={cx('neu-inset-sm relative overflow-hidden rounded-full p-[3px]', lg ? 'h-6 xl:h-7' : 'h-3.5')}>
               <motion.div
                 className={cx('relative h-full overflow-hidden rounded-full', fill)}
                 initial={{ width: 0 }}
@@ -182,8 +182,8 @@ function OpenResponses({ responses, size, dark }) {
         {responses.slice(0, size === 'lg' ? 18 : 30).map((r, i) => {
           const n = responses.length - i;
           const style = dark
-            ? n % 3 === 0 ? 'bg-sage-400 text-ink-950' : 'bg-cream-50/[0.06] text-cream-50 border border-cream-50/10'
-            : n % 3 === 0 ? 'bg-ink-900 text-cream-50' : n % 3 === 1 ? 'bg-sage-100 text-ink-900' : 'bg-cream-50 text-ink-900 border hairline';
+            ? n % 3 === 0 ? 'neu-sage' : 'neu text-cream-50'
+            : n % 3 === 0 ? 'neu-sage' : n % 3 === 1 ? 'neu-inset text-ink-900' : 'neu text-ink-900';
           return (
             <motion.div
               key={`${n}-${r}`}

@@ -114,7 +114,7 @@ export default function Play() {
       <div className="relative grid min-h-screen place-items-center p-6 text-center">
         <Backdrop />
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="card max-w-sm p-10">
-          <motion.div initial={{ scale: 0, rotate: -30 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring', delay: 0.15 }} className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-ink-900 text-sage-300">
+          <motion.div initial={{ scale: 0, rotate: -30 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring', delay: 0.15 }} className="mx-auto grid h-16 w-16 place-items-center rounded-2xl neu-sm text-sage-700">
             <Icon name={f.icon} className="h-7 w-7" />
           </motion.div>
           <h1 className="mt-6 text-2xl font-semibold">{f.title}</h1>
@@ -135,29 +135,29 @@ export default function Play() {
       <header className="flex items-center justify-between py-4">
         <Logo to="/join" />
         <div className="flex items-center gap-2 text-sm">
-          <span className="flex items-center gap-1.5 rounded-full border hairline bg-cream-50 px-3 py-1 font-data font-medium">
+          <span className="flex items-center gap-1.5 rounded-full neu-sm px-3 py-1 font-data font-medium">
             <Icon name="users" className="h-3.5 w-3.5 text-ink-400" /> <AnimatedNumber value={participants} />
           </span>
-          <span className={cx('chip', connected ? 'bg-ink-900 text-cream-50' : 'border border-ink-900/20 text-ink-600')} role="status">
-            <LiveDot tone={connected ? 'sage' : 'ink'} className="!h-1.5 !w-1.5" />
+          <span className={cx('chip', connected ? 'neu-sage' : 'neu-inset-sm text-ink-600')} role="status">
+            <LiveDot tone="ink" className="!h-1.5 !w-1.5" />
             {connected ? 'Live' : 'Reconnecting'}
           </span>
         </div>
       </header>
 
-      <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} className="mb-4 flex items-center gap-3 rounded-3xl bg-ink-900 px-4 py-3.5 text-cream-50">
+      <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} className="neu mb-6 flex items-center gap-3 rounded-3xl px-4 py-3.5 text-ink-900">
         <Avatar name={snap.me.nickname} tone="sage" className="h-10 w-10 text-sm" />
         <div className="min-w-0">
           <p className="truncate text-sm font-semibold">{snap.session.title}</p>
-          <p className="truncate text-xs text-cream-50/55">You are {snap.me.nickname}</p>
+          <p className="truncate text-xs text-ink-400">You are {snap.me.nickname}</p>
         </div>
       </motion.div>
 
       {qnaEnabled && (
-        <div className="mb-4 flex rounded-full border hairline bg-cream-50 p-1 text-sm font-semibold" role="tablist">
+        <div className="mb-4 flex rounded-full neu-sm p-1 text-sm font-semibold" role="tablist">
           {[['poll', 'Poll', 'chart'], ['qna', `Q&A${qna.length ? ` · ${qna.length}` : ''}`, 'message']].map(([k, label, icon]) => (
-            <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={cx('relative flex min-h-10 flex-1 items-center justify-center gap-2 rounded-full transition-colors', tab === k ? 'text-cream-50' : 'text-ink-500')}>
-              {tab === k && <motion.span layoutId="play-tab" className="absolute inset-0 rounded-full bg-ink-900" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}
+            <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={cx('relative flex min-h-10 flex-1 items-center justify-center gap-2 rounded-full transition-colors', tab === k ? 'text-ink-900' : 'text-ink-500')}>
+              {tab === k && <motion.span layoutId="play-tab" className="absolute inset-0 rounded-full neu-inset" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}
               <Icon name={icon} className="relative h-4 w-4" />
               <span className="relative">{label}</span>
             </button>
@@ -197,12 +197,12 @@ function Waiting() {
         {[0, 1, 2].map((i) => (
           <motion.span
             key={i}
-            className="absolute inset-0 rounded-full border border-ink-900/20"
+            className="absolute inset-0 rounded-full border border-sage-500/40"
             animate={{ scale: [0.5, 1.35], opacity: [0.9, 0] }}
             transition={{ duration: 2.6, repeat: Infinity, delay: i * 0.85, ease: 'easeOut' }}
           />
         ))}
-        <motion.div animate={{ y: [0, -6, 0] }} transition={{ duration: 3, repeat: Infinity }} className="grid h-20 w-20 place-items-center rounded-full bg-ink-900 text-sage-300">
+        <motion.div animate={{ y: [0, -6, 0] }} transition={{ duration: 3, repeat: Infinity }} className="neu-lg grid h-24 w-24 place-items-center rounded-full text-sage-700">
           <Icon name="target" className="h-9 w-9" />
         </motion.div>
       </div>
@@ -210,7 +210,7 @@ function Waiting() {
       <p className="mt-2 text-ink-500">Waiting for the host to start the next question</p>
       <div className="mt-5 flex gap-1.5">
         {[0, 1, 2].map((i) => (
-          <motion.span key={i} className="h-1.5 w-6 rounded-full bg-ink-900" animate={{ opacity: [0.15, 1, 0.15] }} transition={{ duration: 1.2, repeat: Infinity, delay: i * 0.2 }} />
+          <motion.span key={i} className="neu-sage h-1.5 w-6 rounded-full" animate={{ opacity: [0.15, 1, 0.15] }} transition={{ duration: 1.2, repeat: Infinity, delay: i * 0.2 }} />
         ))}
       </div>
     </div>
@@ -227,7 +227,7 @@ function PollPanel({ socket, question, results, myVote, onVoted, onError }) {
   return (
     <motion.section key={question.id} initial={{ opacity: 0, y: 30, filter: 'blur(8px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} transition={{ duration: 0.6, ease: [0.2, 0.8, 0.2, 1] }} className="card p-6">
       <div className="mb-4 flex items-center justify-between">
-        <span className={cx('chip', isOpen ? 'bg-sage-400 text-ink-950' : question.state === 'revealed' ? 'bg-ink-900 text-sage-300' : 'bg-ink-900/[0.06] text-ink-600')}>
+        <span className={cx('chip', isOpen ? 'neu-sage' : question.state === 'revealed' ? 'neu-sm text-sage-700' : 'neu-inset-sm text-ink-600')}>
           {isOpen && <LiveDot tone="ink" className="!h-1.5 !w-1.5" />}
           {isOpen ? 'Voting open' : question.state === 'revealed' ? 'Results' : 'Voting closed'}
         </span>
@@ -241,7 +241,7 @@ function PollPanel({ socket, question, results, myVote, onVoted, onError }) {
         ) : isOpen ? (
           <VoteForm socket={socket} question={question} onVoted={onVoted} onError={onError} />
         ) : (
-          <p className="flex items-center justify-center gap-2 rounded-2xl bg-ink-900/[0.05] px-4 py-4 font-medium text-ink-500">
+          <p className="flex items-center justify-center gap-2 rounded-2xl neu-inset-sm px-4 py-4 font-medium text-ink-500">
             <Icon name="lock" className="h-4 w-4" /> Voting for this question has closed.
           </p>
         )}
@@ -276,10 +276,10 @@ function VotedBadge({ question, myVote }) {
       initial={{ scale: 0.9, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
       transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-      className={cx('relative flex items-center gap-4 overflow-hidden rounded-3xl p-5', correct === false ? 'bg-ink-900/[0.06] text-ink-900' : 'bg-ink-900 text-cream-50')}
+      className={cx('relative flex items-center gap-4 overflow-hidden rounded-3xl p-5', correct === false ? 'neu-inset text-ink-900' : 'neu-inset text-ink-900')}
     >
-      {correct !== false && <span className="absolute inset-y-0 left-0 w-1/3 animate-shine bg-gradient-to-r from-transparent via-white/10 to-transparent" />}
-      <div className={cx('relative grid h-12 w-12 shrink-0 place-items-center rounded-full', correct === false ? 'bg-ink-900 text-cream-50' : 'bg-sage-400 text-ink-950')}>
+      {correct !== false && <span className="absolute inset-y-0 left-0 w-1/3 animate-shine bg-gradient-to-r from-transparent via-sage-300/30 to-transparent" />}
+      <div className={cx('relative grid h-12 w-12 shrink-0 place-items-center rounded-full', correct === false ? 'neu-sm text-ink-900' : 'neu-sage')}>
         <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round">
           {correct === false ? (
             <motion.path d="M7 7l10 10M17 7 7 17" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.4 }} />
@@ -290,7 +290,7 @@ function VotedBadge({ question, myVote }) {
       </div>
       <div className="relative min-w-0">
         <p className="text-lg font-semibold">{correct === true ? 'Correct!' : correct === false ? 'Not quite this time' : 'Vote received'}</p>
-        <p className={cx('truncate text-sm', correct === false ? 'text-ink-500' : 'text-cream-50/60')}>{labels.join(', ')}</p>
+        <p className={cx('truncate text-sm', 'text-ink-500')}>{labels.join(', ')}</p>
       </div>
     </motion.div>
   );
@@ -345,9 +345,9 @@ function VoteForm({ socket, question, onVoted, onError }) {
                 role={question.type === 'mcq' ? 'radio' : 'checkbox'}
                 aria-checked={on}
                 onClick={() => toggle(o.id)}
-                className={cx('flex min-h-15 w-full items-center gap-3.5 rounded-2xl border px-4 py-3.5 text-left text-base font-medium transition-all duration-300', on ? 'border-ink-900 bg-ink-900 text-cream-50 shadow-[0_14px_30px_-16px_rgba(15,17,14,0.7)]' : 'border-ink-900/10 bg-white hover:border-ink-900/30')}
+                className={cx('flex min-h-15 w-full items-center gap-3.5 rounded-2xl px-4 py-3.5 text-left text-base font-medium transition-all duration-300', on ? 'neu-inset text-ink-900' : 'neu-sm neu-press')}
               >
-                <span className={cx('grid h-8 w-8 shrink-0 place-items-center rounded-xl font-data text-sm font-semibold transition-colors', on ? 'bg-sage-400 text-ink-950' : 'bg-ink-900/[0.06] text-ink-700')}>
+                <span className={cx('grid h-8 w-8 shrink-0 place-items-center rounded-xl font-data text-sm font-semibold transition-colors', on ? 'neu-sage' : 'neu-inset-sm text-ink-700')}>
                   <AnimatePresence mode="popLayout" initial={false}>
                     <motion.span key={on ? 'on' : 'off'} initial={{ scale: 0.4, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.4, opacity: 0 }}>
                       {on ? <Icon name="check" className="h-4 w-4" strokeWidth={2.8} /> : letter(i)}
@@ -378,7 +378,7 @@ function VoteForm({ socket, question, onVoted, onError }) {
               aria-checked={value === n}
               aria-label={`${n} star${n > 1 ? 's' : ''}`}
               onClick={() => setSelected([String(n)])}
-              className={cx('grid h-16 flex-1 place-items-center rounded-2xl border transition-colors duration-300', n <= value ? 'border-ink-900 bg-ink-900 text-sage-300' : 'border-ink-900/10 bg-white text-ink-200')}
+              className={cx('grid h-16 flex-1 place-items-center rounded-2xl transition-shadow duration-300', n <= value ? 'neu-inset text-sage-600' : 'neu-sm text-ink-200')}
             >
               <motion.span animate={n <= value ? { scale: [1, 1.3, 1] } : { scale: 1 }} transition={{ delay: n * 0.04 }}>
                 <Icon name={n <= value ? 'starFill' : 'star'} className="h-7 w-7" />
@@ -422,7 +422,7 @@ function VoteForm({ socket, question, onVoted, onError }) {
                 initial={{ scale: 0, y: 8 }}
                 animate={{ scale: 1, y: 0 }}
                 exit={{ scale: 0 }}
-                className={cx('flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium', i % 2 ? 'bg-sage-300 text-ink-950' : 'bg-ink-900 text-cream-50')}
+                className={cx('flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium', i % 2 ? 'neu-sage' : 'neu-sm text-ink-900')}
                 onClick={() => setWords(words.filter((x) => x !== w))}
                 aria-label={`Remove ${w}`}
               >
@@ -444,8 +444,8 @@ function VoteForm({ socket, question, onVoted, onError }) {
     <div>
       <textarea className="input min-h-36 resize-none text-base" placeholder="Type your answer" maxLength={280} value={text} onChange={(e) => setText(e.target.value)} aria-label="Your answer" />
       <div className="mt-2 flex items-center gap-3">
-        <div className="h-1 flex-1 overflow-hidden rounded-full bg-ink-900/10">
-          <motion.div className="h-full rounded-full bg-ink-900" animate={{ width: `${(text.length / 280) * 100}%` }} />
+        <div className="neu-inset-sm h-2.5 flex-1 overflow-hidden rounded-full p-[2px]">
+          <motion.div className="h-full rounded-full bg-gradient-to-r from-sage-600 to-sage-400" animate={{ width: `${(text.length / 280) * 100}%` }} />
         </div>
         <span className="font-data text-xs text-ink-400">{text.length}/280</span>
       </div>
@@ -522,7 +522,7 @@ function QnaPanel({ socket, items, myUpvotes, setMyUpvotes, preModeration, onToa
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, x: 40 }}
                 transition={{ type: 'spring', stiffness: 280, damping: 26 }}
-                className={cx('flex gap-3 rounded-3xl border p-4', item.pinned ? 'border-ink-900 bg-ink-900 text-cream-50' : 'hairline bg-cream-50', item.status === 'answered' && 'opacity-55')}
+                className={cx('flex gap-3 rounded-3xl border p-4', item.pinned ? 'neu-inset border-transparent' : 'neu border-transparent', item.status === 'answered' && 'opacity-55')}
               >
                 <motion.button
                   whileTap={{ scale: 0.85 }}
@@ -530,14 +530,14 @@ function QnaPanel({ socket, items, myUpvotes, setMyUpvotes, preModeration, onToa
                   disabled={mine || item.status === 'answered'}
                   aria-label={mine ? 'Upvoted' : 'Upvote'}
                   aria-pressed={mine}
-                  className={cx('flex h-14 w-12 shrink-0 flex-col items-center justify-center rounded-2xl font-data text-sm font-semibold transition', mine ? 'bg-sage-400 text-ink-950' : item.pinned ? 'bg-cream-50/10' : 'border hairline bg-white hover:border-ink-900/30')}
+                  className={cx('flex h-14 w-12 shrink-0 flex-col items-center justify-center rounded-2xl font-data text-sm font-semibold transition', mine ? 'neu-sage' : item.pinned ? 'neu-sm' : 'neu-sm neu-press')}
                 >
                   <motion.span animate={mine ? { y: [0, -4, 0] } : {}}><Icon name="arrowUp" className="h-3.5 w-3.5" strokeWidth={2.5} /></motion.span>
                   <AnimatedNumber value={item.upvotes} />
                 </motion.button>
                 <div className="min-w-0">
                   <p className="break-words font-medium">{item.text}</p>
-                  <p className={cx('mt-1.5 flex items-center gap-2 text-xs', item.pinned ? 'text-cream-50/55' : 'text-ink-400')}>
+                  <p className={cx('mt-1.5 flex items-center gap-2 text-xs', 'text-ink-400')}>
                     {item.pinned && <span className="flex items-center gap-1"><Icon name="pin" className="h-3 w-3" /> Pinned</span>}
                     {item.status === 'answered' && <span className="flex items-center gap-1"><Icon name="check" className="h-3 w-3" /> Answered</span>}
                     {item.authorName}

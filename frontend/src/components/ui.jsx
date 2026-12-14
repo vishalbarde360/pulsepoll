@@ -11,12 +11,12 @@ import { LiveDot } from './fx';
 export function Logo({ className = '', to = '/', light = false }) {
   return (
     <Link to={to} className={cx('group inline-flex items-center gap-2.5', className)}>
-      <span className={cx('grid h-9 w-9 place-items-center rounded-xl transition-transform duration-500 group-hover:rotate-[-8deg]', light ? 'bg-cream-50' : 'bg-ink-900')}>
+      <span className={cx('grid h-9 w-9 place-items-center rounded-xl transition-transform duration-500 group-hover:rotate-[-8deg]', 'neu-sm')}>
         <svg viewBox="0 0 64 64" className="h-6 w-6" aria-hidden="true">
           <motion.path
             d="M8 34h10l5-12 8 22 6-14 3 4h16"
             fill="none"
-            stroke="#A3B888"
+            stroke="#6E8456"
             strokeWidth="5.5"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -44,7 +44,7 @@ export function Spinner({ className = 'h-5 w-5' }) {
 
 export function FullPageSpinner({ label = 'Loading' }) {
   return (
-    <div className="grid min-h-screen place-items-center bg-cream-100" role="status">
+    <div className="grid min-h-screen place-items-center" role="status">
       <div className="flex flex-col items-center gap-5">
         <div className="flex h-10 items-end gap-1.5">
           {[0, 1, 2, 3, 4].map((i) => (
@@ -63,17 +63,17 @@ export function FullPageSpinner({ label = 'Loading' }) {
 }
 
 const STATUS = {
-  draft: 'border border-ink-900/10 text-ink-500',
-  live: 'bg-ink-900 text-cream-50',
-  ended: 'bg-sage-100 text-sage-800',
-  idle: 'border border-ink-900/10 text-ink-500',
-  open: 'bg-sage-400 text-ink-950',
-  closed: 'bg-ink-900/[0.06] text-ink-700',
-  revealed: 'bg-ink-900 text-sage-300',
+  draft: 'neu-inset-sm text-ink-500',
+  live: 'neu-sage',
+  ended: 'neu-inset-sm text-sage-700',
+  idle: 'neu-inset-sm text-ink-400',
+  open: 'neu-sage',
+  closed: 'neu-inset-sm text-ink-700',
+  revealed: 'neu-sm text-sage-700',
 };
 
 export function StatusChip({ status, dark = false }) {
-  const darkStyles = { idle: 'border border-cream-50/15 text-cream-200', closed: 'bg-cream-50/10 text-cream-100', live: 'bg-cream-50 text-ink-900', revealed: 'bg-cream-50 text-ink-900' };
+  const darkStyles = { idle: 'neu-inset-sm text-cream-200', closed: 'neu-inset-sm text-cream-100', live: 'neu-sage', revealed: 'neu-sm text-sage-300', draft: 'neu-inset-sm text-cream-200', ended: 'neu-inset-sm text-sage-300' };
   return (
     <motion.span
       key={status}
@@ -81,7 +81,7 @@ export function StatusChip({ status, dark = false }) {
       animate={{ scale: 1, opacity: 1 }}
       className={cx('chip', (dark && darkStyles[status]) || STATUS[status] || STATUS.draft)}
     >
-      {(status === 'live' || status === 'open') && <LiveDot tone={status === 'open' ? 'ink' : dark ? 'ink' : 'sage'} className="!h-1.5 !w-1.5" />}
+      {(status === 'live' || status === 'open') && <LiveDot tone="ink" className="!h-1.5 !w-1.5" />}
       {status}
     </motion.span>
   );
@@ -89,7 +89,7 @@ export function StatusChip({ status, dark = false }) {
 
 export function Avatar({ name, className = 'h-9 w-9 text-xs', tone = 'ink' }) {
   return (
-    <span className={cx('grid shrink-0 place-items-center rounded-full font-semibold', tone === 'sage' ? 'bg-sage-300 text-ink-900' : 'bg-ink-900 text-cream-50', className)}>
+    <span className={cx('grid shrink-0 place-items-center rounded-full font-semibold', tone === 'sage' ? 'neu-sage' : 'neu-sm text-ink-900', className)}>
       {initials(name)}
     </span>
   );
@@ -107,7 +107,7 @@ export function Modal({ open, onClose, title, children, footer }) {
     <AnimatePresence>
       {open && (
         <motion.div
-          className="fixed inset-0 z-50 grid place-items-center bg-ink-950/40 p-4 backdrop-blur-md"
+          className="fixed inset-0 z-50 grid place-items-center bg-neu/60 p-4 backdrop-blur-md"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -117,7 +117,7 @@ export function Modal({ open, onClose, title, children, footer }) {
             role="dialog"
             aria-modal="true"
             aria-label={title}
-            className="card w-full max-w-md p-7"
+            className="neu-lg w-full max-w-md rounded-[2rem] p-8"
             initial={{ scale: 0.94, y: 24, opacity: 0 }}
             animate={{ scale: 1, y: 0, opacity: 1 }}
             exit={{ scale: 0.96, y: 12, opacity: 0 }}
@@ -125,7 +125,7 @@ export function Modal({ open, onClose, title, children, footer }) {
           >
             <div className="flex items-start justify-between gap-4">
               <h2 className="text-xl font-semibold">{title}</h2>
-              <button className="grid h-8 w-8 place-items-center rounded-full text-ink-400 hover:bg-ink-900/5 hover:text-ink-900" onClick={onClose} aria-label="Close">
+              <button className="neu-sm neu-press grid h-9 w-9 place-items-center rounded-full text-ink-500 hover:text-ink-900" onClick={onClose} aria-label="Close">
                 <Icon name="x" className="h-4 w-4" />
               </button>
             </div>
@@ -178,13 +178,13 @@ export function Toast({ message, tone = 'info', onDone }) {
       {message && (
         <motion.div
           role="status"
-          className="fixed bottom-6 left-1/2 z-[70] flex -translate-x-1/2 items-center gap-3 overflow-hidden rounded-full bg-ink-900 py-2.5 pl-2.5 pr-5 text-sm font-medium text-cream-50 shadow-[0_20px_50px_-15px_rgba(15,17,14,0.6)]"
+          className="neu-lg fixed bottom-6 left-1/2 z-[70] flex -translate-x-1/2 items-center gap-3 overflow-hidden rounded-full py-2.5 pl-2.5 pr-5 text-sm font-medium text-ink-900"
           initial={{ opacity: 0, y: 30, scale: 0.9 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 16, scale: 0.95 }}
           transition={{ type: 'spring', stiffness: 340, damping: 26 }}
         >
-          <span className={cx('grid h-7 w-7 place-items-center rounded-full', tone === 'error' ? 'bg-cream-50 text-ink-900' : 'bg-sage-400 text-ink-950')}>
+          <span className={cx('grid h-7 w-7 place-items-center rounded-full', tone === 'error' ? 'neu-inset-sm text-ink-900' : 'neu-sage')}>
             <Icon name={tone === 'error' ? 'x' : 'check'} className="h-3.5 w-3.5" strokeWidth={2.5} />
           </span>
           {message}
@@ -202,9 +202,9 @@ export function ErrorNote({ children }) {
       initial={{ opacity: 0, x: 0 }}
       animate={{ opacity: 1, x: [0, -8, 8, -4, 4, 0] }}
       transition={{ duration: 0.4 }}
-      className="flex items-center gap-2.5 rounded-2xl border border-ink-900/15 bg-ink-900/[0.04] px-4 py-3 text-sm font-medium text-ink-800"
+      className="neu-inset-sm flex items-center gap-2.5 rounded-2xl px-4 py-3 text-sm font-medium text-ink-800"
     >
-      <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-ink-900 text-[11px] font-bold text-cream-50">!</span>
+      <span className="neu-sage grid h-5 w-5 shrink-0 place-items-center rounded-full text-[11px] font-bold">!</span>
       {children}
     </motion.p>
   );
@@ -246,7 +246,7 @@ export function HostHeader({ children }) {
       initial={{ y: -60, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.6, ease: [0.2, 0.8, 0.2, 1] }}
-      className="sticky top-0 z-30 border-b hairline bg-cream-100/75 backdrop-blur-xl"
+      className="sticky top-0 z-30 bg-neu/85 shadow-[0_10px_24px_-18px_rgba(120,112,95,0.9)] backdrop-blur-xl"
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
         <div className="flex items-center gap-6">
@@ -258,7 +258,7 @@ export function HostHeader({ children }) {
             onClick={() => setOpen((v) => !v)}
             aria-haspopup="menu"
             aria-expanded={open}
-            className={cx('flex items-center gap-2.5 rounded-full border py-1 pl-1 pr-3 transition', open ? 'border-ink-900 bg-cream-50' : 'hairline bg-cream-50 hover:border-ink-900/30')}
+            className={cx('flex items-center gap-2.5 rounded-full py-1 pl-1 pr-3 transition-shadow duration-300', open ? 'neu-inset-sm' : 'neu-sm')}
           >
             <Avatar name={user?.name} className="h-8 w-8 text-[11px]" />
             <span className="hidden text-sm font-medium text-ink-700 sm:inline">{user?.name?.split(' ')[0]}</span>
@@ -274,25 +274,25 @@ export function HostHeader({ children }) {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -6, scale: 0.97 }}
                 transition={{ duration: 0.18, ease: 'easeOut' }}
-                className="absolute right-0 mt-2 w-64 origin-top-right overflow-hidden rounded-3xl border hairline bg-cream-50 p-2 shadow-[0_30px_60px_-25px_rgba(15,17,14,0.45)]"
+                className="neu-lg absolute right-0 mt-4 w-64 origin-top-right overflow-hidden rounded-3xl p-3"
               >
-                <div className="flex items-center gap-3 rounded-2xl bg-ink-900 p-3 text-cream-50">
+                <div className="neu-inset flex items-center gap-3 rounded-2xl p-3 text-ink-900">
                   <Avatar name={user?.name} tone="sage" className="h-10 w-10 text-xs" />
                   <div className="min-w-0">
                     <p className="truncate text-sm font-semibold">{user?.name}</p>
-                    <p className="truncate text-xs text-cream-50/55">{user?.email}</p>
+                    <p className="truncate text-xs text-ink-400">{user?.email}</p>
                   </div>
                 </div>
                 <div className="mt-2 space-y-0.5">
                   {items.map((it, i) => (
                     <motion.div key={it.to} initial={{ opacity: 0, x: -6 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.04 * (i + 1) }}>
-                      <Link to={it.to} role="menuitem" onClick={() => setOpen(false)} className="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-medium text-ink-700 transition hover:bg-ink-900/5 hover:text-ink-900">
+                      <Link to={it.to} role="menuitem" onClick={() => setOpen(false)} className="neu-press flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-medium text-ink-700 transition hover:text-ink-900 hover:shadow-[4px_4px_10px_var(--neu-dark),-4px_-4px_10px_var(--neu-light)]">
                         <Icon name={it.icon} className="h-4 w-4 text-ink-400" /> {it.label}
                       </Link>
                     </motion.div>
                   ))}
                   <div className="my-1 h-px bg-ink-900/[0.06]" />
-                  <button role="menuitem" onClick={logout} className="flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-medium text-ink-700 transition hover:bg-ink-900 hover:text-cream-50">
+                  <button role="menuitem" onClick={logout} className="neu-press flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-medium text-ink-700 transition hover:text-ink-900 hover:shadow-[4px_4px_10px_var(--neu-dark),-4px_-4px_10px_var(--neu-light)]">
                     <Icon name="logout" className="h-4 w-4" /> Log out
                   </button>
                 </div>
@@ -310,7 +310,7 @@ export function EmptyState({ icon = 'sparkle', title, text, action }) {
     <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="card flex flex-col items-center px-6 py-16 text-center">
       <div className="relative">
         <span className="absolute inset-0 animate-pulse-ring rounded-2xl bg-sage-300" />
-        <div className="relative grid h-16 w-16 animate-float place-items-center rounded-2xl bg-ink-900 text-sage-300">
+        <div className="neu relative grid h-16 w-16 animate-float place-items-center rounded-2xl text-sage-700">
           <Icon name={icon} className="h-7 w-7" />
         </div>
       </div>
@@ -333,9 +333,9 @@ export function Toggle({ checked, onChange, label, description, dark = false }) 
         role="switch"
         aria-checked={checked}
         onClick={() => onChange(!checked)}
-        className={cx('relative mt-0.5 flex h-6 w-11 shrink-0 items-center rounded-full p-0.5 transition-colors duration-300', checked ? 'justify-end bg-ink-900' : 'justify-start bg-ink-900/15')}
+        className={cx('neu-inset-sm relative mt-0.5 flex h-7 w-12 shrink-0 items-center rounded-full p-1', checked ? 'justify-end' : 'justify-start')}
       >
-        <motion.span layout transition={{ type: 'spring', stiffness: 600, damping: 32 }} className={cx('h-5 w-5 rounded-full shadow-sm', checked ? 'bg-sage-400' : 'bg-cream-50')} />
+        <motion.span layout transition={{ type: 'spring', stiffness: 600, damping: 32 }} className={cx('h-5 w-5 rounded-full', checked ? 'neu-sage' : 'neu-sm')} />
       </button>
     </label>
   );

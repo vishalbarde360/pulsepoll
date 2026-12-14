@@ -95,12 +95,12 @@ export default function Dashboard() {
         {/* Stats */}
         <motion.div className="mt-10 grid gap-3 sm:grid-cols-3" variants={stagger(0.08, 0.2)} initial="hidden" animate="show">
           {stats.map((s, i) => (
-            <motion.div key={s.label} variants={fadeUp} className={cx('flex items-center justify-between rounded-3xl p-6', i === 0 ? 'bg-ink-900 text-cream-50' : 'card')}>
+            <motion.div key={s.label} variants={fadeUp} className={cx('flex items-center justify-between rounded-3xl p-6', i === 0 ? 'neu-sage' : 'card')}>
               <div>
-                <p className={cx('text-sm', i === 0 ? 'text-cream-50/55' : 'text-ink-500')}>{s.label} {s.note && <span className="text-xs opacity-70">· {s.note}</span>}</p>
+                <p className={cx('text-sm', i === 0 ? 'text-ink-800/70' : 'text-ink-500')}>{s.label} {s.note && <span className="text-xs opacity-70">· {s.note}</span>}</p>
                 <p className="mt-1 font-data text-4xl font-semibold tracking-tight"><AnimatedNumber value={s.v} /></p>
               </div>
-              <span className={cx('grid h-12 w-12 place-items-center rounded-2xl', i === 0 ? 'bg-sage-400 text-ink-950' : 'bg-ink-900/[0.05] text-ink-700')}>
+              <span className={cx('grid h-12 w-12 place-items-center rounded-2xl', i === 0 ? 'neu-inset-sm text-ink-900' : 'neu-inset-sm text-ink-700')}>
                 <Icon name={s.icon} />
               </span>
             </motion.div>
@@ -109,16 +109,16 @@ export default function Dashboard() {
 
         {/* Toolbar */}
         <div className="mt-12 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex rounded-full border hairline bg-cream-50 p-1" role="tablist">
+          <div className="flex rounded-full neu-sm p-1" role="tablist">
             {FILTERS.map((f) => (
               <button
                 key={f.value}
                 role="tab"
                 aria-selected={status === f.value}
                 onClick={() => { setStatus(f.value); setPage(1); }}
-                className={cx('relative rounded-full px-4 py-2 text-sm font-semibold transition-colors', status === f.value ? 'text-cream-50' : 'text-ink-500 hover:text-ink-900')}
+                className={cx('relative rounded-full px-4 py-2 text-sm font-semibold transition-colors', status === f.value ? 'text-ink-900' : 'text-ink-500 hover:text-ink-900')}
               >
-                {status === f.value && <motion.span layoutId="dash-filter" className="absolute inset-0 rounded-full bg-ink-900" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}
+                {status === f.value && <motion.span layoutId="dash-filter" className="absolute inset-0 rounded-full neu-inset" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}
                 <span className="relative">{f.label}</span>
               </button>
             ))}
@@ -186,17 +186,17 @@ function SessionCard({ s, onDuplicate, onDelete }) {
       : { to: `/sessions/${s.id}/edit`, label: 'Edit', icon: 'edit' };
   return (
     <motion.div whileHover={{ y: -4 }} transition={{ type: 'spring', stiffness: 300, damping: 22 }} className="h-full">
-      <Spotlight dark={live} className={cx('h-full rounded-3xl', live ? 'border-beam bg-ink-900 text-cream-50' : 'card')}>
+      <Spotlight className={cx('h-full rounded-3xl', live ? 'card border-beam' : 'card')}>
         <article className="flex h-full flex-col p-6">
           <div className="flex items-start justify-between gap-2">
-            <StatusChip status={s.status} dark={live} />
-            {live && s.code && <span className="font-data text-sm font-semibold tracking-[0.2em] text-sage-300">{s.code}</span>}
+            <StatusChip status={s.status} />
+            {live && s.code && <span className="font-data text-sm font-semibold tracking-[0.2em] text-sage-700">{s.code}</span>}
           </div>
           <h2 className="mt-5 line-clamp-2 text-xl font-semibold leading-snug">{s.title}</h2>
-          <p className={cx('mt-2 flex items-center gap-1.5 text-sm', live ? 'text-cream-50/50' : 'text-ink-400')}>
+          <p className={cx('mt-2 flex items-center gap-1.5 text-sm', 'text-ink-400')}>
             <Icon name="calendar" className="h-3.5 w-3.5" /> {formatDate(s.createdAt)}
           </p>
-          <div className={cx('mt-5 flex gap-5 text-sm', live ? 'text-cream-50/70' : 'text-ink-600')}>
+          <div className={cx('mt-5 flex gap-5 text-sm', 'text-ink-600')}>
             <span className="flex items-center gap-1.5"><Icon name="help" className="h-4 w-4" /> {s.questionCount} questions</span>
             <span className="flex items-center gap-1.5"><Icon name="users" className="h-4 w-4" /> {s.participantCount}</span>
           </div>
@@ -252,7 +252,7 @@ function CreateModal({ open, onClose, onCreated }) {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1 + i * 0.05 }}
                 onClick={() => setTitle(idea)}
-                className="rounded-full border hairline bg-white px-3 py-1 text-xs font-medium text-ink-600 transition hover:border-ink-900 hover:text-ink-900"
+                className="rounded-full neu-sm px-3 py-1 text-xs font-medium text-ink-600 transition neu-press hover:text-ink-900"
               >
                 {idea}
               </motion.button>

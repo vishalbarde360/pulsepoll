@@ -72,10 +72,9 @@ export default function Profile() {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: [0.2, 0.8, 0.2, 1] }}
-          className="relative overflow-hidden rounded-[2rem] bg-ink-900 p-8 text-cream-50 sm:p-10"
+          className="neu-lg relative overflow-hidden rounded-[2rem] p-8 text-ink-900 sm:p-10"
         >
-          <div className="absolute inset-0 bg-grid-dark [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_70%)]" />
-          <div className="absolute -right-24 -top-24 h-80 w-80 animate-glow rounded-full bg-sage-500/25 blur-3xl" />
+                    <div className="neu-inset absolute -right-24 -top-24 h-72 w-72 rounded-full" />
           <div className="relative flex flex-col gap-8 md:flex-row md:items-center md:justify-between">
             <div className="flex items-center gap-6">
               <div className="relative">
@@ -85,9 +84,9 @@ export default function Profile() {
                 </motion.div>
               </div>
               <div>
-                <p className="eyebrow !text-cream-50/45">Host profile</p>
+                <p className="eyebrow">Host profile</p>
                 <h1 className="mt-2 text-4xl font-semibold leading-tight sm:text-5xl">{user.name}</h1>
-                <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-cream-50/60">
+                <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-ink-500">
                   <span className="flex items-center gap-1.5"><Icon name="mail" className="h-4 w-4" /> {user.email}</span>
                   <span className="flex items-center gap-1.5"><Icon name="calendar" className="h-4 w-4" /> Joined {formatDate(user.createdAt)}</span>
                   <span className="flex items-center gap-1.5"><Icon name="clock" className="h-4 w-4" /> Member for {memberFor(user.createdAt)}</span>
@@ -102,10 +101,10 @@ export default function Profile() {
             </div>
           </div>
 
-          <div className="relative mt-10 grid grid-cols-3 gap-px overflow-hidden rounded-2xl border border-cream-50/10 bg-cream-50/10">
+          <div className="relative mt-10 grid grid-cols-3 gap-4">
             {[['Drafts', stats.draft], ['Live now', stats.live], ['Completed', stats.ended]].map(([label, v], i) => (
-              <div key={label} className="bg-ink-900 px-5 py-4">
-                <p className="flex items-center gap-2 text-xs text-cream-50/50">
+              <div key={label} className="neu-inset rounded-2xl px-5 py-4">
+                <p className="flex items-center gap-2 text-xs text-ink-500">
                   {i === 1 && v > 0 && <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-sage-400" />}
                   {label}
                 </p>
@@ -148,13 +147,13 @@ export default function Profile() {
                 <p className="eyebrow">Breakdown</p>
                 <h2 className="mt-2 text-xl font-semibold">Where your sessions are</h2>
                 <div className="mt-6 space-y-4">
-                  {[['Completed', stats.ended, 'bg-ink-900'], ['Live', stats.live, 'bg-sage-400'], ['Draft', stats.draft, 'bg-ink-900/20']].map(([label, v, color]) => (
+                  {[['Completed', stats.ended, 'bg-gradient-to-r from-sage-700 to-sage-500'], ['Live', stats.live, 'bg-gradient-to-r from-sage-500 to-sage-300'], ['Draft', stats.draft, 'bg-ink-300']].map(([label, v, color]) => (
                     <div key={label}>
                       <div className="mb-1.5 flex justify-between text-sm">
                         <span className="text-ink-600">{label}</span>
                         <span className="font-data font-semibold">{v}</span>
                       </div>
-                      <div className="h-2 overflow-hidden rounded-full bg-ink-900/[0.06]">
+                      <div className="neu-inset-sm h-3.5 overflow-hidden rounded-full p-[3px]">
                         <motion.div
                           className={cx('h-full rounded-full', color)}
                           initial={{ width: 0 }}
@@ -167,7 +166,7 @@ export default function Profile() {
                   ))}
                 </div>
               </div>
-              <Spotlight className="flex-1 rounded-3xl bg-sage-400 text-ink-950">
+              <Spotlight className="neu-sage flex-1 rounded-3xl">
                 <div className="p-7">
                   <Icon name="trophy" className="h-6 w-6" />
                   <p className="mt-5 text-sm text-ink-800/70">Biggest audience</p>
@@ -196,15 +195,15 @@ export default function Profile() {
               <Link to="/dashboard" className="flex items-center gap-1.5 text-sm font-semibold text-ink-700 hover:text-ink-900">View all <Icon name="arrowRight" className="h-4 w-4" /></Link>
             </div>
             {recent.length === 0 ? (
-              <p className="mt-6 rounded-2xl bg-ink-900/[0.04] px-5 py-8 text-center text-ink-500">No sessions yet. Create one from your dashboard.</p>
+              <p className="mt-6 rounded-2xl neu-inset-sm px-5 py-8 text-center text-ink-500">No sessions yet. Create one from your dashboard.</p>
             ) : (
               <ul className="mt-5 divide-y divide-ink-900/[0.06]">
                 {recent.map((s, i) => {
                   const to = s.status === 'live' ? `/sessions/${s.id}/present` : s.status === 'ended' ? `/sessions/${s.id}/summary` : `/sessions/${s.id}/edit`;
                   return (
                     <motion.li key={s.id} initial={{ opacity: 0, x: -12 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.06 }}>
-                      <Link to={to} className="group flex items-center gap-4 rounded-2xl px-2 py-4 transition hover:bg-ink-900/[0.03]">
-                        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-ink-900/[0.05] font-data text-sm font-semibold text-ink-600 transition group-hover:bg-ink-900 group-hover:text-sage-300">
+                      <Link to={to} className="group neu-press flex items-center gap-4 rounded-2xl px-3 py-4 transition hover:shadow-[4px_4px_10px_var(--neu-dark),-4px_-4px_10px_var(--neu-light)]">
+                        <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl neu-inset-sm font-data text-sm font-semibold text-ink-600 transition group-hover:text-sage-700">
                           {String(i + 1).padStart(2, '0')}
                         </span>
                         <div className="min-w-0 flex-1">
@@ -252,13 +251,13 @@ function ActivityChart({ activity }) {
           <div key={m.label} className="flex h-full flex-1 flex-col items-center justify-end gap-2" onMouseEnter={() => setHover(i)} onMouseLeave={() => setHover(null)}>
             <AnimatePresence>
               {(hover === i || (hover === null && last)) && (
-                <motion.span initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="rounded-full bg-ink-900 px-2.5 py-0.5 font-data text-xs font-semibold text-cream-50">
+                <motion.span initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="neu-sage rounded-full px-2.5 py-0.5 font-data text-xs font-semibold">
                   {m.count}
                 </motion.span>
               )}
             </AnimatePresence>
             <motion.div
-              className={cx('w-full rounded-2xl', last ? 'bg-ink-900' : hover === i ? 'bg-sage-500' : 'bg-sage-300')}
+              className={cx('w-full rounded-2xl', last ? 'neu-sage' : hover === i ? 'bg-gradient-to-t from-sage-500 to-sage-300 shadow-[4px_4px_10px_var(--neu-dark),-4px_-4px_10px_var(--neu-light)]' : 'neu-sm')}
               initial={{ height: 0 }}
               whileInView={{ height: `${Math.max(4, (m.count / max) * 100)}%` }}
               viewport={{ once: true }}
@@ -285,7 +284,7 @@ function AccountSettings({ user, onSaved }) {
           {[['profile', 'Profile', 'user'], ['security', 'Security', 'lock']].map(([k, label, icon]) => (
             <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={cx('relative flex items-center gap-2 px-4 pb-4 text-sm font-semibold transition', tab === k ? 'text-ink-900' : 'text-ink-400 hover:text-ink-700')}>
               <Icon name={icon} className="h-4 w-4" /> {label}
-              {tab === k && <motion.span layoutId="settings-tab" className="absolute inset-x-2 bottom-0 h-0.5 rounded-full bg-ink-900" />}
+              {tab === k && <motion.span layoutId="settings-tab" className="neu-sage absolute inset-x-2 bottom-0 h-1 rounded-full" />}
             </button>
           ))}
         </div>
@@ -337,7 +336,7 @@ function ProfileForm({ user, onSaved }) {
         <div>
           <label className="label" htmlFor="p-email">Email</label>
           <div className="relative">
-            <input id="p-email" className="input cursor-not-allowed bg-ink-900/[0.03] pr-11 text-ink-500" value={user.email} readOnly />
+            <input id="p-email" className="input cursor-not-allowed pr-11 text-ink-500" value={user.email} readOnly />
             <Icon name="lock" className="absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-300" />
           </div>
           <p className="mt-1.5 text-xs text-ink-400">Email is used to log in and cannot be changed here.</p>
@@ -389,7 +388,7 @@ function PasswordForm({ onSaved }) {
   return (
     <form onSubmit={save} className="grid gap-8 md:grid-cols-[220px_1fr]">
       <div className="text-sm text-ink-500">
-        <div className="grid h-12 w-12 place-items-center rounded-2xl bg-ink-900 text-sage-300"><Icon name="shield" /></div>
+        <div className="grid h-12 w-12 place-items-center rounded-2xl neu-sm text-sage-700"><Icon name="shield" /></div>
         <p className="mt-4">Use at least 8 characters. Changing your password signs you out on every other device.</p>
       </div>
       <div className="max-w-lg space-y-5">
@@ -398,8 +397,8 @@ function PasswordForm({ onSaved }) {
           {field('newPassword', 'New password', 'new-password')}
           <div className="mt-2.5 flex gap-1.5" aria-hidden="true">
             {[0, 1, 2, 3].map((i) => (
-              <span key={i} className="h-1 flex-1 overflow-hidden rounded-full bg-ink-900/10">
-                <motion.span className={cx('block h-full rounded-full', strength >= 3 ? 'bg-sage-500' : 'bg-ink-900')} animate={{ width: i < strength ? '100%' : '0%' }} transition={{ duration: 0.4 }} />
+              <span key={i} className="neu-inset-sm h-2 flex-1 overflow-hidden rounded-full">
+                <motion.span className={cx('block h-full rounded-full', strength >= 3 ? 'bg-sage-500' : 'bg-ink-500')} animate={{ width: i < strength ? '100%' : '0%' }} transition={{ duration: 0.4 }} />
               </span>
             ))}
           </div>

@@ -169,7 +169,7 @@ export default function Presenter() {
       <div className="relative grid min-h-screen place-items-center p-6 text-center">
         <Backdrop />
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="card max-w-md p-10">
-          <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-ink-900 text-sage-300"><Icon name="monitor" className="h-6 w-6" /></div>
+          <div className="neu mx-auto grid h-14 w-14 place-items-center rounded-2xl text-sage-700"><Icon name="monitor" className="h-6 w-6" /></div>
           <h1 className="mt-6 text-2xl font-semibold">{session.title}</h1>
           <p className="mt-2 text-ink-500">This session is still a draft. Go live to get a join code.</p>
           <div className="mt-8 flex justify-center gap-2">
@@ -188,7 +188,7 @@ export default function Presenter() {
   const host = window.location.host;
 
   return (
-    <div className="relative flex h-screen flex-col overflow-hidden text-cream-50">
+    <div className="neu-dark-scope relative flex h-screen flex-col overflow-hidden text-cream-50">
       <Backdrop dark />
       {confetti}
 
@@ -197,11 +197,11 @@ export default function Presenter() {
         initial={{ y: -70, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: [0.2, 0.8, 0.2, 1] }}
-        className="flex items-center justify-between gap-4 border-b border-cream-50/[0.07] px-6 py-3.5"
+        className="neu mx-4 mt-4 flex items-center justify-between gap-4 rounded-full px-6 py-3"
       >
         <div className="flex min-w-0 items-center gap-5">
           <Logo to="/dashboard" light className="hidden md:inline-flex" />
-          <span className="hidden h-5 w-px bg-cream-50/15 md:block" />
+          <span className="neu-inset-sm hidden h-6 w-1 rounded-full md:block" />
           <span className="truncate text-sm font-medium text-cream-50/60">{session.title}</span>
         </div>
         <div className="flex items-center gap-3">
@@ -209,7 +209,7 @@ export default function Presenter() {
             <p className="text-[11px] text-cream-50/45">Join at {host}/join</p>
             <p className="font-data text-2xl font-semibold tracking-[0.25em] text-sage-300">{session.code}</p>
           </div>
-          <div className="flex items-center gap-2 rounded-full bg-cream-50/[0.06] px-4 py-2 font-data text-lg font-semibold" aria-label={`${state.participants} participants`}>
+          <div className="neu-inset-sm flex items-center gap-2 rounded-full px-4 py-2 font-data text-lg font-semibold" aria-label={`${state.participants} participants`}>
             <Icon name="users" className="h-4 w-4 text-sage-300" /> <AnimatedNumber value={state.participants} />
           </div>
           <span title={connected ? 'Connected' : 'Reconnecting'} className="px-1"><LiveDot tone={connected ? 'sage' : 'cream'} /></span>
@@ -268,7 +268,7 @@ export default function Presenter() {
               animate={{ width: 420, opacity: 1 }}
               exit={{ width: 0, opacity: 0 }}
               transition={{ type: 'spring', stiffness: 180, damping: 26 }}
-              className="shrink-0 overflow-hidden border-l border-cream-50/[0.07] bg-cream-50/[0.02]"
+              className="neu my-4 mr-4 shrink-0 overflow-hidden rounded-[2rem]"
             >
               <QnaBoard items={state.qna} socket={socketRef.current} sessionId={id} enabled={session.settings.qnaEnabled} onError={(m) => notify(m, 'error')} />
             </motion.aside>
@@ -287,9 +287,9 @@ export default function Presenter() {
             transition={{ type: 'spring', stiffness: 200, damping: 26 }}
             className="px-4 pb-4"
           >
-            <div className="mx-auto flex max-w-max flex-wrap items-center justify-center gap-1.5 rounded-full border border-cream-50/10 bg-ink-900/80 p-1.5 shadow-[0_20px_60px_-20px_rgba(0,0,0,0.8)] backdrop-blur-xl">
+            <div className="neu mx-auto flex max-w-max flex-wrap items-center justify-center gap-2 rounded-full p-2">
               <select
-                className="h-10 max-w-52 rounded-full border-0 bg-cream-50/[0.06] px-4 text-sm font-medium text-cream-50 outline-none focus:ring-2 focus:ring-sage-400 [&>option]:text-ink-900"
+                className="neu-inset-sm h-10 max-w-52 rounded-full border-0 px-4 text-sm font-medium text-cream-50 outline-none focus:ring-2 focus:ring-sage-400 [&>option]:text-ink-900"
                 aria-label="Jump to question"
                 value={current?.id || ''}
                 onChange={(e) => e.target.value && act('question:open', e.target.value)}
@@ -305,7 +305,7 @@ export default function Presenter() {
               </Ctrl>
               <Ctrl onClick={reveal} disabled={busy || !current || current.state === 'revealed' || current.state === 'idle'} kbd="R" icon="sparkle">Reveal</Ctrl>
               <Ctrl onClick={next} disabled={busy || currentIndex >= questions.length - 1} kbd="→" icon="arrowRight" label="Next" />
-              <span className="mx-1 h-6 w-px bg-cream-50/10" />
+              <span className="neu-inset-sm mx-1 h-6 w-1 rounded-full" />
               <Ctrl onClick={() => setChart((c) => (c === 'bar' ? 'pie' : 'bar'))} kbd="B" icon={chart === 'bar' ? 'pie' : 'bars'} label={chart === 'bar' ? 'Pie chart' : 'Bar chart'} />
               <Ctrl onClick={() => setForceLobby((v) => !v)} kbd="L" icon="qr" label={showLobby ? 'Show question' : 'Show join code'} active={showLobby} />
               <Ctrl onClick={toggleResultsPublic} icon={session.settings.hideResultsUntilReveal ? 'eyeOff' : 'eye'} label={session.settings.hideResultsUntilReveal ? 'Results hidden from audience' : 'Results visible to audience'} />
@@ -314,7 +314,7 @@ export default function Presenter() {
               </Ctrl>
               <Ctrl onClick={fullscreen} kbd="F" icon="maximize" label="Fullscreen" />
               <Ctrl onClick={() => setShowControls(false)} kbd="H" icon="arrowDown" label="Hide controls" />
-              <button className="ml-1 h-10 rounded-full border border-cream-50/15 px-4 text-sm font-semibold text-cream-50/80 transition hover:bg-cream-50 hover:text-ink-900" onClick={() => setConfirmEnd(true)}>End</button>
+              <button className="neu-sm neu-press ml-1 h-10 rounded-full px-4 text-sm font-semibold text-cream-50/80 transition hover:text-cream-50" onClick={() => setConfirmEnd(true)}>End</button>
             </div>
           </motion.footer>
         ) : (
@@ -322,7 +322,7 @@ export default function Presenter() {
             key="show"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="fixed bottom-4 right-4 flex items-center gap-2 rounded-full border border-cream-50/10 bg-cream-50/[0.06] px-4 py-2 text-xs text-cream-50/50 backdrop-blur hover:text-cream-50"
+            className="neu-sm neu-press fixed bottom-4 right-4 flex items-center gap-2 rounded-full px-4 py-2 text-xs text-cream-50/60 hover:text-cream-50"
             onClick={() => setShowControls(true)}
           >
             <Icon name="arrowUp" className="h-3.5 w-3.5" /> Controls (H)
@@ -366,7 +366,7 @@ function Lobby({ code, host, participants }) {
               initial={{ opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2 + i * 0.07, duration: 0.7, ease: [0.2, 0.8, 0.2, 1] }}
-              className={cx('grid h-[clamp(4.5rem,9vw,8rem)] w-[clamp(3.6rem,7vw,6.4rem)] place-items-center rounded-3xl font-data text-[clamp(2.6rem,5.5vw,5rem)] font-semibold', i % 3 === 1 ? 'bg-sage-400 text-ink-950' : 'border border-cream-50/10 bg-cream-50/[0.05]')}
+              className={cx('grid h-[clamp(4.5rem,9vw,8rem)] w-[clamp(3.6rem,7vw,6.4rem)] place-items-center rounded-3xl font-data text-[clamp(2.6rem,5.5vw,5rem)] font-semibold', i % 3 === 1 ? 'neu-sage' : 'neu')}
             >
               {ch}
             </motion.span>
@@ -382,7 +382,7 @@ function Lobby({ code, host, participants }) {
                   animate={{ scale: 1, x: 0 }}
                   exit={{ scale: 0 }}
                   transition={{ type: 'spring', stiffness: 400, damping: 18, delay: i * 0.04 }}
-                  className={cx('h-10 w-10 rounded-full border-2 border-ink-950', i % 2 ? 'bg-sage-400' : 'bg-cream-50/80')}
+                  className={cx('h-10 w-10 rounded-full border-2 border-neu-dark', i % 2 ? 'neu-sage' : 'bg-cream-200')}
                 />
               ))}
             </AnimatePresence>
@@ -394,10 +394,11 @@ function Lobby({ code, host, participants }) {
         </div>
       </div>
       <motion.div initial={{ opacity: 0, rotate: -4, y: 30 }} animate={{ opacity: 1, rotate: 0, y: 0 }} transition={{ delay: 0.4, duration: 0.9, ease: [0.2, 0.8, 0.2, 1] }} className="relative mx-auto">
-        <div className="absolute -inset-10 animate-glow rounded-full bg-sage-500/20 blur-3xl" />
-        <div className="border-beam relative rounded-[2.2rem] bg-cream-50 p-7">
+        
+        <div className="neu border-beam relative rounded-[2.2rem] p-4"><div className="rounded-[1.7rem] bg-cream-50 p-6">
           <QRCodeSVG value={joinUrl(code)} size={260} fgColor="#0F110E" bgColor="#FBFAF6" level="M" />
           <p className="mt-4 flex items-center justify-center gap-2 text-sm font-medium text-ink-500"><Icon name="phone" className="h-4 w-4" /> Scan to join</p>
+        </div>
         </div>
       </motion.div>
     </motion.div>
@@ -413,7 +414,7 @@ function Ctrl({ children, kbd, primary, icon, label, active, ...props }) {
       className={cx(
         'flex h-10 items-center gap-2 rounded-full text-sm font-semibold transition disabled:pointer-events-none disabled:opacity-30',
         children ? 'px-4' : 'w-10 justify-center',
-        primary ? 'bg-sage-400 text-ink-950 hover:bg-sage-300' : active ? 'bg-cream-50 text-ink-900' : 'text-cream-50/75 hover:bg-cream-50/10 hover:text-cream-50'
+        primary ? 'neu-sage neu-press' : active ? 'neu-inset-sm text-sage-300' : 'neu-sm neu-press text-cream-50/75 hover:text-cream-50'
       )}
       {...props}
     >
@@ -452,10 +453,10 @@ function QnaBoard({ items, socket, sessionId, enabled, onError }) {
       <div className="p-5">
         <h2 className="flex items-center gap-2 text-lg font-semibold"><Icon name="message" className="h-5 w-5 text-sage-300" /> Audience Q&amp;A</h2>
         {!enabled && <p className="mt-1 text-xs text-cream-50/45">Q&amp;A is turned off in session settings.</p>}
-        <div className="mt-4 flex rounded-full bg-cream-50/[0.05] p-1 text-sm font-semibold">
+        <div className="neu-sm mt-4 flex rounded-full p-1 text-sm font-semibold">
           {[['active', 'Live'], ['pending', 'Pending'], ['done', 'Done']].map(([k, label]) => (
-            <button key={k} onClick={() => setFilter(k)} className={cx('relative flex-1 rounded-full py-1.5', filter === k ? 'text-ink-950' : 'text-cream-50/50')}>
-              {filter === k && <motion.span layoutId="qna-filter" className="absolute inset-0 rounded-full bg-cream-50" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}
+            <button key={k} onClick={() => setFilter(k)} className={cx('relative flex-1 rounded-full py-1.5', filter === k ? 'text-sage-300' : 'text-cream-50/50')}>
+              {filter === k && <motion.span layoutId="qna-filter" className="neu-inset-sm absolute inset-0 rounded-full" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}
               <span className="relative">{label} <span className="font-data text-xs opacity-60">{counts[k]}</span></span>
             </button>
           ))}
@@ -477,10 +478,10 @@ function QnaBoard({ items, socket, sessionId, enabled, onError }) {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: 30 }}
               transition={{ type: 'spring', stiffness: 280, damping: 28 }}
-              className={cx('rounded-3xl p-4', item.pinned ? 'bg-sage-400 text-ink-950' : 'border border-cream-50/[0.07] bg-cream-50/[0.03]')}
+              className={cx('rounded-3xl p-4', item.pinned ? 'neu-sage' : 'neu-inset')}
             >
               <div className="flex gap-3">
-                <div className={cx('flex h-12 w-11 shrink-0 flex-col items-center justify-center rounded-2xl font-data text-sm font-semibold', item.pinned ? 'bg-ink-950 text-sage-300' : 'bg-cream-50/[0.07]')}>
+                <div className={cx('flex h-12 w-11 shrink-0 flex-col items-center justify-center rounded-2xl font-data text-sm font-semibold', item.pinned ? 'neu-inset-sm text-sage-300' : 'neu-sm')}>
                   <Icon name="arrowUp" className="h-3.5 w-3.5" strokeWidth={2.5} />
                   <AnimatedNumber value={item.upvotes} />
                 </div>
@@ -512,7 +513,7 @@ function ModBtn({ children, icon, busy, pinned, ...props }) {
   return (
     <motion.button
       whileTap={{ scale: 0.92 }}
-      className={cx('flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold transition', pinned ? 'bg-ink-950/10 hover:bg-ink-950 hover:text-sage-300' : 'bg-cream-50/[0.06] text-cream-50/70 hover:bg-cream-50 hover:text-ink-900')}
+      className={cx('flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold transition', pinned ? 'bg-ink-950/10 hover:bg-ink-950/20' : 'neu-sm neu-press text-cream-50/70 hover:text-cream-50')}
       {...props}
     >
       {busy ? <Spinner className="h-3 w-3" /> : <><Icon name={icon} className="h-3 w-3" />{children}</>}

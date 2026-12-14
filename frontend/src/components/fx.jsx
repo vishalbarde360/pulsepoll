@@ -6,19 +6,24 @@ import { cx } from '../lib/utils';
 /* ---------- Page background: grid, soft sage glow, grain ---------- */
 export function Backdrop({ dark = false, glow = true, className = '' }) {
   return (
-    <div aria-hidden="true" className={cx('grain pointer-events-none fixed inset-0 -z-10 overflow-hidden', dark ? 'bg-ink-950' : 'bg-cream-100', className)}>
-      <div className={cx('absolute inset-0', dark ? 'bg-grid-dark' : 'bg-grid', '[mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,black,transparent)]')} />
+    <div aria-hidden="true" className={cx('grain pointer-events-none fixed inset-0 -z-10 overflow-hidden', dark ? 'bg-neu-dark' : 'bg-neu', className)}>
       {glow && (
         <>
+          {/* soft raised discs that drift slowly, like pressed clay */}
           <motion.div
-            className={cx('absolute -top-40 left-1/2 h-[36rem] w-[60rem] -translate-x-1/2 rounded-full blur-3xl', dark ? 'bg-sage-500/20' : 'bg-sage-300/35')}
-            animate={{ opacity: [0.6, 1, 0.6], scale: [1, 1.06, 1] }}
-            transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
+            className={cx('absolute -left-40 -top-40 h-[34rem] w-[34rem] rounded-full', dark ? 'shadow-[30px_30px_70px_#121410,-30px_-30px_70px_#343a2e]' : 'shadow-[30px_30px_70px_#cdc8bb,-30px_-30px_70px_#ffffff]')}
+            animate={{ x: [0, 24, 0], y: [0, 16, 0] }}
+            transition={{ duration: 22, repeat: Infinity, ease: 'easeInOut' }}
           />
           <motion.div
-            className={cx('absolute -bottom-60 -right-40 h-[30rem] w-[30rem] rounded-full blur-3xl', dark ? 'bg-sage-600/15' : 'bg-cream-300/60')}
-            animate={{ x: [0, -30, 0], y: [0, -20, 0] }}
-            transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
+            className={cx('absolute -bottom-48 -right-40 h-[30rem] w-[30rem] rounded-full', dark ? 'shadow-[inset_20px_20px_50px_#121410,inset_-20px_-20px_50px_#343a2e]' : 'shadow-[inset_24px_24px_60px_#cdc8bb,inset_-24px_-24px_60px_#ffffff]')}
+            animate={{ x: [0, -20, 0], y: [0, -14, 0] }}
+            transition={{ duration: 26, repeat: Infinity, ease: 'easeInOut' }}
+          />
+          <motion.div
+            className={cx('absolute right-[12%] top-[18%] h-24 w-24 rounded-full', dark ? 'bg-sage-500/10' : 'bg-sage-300/25')}
+            animate={{ y: [0, -18, 0], scale: [1, 1.06, 1] }}
+            transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
           />
         </>
       )}

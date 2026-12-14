@@ -42,6 +42,8 @@
   --color-cream-200: #ece7db;
   --color-cream-300: #ded6c5;
   --color-cream-400: #c9bea8;
+  --color-neu: #e9e6de;
+  --color-neu-dark: #23271f;
 
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
@@ -87,72 +89,134 @@
 @layer base {
   html, body, #root { min-height: 100%; }
   body {
-    @apply bg-cream-100 font-sans text-ink-900 antialiased;
+    @apply font-sans text-ink-900 antialiased;
+    background: var(--neu-bg);
     font-feature-settings: "ss01", "cv11";
   }
   h1, h2, h3 { letter-spacing: -0.035em; }
   ::selection { background: var(--color-sage-300); color: var(--color-ink-950); }
-  :focus-visible { @apply outline-none ring-2 ring-sage-500 ring-offset-2 ring-offset-cream-100; }
+  :focus-visible { outline: 2px solid var(--color-sage-500); outline-offset: 3px; }
   ::-webkit-scrollbar { width: 10px; height: 10px; }
   ::-webkit-scrollbar-thumb { background: var(--color-ink-200); border-radius: 99px; border: 3px solid transparent; background-clip: content-box; }
 }
 
 @layer components {
+  /* ================= NEUMORPHISM =================
+     Light: surfaces share the base colour (cream-200) and are shaped only by
+     a light shadow (top-left) and a dark shadow (bottom-right).
+     Dark (presenter): the same idea on a deep ink base. */
+  .neu {
+    background: var(--neu-bg);
+    box-shadow: 9px 9px 20px var(--neu-dark), -9px -9px 20px var(--neu-light);
+  }
+  .neu-sm {
+    background: var(--neu-bg);
+    box-shadow: 4px 4px 10px var(--neu-dark), -4px -4px 10px var(--neu-light);
+  }
+  .neu-lg {
+    background: var(--neu-bg);
+    box-shadow: 18px 18px 40px var(--neu-dark), -18px -18px 40px var(--neu-light);
+  }
+  .neu-inset {
+    background: var(--neu-bg);
+    box-shadow: inset 6px 6px 12px var(--neu-dark), inset -6px -6px 12px var(--neu-light);
+  }
+  .neu-inset-sm {
+    background: var(--neu-bg);
+    box-shadow: inset 3px 3px 6px var(--neu-dark), inset -3px -3px 6px var(--neu-light);
+  }
+  .neu-flat {
+    background: var(--neu-bg);
+    box-shadow: none;
+  }
+  /* Raised sage accent (the one coloured surface) */
+  .neu-sage {
+    background: linear-gradient(145deg, #b2c697, #93a77a);
+    color: var(--color-ink-950);
+    box-shadow: 6px 6px 14px var(--neu-dark), -6px -6px 14px var(--neu-light), inset 1px 1px 1px rgba(255, 255, 255, 0.35);
+  }
+  .neu-sage-inset {
+    background: #9db283;
+    color: var(--color-ink-950);
+    box-shadow: inset 4px 4px 9px rgba(74, 92, 56, 0.45), inset -4px -4px 9px rgba(210, 228, 186, 0.55);
+  }
+  .neu-press {
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+  }
+  .neu-press:hover { transform: translateY(-1px); }
+  .neu-press:active {
+    transform: translateY(0);
+    box-shadow: inset 4px 4px 9px var(--neu-dark), inset -4px -4px 9px var(--neu-light) !important;
+  }
+
   .btn {
     @apply relative inline-flex min-h-11 items-center justify-center gap-2 overflow-hidden rounded-full px-6 py-2.5 text-sm font-semibold
-      transition duration-300 ease-out active:scale-[0.97] disabled:pointer-events-none disabled:opacity-40;
+      transition-all duration-300 ease-out disabled:pointer-events-none disabled:opacity-45;
   }
-  .btn-primary {
-    @apply bg-ink-900 text-cream-50 shadow-[0_8px_24px_-10px_rgba(15,17,14,0.6)] hover:-translate-y-0.5 hover:bg-ink-800;
-  }
-  .btn-primary::after,
-  .btn-accent::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    width: 40%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
-    transform: translateX(-120%) skewX(-20deg);
-    transition: transform 0.8s ease;
-    pointer-events: none;
-  }
-  .btn-primary:hover::after,
-  .btn-accent:hover::after { transform: translateX(320%) skewX(-20deg); }
+  .btn-primary,
   .btn-accent {
-    @apply bg-sage-400 text-ink-950 shadow-[0_8px_30px_-10px_rgba(163,184,136,0.9)] hover:-translate-y-0.5 hover:bg-sage-300;
+    background: linear-gradient(145deg, #b2c697, #93a77a);
+    color: var(--color-ink-950);
+    box-shadow: 6px 6px 14px var(--neu-dark), -6px -6px 14px var(--neu-light), inset 1px 1px 1px rgba(255, 255, 255, 0.35);
   }
-  .btn-light {
-    @apply bg-cream-50 text-ink-900 hover:-translate-y-0.5 hover:bg-white;
+  .btn-primary:hover,
+  .btn-accent:hover {
+    transform: translateY(-1px);
+    box-shadow: 9px 9px 18px var(--neu-dark), -9px -9px 18px var(--neu-light), inset 1px 1px 1px rgba(255, 255, 255, 0.35);
   }
-  .btn-secondary {
-    @apply border border-ink-900/10 bg-cream-50 text-ink-900 hover:-translate-y-0.5 hover:border-ink-900/25 hover:shadow-[0_10px_30px_-15px_rgba(15,17,14,0.35)];
+  .btn-primary:active,
+  .btn-accent:active {
+    transform: translateY(0);
+    box-shadow: inset 4px 4px 9px rgba(74, 92, 56, 0.45), inset -4px -4px 9px rgba(210, 228, 186, 0.55);
   }
-  .btn-ghost {
-    @apply text-ink-600 hover:bg-ink-900/5 hover:text-ink-900;
-  }
+  .btn-secondary,
+  .btn-light,
   .btn-danger {
-    @apply border border-ink-900 bg-cream-50 text-ink-900 hover:bg-ink-900 hover:text-cream-50;
+    background: var(--neu-bg);
+    color: var(--color-ink-900);
+    box-shadow: 5px 5px 12px var(--neu-dark), -5px -5px 12px var(--neu-light);
   }
+  .btn-secondary:hover,
+  .btn-light:hover,
+  .btn-danger:hover { transform: translateY(-1px); box-shadow: 8px 8px 16px var(--neu-dark), -8px -8px 16px var(--neu-light); }
+  .btn-secondary:active,
+  .btn-light:active,
+  .btn-danger:active { transform: translateY(0); box-shadow: inset 4px 4px 9px var(--neu-dark), inset -4px -4px 9px var(--neu-light); }
+  .btn-ghost { @apply text-ink-600; }
+  .btn-ghost:hover { color: var(--color-ink-900); box-shadow: 3px 3px 8px var(--neu-dark), -3px -3px 8px var(--neu-light); }
+  .btn-ghost:active { box-shadow: inset 3px 3px 6px var(--neu-dark), inset -3px -3px 6px var(--neu-light); }
   .btn-glass {
-    @apply border border-cream-50/10 bg-cream-50/[0.06] text-cream-100 backdrop-blur-md hover:border-cream-50/25 hover:bg-cream-50/[0.12];
+    background: var(--neu-bg);
+    color: var(--color-ink-800);
+    box-shadow: 4px 4px 10px var(--neu-dark), -4px -4px 10px var(--neu-light);
   }
+  .btn-glass:active { box-shadow: inset 3px 3px 6px var(--neu-dark), inset -3px -3px 6px var(--neu-light); }
+
   .card {
-    @apply rounded-3xl border border-ink-900/[0.07] bg-cream-50 shadow-[0_1px_0_rgba(255,255,255,0.8)_inset,0_20px_50px_-30px_rgba(15,17,14,0.35)];
+    @apply rounded-[1.75rem];
+    background: var(--neu-bg);
+    box-shadow: 12px 12px 28px var(--neu-dark), -12px -12px 28px var(--neu-light);
   }
   .card-dark {
-    @apply rounded-3xl border border-cream-50/[0.08] bg-cream-50/[0.04] backdrop-blur-xl;
+    @apply rounded-[1.75rem];
+    background: var(--neu-bg);
+    box-shadow: 10px 10px 24px var(--neu-dark), -10px -10px 24px var(--neu-light);
   }
   .input {
-    @apply min-h-12 w-full rounded-2xl border border-ink-900/10 bg-white px-4 py-3 text-ink-900 transition placeholder:text-ink-300
-      focus:border-ink-900/40 focus:outline-none focus:ring-4 focus:ring-sage-300/40;
+    @apply min-h-12 w-full rounded-2xl border-0 px-4 py-3 text-ink-900 transition placeholder:text-ink-300 focus:outline-none;
+    background: var(--neu-bg);
+    box-shadow: inset 5px 5px 10px var(--neu-dark), inset -5px -5px 10px var(--neu-light);
+  }
+  .input:focus {
+    box-shadow: inset 5px 5px 10px var(--neu-dark), inset -5px -5px 10px var(--neu-light), 0 0 0 2px rgba(163, 184, 136, 0.75);
   }
   .label { @apply mb-2 block text-[13px] font-semibold text-ink-700; }
   .chip { @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em]; }
   .eyebrow { @apply inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.25em] text-ink-500; }
   .serif { font-family: var(--font-serif); font-weight: 400; font-style: italic; letter-spacing: -0.01em; }
-  .hairline { @apply border-ink-900/[0.07]; }
+  .hairline { border-color: rgba(15, 17, 14, 0.06); }
 
-  /* Animated conic border, used on highlighted cards */
+  /* Animated conic ring, used on highlighted surfaces */
   .border-beam {
     position: relative;
     isolation: isolate;
@@ -164,13 +228,26 @@
     z-index: 1;
     pointer-events: none;
     border-radius: inherit;
-    padding: 1.5px;
-    background: conic-gradient(from var(--beam-angle), transparent 0deg, var(--color-sage-400) 60deg, transparent 120deg, transparent 360deg);
+    padding: 2px;
+    background: conic-gradient(from var(--beam-angle), transparent 0deg, var(--color-sage-500) 70deg, transparent 140deg, transparent 360deg);
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
     animation: beam 5s linear infinite;
   }
+}
+
+/* Neumorphic palettes. Light is the default; .neu-dark-scope switches a subtree to dark. */
+:root {
+  --neu-bg: #e9e6de;
+  --neu-light: rgba(255, 255, 255, 0.92);
+  --neu-dark: rgba(170, 163, 146, 0.62);
+}
+.neu-dark-scope {
+  --neu-bg: #23271f;
+  --neu-light: rgba(52, 58, 46, 0.75);
+  --neu-dark: rgba(8, 10, 7, 0.75);
+  color: var(--color-cream-100);
 }
 
 /* Background textures */
