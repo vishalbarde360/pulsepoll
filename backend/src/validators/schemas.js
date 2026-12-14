@@ -41,6 +41,7 @@ const settingsSchema = z
     hideResultsUntilReveal: z.boolean(),
     qnaEnabled: z.boolean(),
     qnaPreModeration: z.boolean(),
+    shareResultsOnEnd: z.boolean(),
   })
   .partial();
 

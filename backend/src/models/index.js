@@ -51,6 +51,7 @@ const sessionSchema = new Schema(
       hideResultsUntilReveal: { type: Boolean, default: true },
       qnaEnabled: { type: Boolean, default: true },
       qnaPreModeration: { type: Boolean, default: false },
+      shareResultsOnEnd: { type: Boolean, default: true }, // participants see final results and correct answers
     },
     startedAt: Date,
     endedAt: Date,

@@ -117,6 +117,7 @@ npm run load-test -- ABC234 200           # 200 bots join and vote (open a quest
 | PUT | `/api/sessions/:id/order` | host |
 | POST | `/api/sessions/:id/start`, `/api/sessions/:id/end` | host |
 | GET | `/api/join/:code` | public |
+| GET | `/api/sessions/:id/my-results` (after the session ends; `X-Device-Token` header) — participant score, rank, own answers, correct answers, final results | participant |
 | GET | `/api/sessions/:id/summary`, `/api/sessions/:id/export.csv` | host |
 
 Errors always use `{ "error": { "code", "message", "details" } }`.

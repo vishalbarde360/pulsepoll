@@ -333,7 +333,7 @@ export default function Presenter() {
       <ConfirmModal
         open={confirmEnd}
         title="End this session?"
-        message="Voting stops for everyone, the join code is released and you will see the summary."
+        message={session.settings.shareResultsOnEnd !== false ? "Voting stops for everyone and the join code is released. Participants will see their score, the correct answers and the final results on their phones." : "Voting stops for everyone, the join code is released and you will see the summary."}
         confirmLabel="End session"
         danger
         onConfirm={endSession}

@@ -46,6 +46,7 @@ router.post('/sessions/:id/start', requireAuth, validId(), s.start);
 router.post('/sessions/:id/end', requireAuth, validId(), s.end);
 router.get('/sessions/:id/summary', requireAuth, validId(), s.summary);
 router.get('/sessions/:id/export.csv', requireAuth, validId(), s.exportCsv);
+router.get('/sessions/:id/my-results', joinLimiter, validId(), s.participantResults); // public, for participants
 
 /* questions */
 router.patch('/questions/:id', requireAuth, validId(), validate(updateQuestionSchema), s.updateQuestion);

@@ -238,6 +238,7 @@ export default function Builder() {
               <Toggle label="Hide results until reveal" description="Results stay private until you press Reveal" checked={session.settings.hideResultsUntilReveal} onChange={(v) => !readOnly && saveSettings({ hideResultsUntilReveal: v })} />
               <Toggle label="Audience Q&A" description="Participants can ask and upvote" checked={session.settings.qnaEnabled} onChange={(v) => !readOnly && saveSettings({ qnaEnabled: v })} />
               <Toggle label="Pre-moderate Q&A" description="Approve questions before they appear" checked={session.settings.qnaPreModeration} onChange={(v) => !readOnly && saveSettings({ qnaPreModeration: v })} />
+              <Toggle label="Share results when session ends" description="Students see their score, correct answers and the final results" checked={session.settings.shareResultsOnEnd !== false} onChange={(v) => !readOnly && saveSettings({ shareResultsOnEnd: v })} />
             </div>
           </div>
 

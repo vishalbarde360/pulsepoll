@@ -8,6 +8,7 @@ import Icon from '../components/Icon';
 import { Backdrop, useConfetti, AnimatedNumber, LiveDot } from '../components/fx';
 import ResultsView from '../components/Results';
 import Countdown from '../components/Countdown';
+import FinalResults from '../components/FinalResults';
 
 const FATAL = {
   SESSION_ENDED: { icon: 'check', title: 'This session has ended', text: 'Thanks for taking part.' },
@@ -22,6 +23,7 @@ export default function Play() {
   const questionRef = useRef(null);
   const [connected, setConnected] = useState(false);
   const [fatal, setFatal] = useState(null);
+  const [endedSessionId, setEndedSessionId] = useState(null);
   const [snap, setSnap] = useState(null);
   const [question, setQuestion] = useState(null);
   const [results, setResults] = useState(null);
@@ -34,6 +36,7 @@ export default function Play() {
   const [confetti, fireConfetti] = useConfetti();
 
   const applySnapshot = (s) => {
+    storage.set(`pp_sid_${code}`, s.session.id); // lets us show final results even after a reload
     setSnap(s);
     setQuestion(s.question);
     questionRef.current = s.question;
@@ -57,7 +60,10 @@ export default function Play() {
         deviceToken: getDeviceToken(),
       });
       if (res.ok) applySnapshot(res.snapshot);
-      else if (FATAL[res.reason]) {
+      else if (res.reason === 'SESSION_ENDED' && storage.get(`pp_sid_${code}`)) {
+        setEndedSessionId(storage.get(`pp_sid_${code}`));
+        socket.disconnect();
+      } else if (FATAL[res.reason]) {
         setFatal(res.reason);
         socket.disconnect();
       } else if (res.reason === 'NICKNAME_NOT_ALLOWED') {
@@ -87,7 +93,12 @@ export default function Play() {
     });
     socket.on('participants:count', setParticipants);
     socket.on('session:settings', ({ settings, title }) => setSnap((s) => s && { ...s, session: { ...s.session, settings, title } }));
-    socket.on('session:ended', () => { setFatal('SESSION_ENDED'); socket.disconnect(); });
+    socket.on('session:ended', () => {
+      const sid = storage.get(`pp_sid_${code}`);
+      if (sid) setEndedSessionId(sid);
+      else setFatal('SESSION_ENDED');
+      socket.disconnect();
+    });
     socket.on('participant:banned', () => { setFatal('BANNED'); socket.disconnect(); });
 
     const upsert = (item) => setQna((list) => (list.some((i) => i.id === item.id) ? list.map((i) => (i.id === item.id ? item : i)) : [item, ...list]));
@@ -108,6 +119,7 @@ export default function Play() {
     if (ok) fireConfetti({ count: 110, y: 35 });
   }, [question?.state, question?.id]);
 
+  if (endedSessionId) return <FinalResults sessionId={endedSessionId} />;
   if (fatal) {
     const f = FATAL[fatal];
     return (

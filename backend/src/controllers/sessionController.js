@@ -233,3 +233,74 @@ export async function exportCsv(req, res) {
   res.setHeader('Content-Disposition', `attachment; filename="pulsepoll-${safeName}.csv"`);
   res.send(csv);
 }
+
+/* GET /api/sessions/:id/my-results  (public, identified by the X-Device-Token header)
+   After a session ends, a participant gets the final results, the correct
+   answers, their own answers, their score and their rank. */
+export async function participantResults(req, res) {
+  const deviceToken = String(req.get('x-device-token') || '');
+  if (!/^[A-Za-z0-9_-]{16,64}$/.test(deviceToken)) throw new AppError(400, 'BAD_DEVICE', 'Invalid device token');
+
+  const session = await Session.findById(req.params.id);
+  if (!session) throw notFound('Session');
+  if (session.status !== 'ended') throw new AppError(409, 'NOT_ENDED', 'Results are shown when the session ends');
+  if (session.settings?.shareResultsOnEnd === false) throw new AppError(403, 'RESULTS_PRIVATE', 'The host has kept the results private');
+
+  const participant = await Participant.findOne({ sessionId: session._id, deviceToken });
+  if (!participant) throw new AppError(404, 'NOT_A_PARTICIPANT', 'You did not take part in this session');
+
+  const summary = await buildSummary(session);
+  const allVotes = await Vote.find({ sessionId: session._id }).select('participantId questionId choice').lean();
+
+  // Graded questions are choice questions where the host marked correct answers.
+  const graded = new Map(
+    summary.items
+      .filter((it) => (it.question.type === 'mcq' || it.question.type === 'multi') && it.question.correctOptionIds.length)
+      .map((it) => [it.question.id, it.question.correctOptionIds])
+  );
+  const isCorrect = (choice, correctIds) => choice.length === correctIds.length && choice.every((c) => correctIds.includes(c));
+
+  const scores = new Map(); // participantId -> correct answers
+  const mine = new Map(); // questionId -> my choice
+  for (const v of allVotes) {
+    const pid = String(v.participantId);
+    if (!scores.has(pid)) scores.set(pid, 0);
+    const correctIds = graded.get(String(v.questionId));
+    if (correctIds && isCorrect(v.choice, correctIds)) scores.set(pid, scores.get(pid) + 1);
+    if (pid === String(participant._id)) mine.set(String(v.questionId), v.choice);
+  }
+  const myScore = scores.get(String(participant._id)) || 0;
+  const rank = 1 + [...scores.values()].filter((n) => n > myScore).length;
+
+  res.json({
+    session: { id: String(session._id), title: session.title, endedAt: session.endedAt },
+    me: { nickname: participant.nickname },
+    score: {
+      correct: myScore,
+      graded: graded.size,
+      answered: mine.size,
+      questions: summary.items.length,
+      rank: graded.size ? rank : null,
+      participants: summary.stats.participants,
+    },
+    items: summary.items.map((it) => {
+      const choice = mine.get(it.question.id) || null;
+      const correctIds = graded.get(it.question.id);
+      return {
+        question: {
+          id: it.question.id,
+          type: it.question.type,
+          text: it.question.text,
+          options: it.question.options,
+          correctOptionIds: it.question.correctOptionIds,
+        },
+        results: {
+          ...it.results,
+          responses: it.results.responses ? it.results.responses.slice(0, 30) : undefined,
+        },
+        myAnswer: choice,
+        correct: correctIds ? (choice ? isCorrect(choice, correctIds) : false) : null,
+      };
+    }),
+  });
+}
