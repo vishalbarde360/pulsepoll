@@ -195,12 +195,12 @@ export default function Landing() {
       <Backdrop />
 
       {/* Floating pill navigation */}
-      <div className="sticky top-4 z-40 px-4">
+      <div className="sticky top-4 z-40 px-4 sm:px-6 lg:px-8">
         <motion.nav
           initial={{ y: -40, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.7, ease: [0.2, 0.8, 0.2, 1] }}
-          className="neu mx-auto flex max-w-5xl items-center justify-between rounded-full py-2 pl-4 pr-2"
+          className="neu flex w-full items-center justify-between rounded-full py-2 pl-5 pr-2"
         >
           <Logo />
           <div className="hidden items-center gap-1 md:flex">
@@ -217,10 +217,10 @@ export default function Landing() {
 
       <main>
         {/* HERO */}
-        <section className="mx-auto max-w-6xl px-5 pb-10 pt-20 text-center sm:pt-28">
+        <section className="w-full px-4 pb-10 pt-20 text-center sm:px-6 sm:pt-28 lg:px-8">
           <motion.div variants={stagger(0.12, 0.15)} initial="hidden" animate="show">
             <motion.div variants={fadeUp} className="inline-flex items-center gap-2.5 rounded-full neu-sm py-1.5 pl-1.5 pr-4 text-sm font-medium text-ink-600">
-              <span className="chip neu-sage"><LiveDot tone="ink" className="!h-1.5 !w-1.5" /> New</span>
+              <span className="chip neu-sage"><LiveDot tone="cream" className="!h-1.5 !w-1.5" /> New</span>
               Real-time polls, word clouds &amp; Q&amp;A
             </motion.div>
             <motion.h1 variants={fadeUp} className="mx-auto mt-8 max-w-4xl text-[clamp(2.8rem,7vw,5.8rem)] font-semibold leading-[0.98] text-ink-900">
@@ -261,7 +261,7 @@ export default function Landing() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.1, delay: 0.5, ease: [0.2, 0.8, 0.2, 1] }}
             style={{ y: mockY, rotateX: mockRotate, transformPerspective: 1400 }}
-            className="relative mx-auto mt-20 max-w-4xl text-left"
+            className="relative mx-auto mt-20 max-w-5xl text-left"
           >
             <PresenterMock />
             <motion.div className="absolute -bottom-14 -right-4 hidden sm:block lg:-right-16" animate={{ y: [0, -12, 0] }} transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}>
@@ -292,7 +292,7 @@ export default function Landing() {
         </section>
 
         {/* BENTO */}
-        <section className="mx-auto max-w-6xl px-5 py-28">
+        <section className="w-full px-4 py-28 sm:px-6 lg:px-8">
           <Reveal className="max-w-2xl">
             <p className="eyebrow"><span className="h-px w-6 bg-ink-400" /> Features</p>
             <h2 className="mt-4 text-4xl font-semibold leading-tight sm:text-5xl">
@@ -300,7 +300,7 @@ export default function Landing() {
             </h2>
           </Reveal>
 
-          <motion.div className="mt-14 grid gap-4 md:grid-cols-6" variants={stagger(0.08)} initial="hidden" whileInView="show" viewport={{ once: true, margin: '-80px' }}>
+          <motion.div className="mt-14 grid gap-6 md:grid-cols-6" variants={stagger(0.08)} initial="hidden" whileInView="show" viewport={{ once: true, margin: '-80px' }}>
             <motion.div variants={fadeUp} className="md:col-span-4">
               <Spotlight className="neu-lg h-full rounded-3xl text-ink-900">
                 <div className="flex h-full flex-col justify-between gap-10 p-8 sm:flex-row">
@@ -349,13 +349,13 @@ export default function Landing() {
             </motion.div>
             <motion.div variants={fadeUp} className="md:col-span-2">
               <Spotlight className="h-full rounded-3xl bg-sage-400">
-                <div className="flex h-full flex-col p-8 text-ink-950">
+                <div className="flex h-full flex-col p-8 text-cream-50">
                   <span className="grid h-11 w-11 place-items-center rounded-2xl neu-sm text-sage-700"><Icon name="shield" /></span>
                   <h3 className="mt-6 text-xl font-semibold">Fair by design</h3>
-                  <p className="mt-2 text-ink-800/80">One vote per person, rate limits, a profanity filter and host moderation.</p>
+                  <p className="mt-2 text-cream-50/75">One vote per person, rate limits, a profanity filter and host moderation.</p>
                   <div className="mt-auto flex flex-wrap gap-2 pt-8">
                     {['1 vote each', 'Rate limited', 'Filtered'].map((t) => (
-                      <span key={t} className="rounded-full bg-ink-950/10 px-3 py-1 text-xs font-semibold">{t}</span>
+                      <span key={t} className="rounded-full bg-cream-50/15 px-3 py-1 text-xs font-semibold">{t}</span>
                     ))}
                   </div>
                 </div>
@@ -366,7 +366,7 @@ export default function Landing() {
 
         {/* HOW IT WORKS */}
         <section id="how" className="relative overflow-hidden py-28">
-          <div className="relative mx-auto max-w-6xl px-5">
+          <div className="relative w-full px-4 sm:px-6 lg:px-8">
             <Reveal className="text-center">
               <p className="eyebrow justify-center">How it works</p>
               <h2 className="mt-4 text-4xl font-semibold sm:text-5xl">
@@ -375,7 +375,7 @@ export default function Landing() {
             </Reveal>
             <div className="relative mt-20 grid gap-10 md:grid-cols-3">
               <svg className="absolute left-[16%] right-[16%] top-7 hidden h-2 w-[68%] md:block" viewBox="0 0 100 2" preserveAspectRatio="none" aria-hidden="true">
-                <motion.line x1="0" y1="1" x2="100" y2="1" stroke="#A3B888" strokeWidth="0.4" strokeDasharray="1.5 1.5" initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 1.6, ease: 'easeInOut' }} />
+                <motion.line x1="0" y1="1" x2="100" y2="1" stroke="#4F9572" strokeWidth="0.4" strokeDasharray="1.5 1.5" initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 1.6, ease: 'easeInOut' }} />
               </svg>
               {STEPS.map((s, i) => (
                 <Reveal key={s.n} delay={i * 0.15} className="relative text-center">
@@ -408,7 +408,7 @@ export default function Landing() {
         </section>
 
         {/* CTA */}
-        <section className="mx-auto max-w-6xl px-5 py-28">
+        <section className="w-full px-4 py-28 sm:px-6 lg:px-8">
           <Reveal>
             <div className="neu-lg relative overflow-hidden rounded-[2.5rem] px-8 py-20 text-center text-ink-950 sm:px-16">
               <motion.div className="absolute -left-24 -top-24 h-80 w-80 rounded-full border border-ink-950/10" animate={{ rotate: 360 }} transition={{ duration: 40, repeat: Infinity, ease: 'linear' }} />
@@ -428,7 +428,7 @@ export default function Landing() {
       </main>
 
       <footer className="border-t hairline">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-5 py-10 sm:flex-row">
+        <div className="flex w-full flex-col items-center justify-between gap-6 px-4 py-10 sm:flex-row sm:px-6 lg:px-8">
           <Logo />
           <div className="flex gap-6 text-sm text-ink-500">
             <Link to="/join" className="hover:text-ink-900">Join a session</Link>
@@ -459,14 +459,14 @@ function Sparkline() {
       <svg viewBox="0 0 300 100" className="h-40 w-full overflow-visible" aria-hidden="true">
         <defs>
           <linearGradient id="spark-fill" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0" stopColor="#A3B888" stopOpacity=".35" />
-            <stop offset="1" stopColor="#A3B888" stopOpacity="0" />
+            <stop offset="0" stopColor="#4F9572" stopOpacity=".35" />
+            <stop offset="1" stopColor="#4F9572" stopOpacity="0" />
           </linearGradient>
         </defs>
         {[25, 50, 75].map((y) => <line key={y} x1="0" x2="300" y1={y} y2={y} stroke="#181B17" strokeOpacity=".07" />)}
         <path d={`M ${d} L 300,100 L 0,100 Z`} fill="url(#spark-fill)" style={{ transition: 'd .6s ease' }} />
-        <path d={`M ${d}`} fill="none" stroke="#6E8456" strokeWidth="2.5" strokeLinejoin="round" style={{ transition: 'd .6s ease' }} />
-        <circle cx="300" cy={100 - pts[pts.length - 1]} r="5" fill="#6E8456" style={{ transition: 'cy .6s ease' }} />
+        <path d={`M ${d}`} fill="none" stroke="#205C3C" strokeWidth="2.5" strokeLinejoin="round" style={{ transition: 'd .6s ease' }} />
+        <circle cx="300" cy={100 - pts[pts.length - 1]} r="5" fill="#205C3C" style={{ transition: 'cy .6s ease' }} />
       </svg>
     </div>
   );

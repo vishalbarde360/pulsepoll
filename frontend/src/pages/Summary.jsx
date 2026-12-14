@@ -2,9 +2,10 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { api, errorMessage } from '../lib/api';
-import { HostHeader, StatusChip, Spinner, Toast, FullPageSpinner, EmptyState } from '../components/ui';
+import { StatusChip, Spinner, Toast, FullPageSpinner, EmptyState } from '../components/ui';
 import Icon from '../components/Icon';
-import { Backdrop, AnimatedNumber, Reveal, useConfetti, fadeUp, stagger } from '../components/fx';
+import HostLayout from '../components/HostLayout';
+import { AnimatedNumber, Reveal, useConfetti, fadeUp, stagger } from '../components/fx';
 import ResultsView from '../components/Results';
 import { QUESTION_TYPES, formatDate, cx } from '../lib/utils';
 
@@ -59,15 +60,11 @@ export default function Summary() {
   ];
 
   return (
-    <div className="relative min-h-screen">
-      <Backdrop glow={false} />
-      {confetti}
-      <HostHeader>
-        <Link to="/dashboard" className="hidden items-center gap-1.5 text-sm font-medium text-ink-500 hover:text-ink-900 sm:flex">
+    <HostLayout headerContent={<><Link to="/dashboard" className="hidden items-center gap-1.5 text-sm font-medium text-ink-500 hover:text-ink-900 sm:flex">
           <Icon name="arrowLeft" className="h-4 w-4" /> Dashboard
-        </Link>
-      </HostHeader>
-      <main className="mx-auto max-w-5xl px-5 py-10">
+        </Link></>}>
+      {confetti}
+      <div className="w-full">
         <motion.div variants={stagger(0.08)} initial="hidden" animate="show" className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <motion.div variants={fadeUp} className="flex items-center gap-3">
@@ -92,9 +89,9 @@ export default function Summary() {
         <motion.div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4" variants={stagger(0.08, 0.2)} initial="hidden" animate="show">
           {tiles.map((t, i) => (
             <motion.div key={t.label} variants={fadeUp} whileHover={{ y: -4 }} className={cx('rounded-3xl p-6', i === 0 ? 'neu-lg' : i === 1 ? 'neu-sage' : 'card')}>
-              <Icon name={t.icon} className={cx('h-5 w-5', i === 0 ? 'text-sage-700' : i === 1 ? 'text-ink-900' : 'text-ink-400')} />
+              <Icon name={t.icon} className={cx('h-5 w-5', i === 0 ? 'text-sage-700' : i === 1 ? 'text-cream-50' : 'text-ink-400')} />
               <p className="mt-6 font-data text-4xl font-semibold tracking-tight"><AnimatedNumber value={t.value} /></p>
-              <p className={cx('mt-1 text-sm', i === 0 ? 'text-ink-500' : i === 1 ? 'text-ink-800/70' : 'text-ink-500')}>{t.label}</p>
+              <p className={cx('mt-1 text-sm', i === 0 ? 'text-ink-500' : i === 1 ? 'text-cream-50/70' : 'text-ink-500')}>{t.label}</p>
             </motion.div>
           ))}
         </motion.div>
@@ -124,8 +121,8 @@ export default function Summary() {
             </Reveal>
           ))}
         </div>
-      </main>
+      </div>
       <Toast message={toast?.message} tone={toast?.tone} onDone={() => setToast(null)} />
-    </div>
+    </HostLayout>
   );
 }

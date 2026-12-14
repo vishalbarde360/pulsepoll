@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { api, errorMessage } from '../lib/api';
 import { useAuth } from '../store/authStore';
-import { HostHeader, StatusChip, Modal, ConfirmModal, EmptyState, Spinner, Toast, ErrorNote } from '../components/ui';
+import { StatusChip, Modal, ConfirmModal, EmptyState, Spinner, Toast, ErrorNote } from '../components/ui';
 import Icon from '../components/Icon';
-import { Backdrop, Spotlight, AnimatedNumber, fadeUp, stagger } from '../components/fx';
+import HostLayout from '../components/HostLayout';
+import { Spotlight, AnimatedNumber, fadeUp, stagger } from '../components/fx';
 import { formatDate, cx } from '../lib/utils';
 
 const FILTERS = [
@@ -26,6 +27,28 @@ export default function Dashboard() {
   const [toDelete, setToDelete] = useState(null);
   const [toast, setToast] = useState(null);
   const navigate = useNavigate();
+  const [params, setParams] = useSearchParams();
+  const [templating, setTemplating] = useState(null);
+
+  // Sidebar "New session" links here with ?new=1
+  useEffect(() => {
+    if (params.get('new') === '1') {
+      setCreating(true);
+      setParams({}, { replace: true });
+    }
+  }, [params, setParams]);
+
+  const applyTemplate = async (tpl) => {
+    setTemplating(tpl.title);
+    try {
+      const { data } = await api.post('/sessions', { title: tpl.title });
+      for (const q of tpl.questions) await api.post(`/sessions/${data.session.id}/questions`, q);
+      navigate(`/sessions/${data.session.id}/edit`);
+    } catch (err) {
+      setToast({ message: errorMessage(err), tone: 'error' });
+      setTemplating(null);
+    }
+  };
 
   useEffect(() => {
     const t = setTimeout(() => { setQuery(q.trim()); setPage(1); }, 300);
@@ -72,13 +95,12 @@ export default function Dashboard() {
     { label: 'Sessions', v: data?.total || 0, icon: 'layers' },
     { label: 'Participants', v: items.reduce((a, s) => a + s.participantCount, 0), icon: 'users', note: 'on this page' },
     { label: 'Live now', v: items.filter((s) => s.status === 'live').length, icon: 'wifi' },
+    { label: 'Questions', v: items.reduce((a, s) => a + s.questionCount, 0), icon: 'help', note: 'on this page' },
   ];
 
   return (
-    <div className="relative min-h-screen">
-      <Backdrop glow={false} />
-      <HostHeader />
-      <main className="mx-auto max-w-6xl px-5 py-10">
+    <HostLayout>
+      <div className="w-full">
         {/* Heading */}
         <motion.div variants={stagger(0.08)} initial="hidden" animate="show" className="flex flex-wrap items-end justify-between gap-6">
           <div>
@@ -93,19 +115,52 @@ export default function Dashboard() {
         </motion.div>
 
         {/* Stats */}
-        <motion.div className="mt-10 grid gap-3 sm:grid-cols-3" variants={stagger(0.08, 0.2)} initial="hidden" animate="show">
+        <motion.div className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-4" variants={stagger(0.08, 0.2)} initial="hidden" animate="show">
           {stats.map((s, i) => (
             <motion.div key={s.label} variants={fadeUp} className={cx('flex items-center justify-between rounded-3xl p-6', i === 0 ? 'neu-sage' : 'card')}>
               <div>
-                <p className={cx('text-sm', i === 0 ? 'text-ink-800/70' : 'text-ink-500')}>{s.label} {s.note && <span className="text-xs opacity-70">· {s.note}</span>}</p>
+                <p className={cx('text-sm', i === 0 ? 'text-cream-50/70' : 'text-ink-500')}>{s.label} {s.note && <span className="text-xs opacity-70">· {s.note}</span>}</p>
                 <p className="mt-1 font-data text-4xl font-semibold tracking-tight"><AnimatedNumber value={s.v} /></p>
               </div>
-              <span className={cx('grid h-12 w-12 place-items-center rounded-2xl', i === 0 ? 'neu-inset-sm text-ink-900' : 'neu-inset-sm text-ink-700')}>
+              <span className={cx('grid h-12 w-12 place-items-center rounded-2xl', i === 0 ? 'neu-sage-inset' : 'neu-inset-sm text-ink-700')}>
                 <Icon name={s.icon} />
               </span>
             </motion.div>
           ))}
         </motion.div>
+
+        {/* Templates */}
+        <section className="mt-12">
+          <div className="flex items-end justify-between gap-4">
+            <div>
+              <p className="eyebrow">Quick start</p>
+              <h2 className="mt-2 text-2xl font-semibold">Start from a <span className="serif text-sage-600">template</span></h2>
+            </div>
+            <p className="hidden text-sm text-ink-400 md:block">Ready-made questions you can edit before going live.</p>
+          </div>
+          <motion.div className="mt-6 grid gap-5 sm:grid-cols-2 xl:grid-cols-4" variants={stagger(0.06, 0.1)} initial="hidden" animate="show">
+            {TEMPLATES.map((tpl) => (
+              <motion.button
+                key={tpl.title}
+                variants={fadeUp}
+                whileHover={{ y: -4 }}
+                whileTap={{ scale: 0.98 }}
+                disabled={!!templating}
+                onClick={() => applyTemplate(tpl)}
+                className="card group flex flex-col items-start p-5 text-left transition disabled:opacity-60"
+              >
+                <span className="neu-inset-sm grid h-11 w-11 place-items-center rounded-2xl text-sage-700 transition group-hover:text-sage-600">
+                  {templating === tpl.title ? <Spinner className="h-4 w-4" /> : <Icon name={tpl.icon} />}
+                </span>
+                <p className="mt-4 font-semibold">{tpl.title}</p>
+                <p className="mt-1 text-sm text-ink-500">{tpl.text}</p>
+                <span className="mt-4 flex items-center gap-1.5 text-xs font-semibold text-sage-700">
+                  {tpl.questions.length} questions <Icon name="arrowRight" className="h-3.5 w-3.5 transition group-hover:translate-x-1" />
+                </span>
+              </motion.button>
+            ))}
+          </motion.div>
+        </section>
 
         {/* Toolbar */}
         <div className="mt-12 flex flex-wrap items-center justify-between gap-3">
@@ -132,8 +187,8 @@ export default function Dashboard() {
         {/* Grid */}
         <div className="mt-6">
           {!data ? (
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {Array.from({ length: 6 }).map((_, i) => <div key={i} className="skeleton h-56 rounded-3xl" />)}
+            <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+              {Array.from({ length: 8 }).map((_, i) => <div key={i} className="skeleton h-56 rounded-3xl" />)}
             </div>
           ) : items.length === 0 ? (
             <EmptyState
@@ -143,7 +198,7 @@ export default function Dashboard() {
               action={!query && !status && <button className="btn btn-primary" onClick={() => setCreating(true)}><Icon name="plus" className="h-4 w-4" /> Create a session</button>}
             />
           ) : (
-            <motion.div key={`${status}-${query}-${page}`} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" variants={stagger(0.06)} initial="hidden" animate="show">
+            <motion.div key={`${status}-${query}-${page}`} className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4" variants={stagger(0.06)} initial="hidden" animate="show">
               {items.map((s) => (
                 <motion.div key={s.id} variants={fadeUp}>
                   <SessionCard s={s} onDuplicate={() => duplicate(s)} onDelete={() => setToDelete(s)} />
@@ -160,7 +215,7 @@ export default function Dashboard() {
             <button className="btn btn-secondary" disabled={page >= data.pages} onClick={() => setPage((p) => p + 1)}>Next <Icon name="arrowRight" className="h-4 w-4" /></button>
           </div>
         )}
-      </main>
+      </div>
 
       <CreateModal open={creating} onClose={() => setCreating(false)} onCreated={(s) => navigate(`/sessions/${s.id}/edit`)} />
       <ConfirmModal
@@ -173,7 +228,7 @@ export default function Dashboard() {
         onClose={() => setToDelete(null)}
       />
       <Toast message={toast?.message} tone={toast?.tone} onDone={() => setToast(null)} />
-    </div>
+    </HostLayout>
   );
 }
 
@@ -215,6 +270,49 @@ function SessionCard({ s, onDuplicate, onDelete }) {
     </motion.div>
   );
 }
+
+const TEMPLATES = [
+  {
+    title: 'Class check-in',
+    icon: 'target',
+    text: 'See who is following and who needs help.',
+    questions: [
+      { type: 'rating', text: 'How clear was today’s lesson?' },
+      { type: 'mcq', text: 'Which topic needs more practice?', options: [{ id: 'a', label: 'Topic 1' }, { id: 'b', label: 'Topic 2' }, { id: 'c', label: 'Topic 3' }] },
+      { type: 'open', text: 'What is one thing you are still unsure about?' },
+    ],
+  },
+  {
+    title: 'Team retro',
+    icon: 'layers',
+    text: 'Reflect on the sprint together.',
+    questions: [
+      { type: 'cloud', text: 'One word for this sprint?' },
+      { type: 'open', text: 'What should we keep doing?' },
+      { type: 'open', text: 'What should we change?' },
+      { type: 'rating', text: 'How happy are you with the sprint?' },
+    ],
+  },
+  {
+    title: 'Event feedback',
+    icon: 'star',
+    text: 'Collect quick ratings after a talk or event.',
+    questions: [
+      { type: 'rating', text: 'How would you rate the event overall?' },
+      { type: 'multi', text: 'Which parts did you enjoy?', options: [{ id: 'a', label: 'Talks' }, { id: 'b', label: 'Networking' }, { id: 'c', label: 'Workshops' }, { id: 'd', label: 'Venue' }] },
+      { type: 'open', text: 'Anything we should improve next time?' },
+    ],
+  },
+  {
+    title: 'Icebreaker',
+    icon: 'sparkle',
+    text: 'Warm up the room in two minutes.',
+    questions: [
+      { type: 'cloud', text: 'Describe your morning in one word' },
+      { type: 'mcq', text: 'Tea or coffee?', options: [{ id: 'a', label: 'Tea' }, { id: 'b', label: 'Coffee' }, { id: 'c', label: 'Neither' }] },
+    ],
+  },
+];
 
 const IDEAS = ['Friday all-hands', 'Physics quiz · Chapter 4', 'Product launch Q&A', 'Sprint retro'];
 

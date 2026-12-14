@@ -16,7 +16,7 @@ export function Logo({ className = '', to = '/', light = false }) {
           <motion.path
             d="M8 34h10l5-12 8 22 6-14 3 4h16"
             fill="none"
-            stroke="#6E8456"
+            stroke="#205C3C"
             strokeWidth="5.5"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -81,13 +81,16 @@ export function StatusChip({ status, dark = false }) {
       animate={{ scale: 1, opacity: 1 }}
       className={cx('chip', (dark && darkStyles[status]) || STATUS[status] || STATUS.draft)}
     >
-      {(status === 'live' || status === 'open') && <LiveDot tone="ink" className="!h-1.5 !w-1.5" />}
+      {(status === 'live' || status === 'open') && <LiveDot tone="cream" className="!h-1.5 !w-1.5" />}
       {status}
     </motion.span>
   );
 }
 
-export function Avatar({ name, className = 'h-9 w-9 text-xs', tone = 'ink' }) {
+export function Avatar({ name, src, className = 'h-9 w-9 text-xs', tone = 'ink' }) {
+  if (src) {
+    return <img src={src} alt={name ? `${name}'s photo` : 'Profile photo'} className={cx('shrink-0 rounded-full object-cover shadow-[3px_3px_8px_var(--neu-dark),-3px_-3px_8px_var(--neu-light)]', className)} />;
+  }
   return (
     <span className={cx('grid shrink-0 place-items-center rounded-full font-semibold', tone === 'sage' ? 'neu-sage' : 'neu-sm text-ink-900', className)}>
       {initials(name)}
@@ -248,7 +251,7 @@ export function HostHeader({ children }) {
       transition={{ duration: 0.6, ease: [0.2, 0.8, 0.2, 1] }}
       className="sticky top-0 z-30 bg-neu/85 shadow-[0_10px_24px_-18px_rgba(120,112,95,0.9)] backdrop-blur-xl"
     >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
+      <div className="flex h-16 w-full items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <div className="flex items-center gap-6">
           <Logo to="/dashboard" />
           {children}
@@ -260,7 +263,7 @@ export function HostHeader({ children }) {
             aria-expanded={open}
             className={cx('flex items-center gap-2.5 rounded-full py-1 pl-1 pr-3 transition-shadow duration-300', open ? 'neu-inset-sm' : 'neu-sm')}
           >
-            <Avatar name={user?.name} className="h-8 w-8 text-[11px]" />
+            <Avatar name={user?.name} src={user?.avatar} className="h-8 w-8 text-[11px]" />
             <span className="hidden text-sm font-medium text-ink-700 sm:inline">{user?.name?.split(' ')[0]}</span>
             <motion.span animate={{ rotate: open ? 180 : 0 }} className="text-ink-400">
               <Icon name="arrowDown" className="h-3.5 w-3.5" />
@@ -277,7 +280,7 @@ export function HostHeader({ children }) {
                 className="neu-lg absolute right-0 mt-4 w-64 origin-top-right overflow-hidden rounded-3xl p-3"
               >
                 <div className="neu-inset flex items-center gap-3 rounded-2xl p-3 text-ink-900">
-                  <Avatar name={user?.name} tone="sage" className="h-10 w-10 text-xs" />
+                  <Avatar name={user?.name} src={user?.avatar} tone="sage" className="h-10 w-10 text-xs" />
                   <div className="min-w-0">
                     <p className="truncate text-sm font-semibold">{user?.name}</p>
                     <p className="truncate text-xs text-ink-400">{user?.email}</p>

@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { api, errorMessage } from '../lib/api';
-import { Backdrop } from '../components/fx';
-import { HostHeader, StatusChip, Spinner, Toast, ConfirmModal, Toggle, FullPageSpinner, ErrorNote } from '../components/ui';
+import { StatusChip, Spinner, Toast, ConfirmModal, Toggle, FullPageSpinner, ErrorNote } from '../components/ui';
 import Icon from '../components/Icon';
+import HostLayout from '../components/HostLayout';
 import { QUESTION_TYPES, cx, letter } from '../lib/utils';
 
 const LETTERS = 'abcdefgh';
@@ -121,14 +121,10 @@ export default function Builder() {
   const preview = questions.find((q) => q.id === previewId) || questions[0];
 
   return (
-    <div className="relative min-h-screen">
-      <Backdrop glow={false} />
-      <HostHeader>
-        <Link to="/dashboard" className="hidden items-center gap-1.5 text-sm font-medium text-ink-500 hover:text-ink-900 sm:flex">
+    <HostLayout headerContent={<><Link to="/dashboard" className="hidden items-center gap-1.5 text-sm font-medium text-ink-500 hover:text-ink-900 sm:flex">
           <Icon name="arrowLeft" className="h-4 w-4" /> Dashboard
-        </Link>
-      </HostHeader>
-      <main className="mx-auto grid max-w-6xl gap-8 px-5 py-10 lg:grid-cols-[1fr_340px]">
+        </Link></>}>
+      <div className="grid w-full gap-8 lg:grid-cols-[1fr_340px] 2xl:grid-cols-[1fr_380px]">
         <section>
           <div className="flex flex-wrap items-center gap-3">
             <StatusChip status={session.status} />
@@ -252,11 +248,11 @@ export default function Builder() {
             </div>
           )}
         </aside>
-      </main>
+      </div>
 
       <ConfirmModal open={!!toDelete} title="Delete question?" message="Its votes will be deleted too." confirmLabel="Delete" danger onConfirm={removeQuestion} onClose={() => setToDelete(null)} />
       <Toast message={toast?.message} tone={toast?.tone} onDone={() => setToast(null)} />
-    </div>
+    </HostLayout>
   );
 }
 

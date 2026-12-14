@@ -26,7 +26,7 @@ export default function Countdown({ closesAt, total, size = 'sm', dark = false }
       <svg viewBox="0 0 36 36" className={lg ? 'h-14 w-14' : 'h-8 w-8'} aria-hidden="true">
         <circle cx="18" cy="18" r="15" fill="none" stroke="currentColor" strokeOpacity=".12" strokeWidth="3.5" />
         <circle
-          cx="18" cy="18" r="15" fill="none" stroke={urgent ? 'currentColor' : '#A3B888'} strokeWidth="3.5" strokeLinecap="round"
+          cx="18" cy="18" r="15" fill="none" stroke={urgent ? 'currentColor' : '#4F9572'} strokeWidth="3.5" strokeLinecap="round"
           strokeDasharray={`${(pct / 100) * 94.25} 94.25`} transform="rotate(-90 18 18)"
           style={{ transition: 'stroke-dasharray .2s linear' }}
         />

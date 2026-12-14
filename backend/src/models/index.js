@@ -8,11 +8,24 @@ const userSchema = new Schema(
     name: { type: String, required: true, trim: true, maxlength: 80 },
     email: { type: String, required: true, unique: true, lowercase: true, trim: true },
     passwordHash: { type: String, required: true, select: false },
+    avatar: { type: String, default: '' }, // small square JPEG/PNG/WebP as a data URL
+    role: { type: String, default: '', trim: true, maxlength: 60 },
+    organization: { type: String, default: '', trim: true, maxlength: 80 },
+    bio: { type: String, default: '', trim: true, maxlength: 200 },
   },
   { timestamps: true }
 );
 userSchema.methods.toPublic = function toPublic() {
-  return { id: this._id, name: this.name, email: this.email, createdAt: this.createdAt };
+  return {
+    id: this._id,
+    name: this.name,
+    email: this.email,
+    avatar: this.avatar || '',
+    role: this.role || '',
+    organization: this.organization || '',
+    bio: this.bio || '',
+    createdAt: this.createdAt,
+  };
 };
 export const User = model('User', userSchema);
 

@@ -13,6 +13,7 @@ import {
   reorderSchema,
   updateProfileSchema,
   changePasswordSchema,
+  avatarSchema,
 } from '../validators/schemas.js';
 
 const router = Router();
@@ -26,6 +27,8 @@ router.get('/auth/me', requireAuth, auth.me);
 router.patch('/auth/me', requireAuth, validate(updateProfileSchema), auth.updateMe);
 router.post('/auth/password', requireAuth, validate(changePasswordSchema), auth.changePassword);
 router.get('/auth/profile', requireAuth, auth.profile);
+router.put('/auth/avatar', requireAuth, validate(avatarSchema), auth.setAvatar);
+router.delete('/auth/avatar', requireAuth, auth.removeAvatar);
 
 /* public join */
 router.get('/join/:code', joinLimiter, s.lookupJoinCode);

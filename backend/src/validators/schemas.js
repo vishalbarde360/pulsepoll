@@ -11,8 +11,22 @@ export const loginSchema = z.object({
   password: z.string().min(1, 'Password is required').max(128),
 });
 
-export const updateProfileSchema = z.object({
-  name: z.string().trim().min(2, 'Name must be at least 2 characters').max(80),
+export const updateProfileSchema = z
+  .object({
+    name: z.string().trim().min(2, 'Name must be at least 2 characters').max(80),
+    role: z.string().trim().max(60, 'Role can be at most 60 characters'),
+    organization: z.string().trim().max(80, 'Organisation can be at most 80 characters'),
+    bio: z.string().trim().max(200, 'Bio can be at most 200 characters'),
+  })
+  .partial()
+  .refine((v) => Object.keys(v).length > 0, 'Nothing to update');
+
+// Client resizes photos to 256 x 256 before upload, so ~120k characters is plenty.
+export const avatarSchema = z.object({
+  avatar: z
+    .string()
+    .max(120000, 'Photo is too large, please choose a smaller image')
+    .regex(/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/, 'Unsupported image format'),
 });
 
 export const changePasswordSchema = z

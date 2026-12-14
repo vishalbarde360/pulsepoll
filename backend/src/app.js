@@ -19,7 +19,7 @@ export function createApp() {
     })
   );
   app.use(cors({ origin: env.clientUrls, credentials: true }));
-  app.use(express.json({ limit: '100kb' }));
+  app.use(express.json({ limit: '200kb' })); // room for a small profile photo
   app.use(cookieParser());
   app.use(sanitize);
 

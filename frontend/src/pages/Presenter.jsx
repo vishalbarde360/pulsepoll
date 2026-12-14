@@ -487,8 +487,8 @@ function QnaBoard({ items, socket, sessionId, enabled, onError }) {
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="break-words font-medium leading-snug">{item.text}</p>
-                  <p className={cx('mt-1.5 flex items-center gap-2 text-xs', item.pinned ? 'text-ink-800/70' : 'text-cream-50/40')}>
-                    <Avatar name={item.authorName} tone={item.pinned ? 'ink' : 'sage'} className="h-5 w-5 text-[8px]" />
+                  <p className={cx('mt-1.5 flex items-center gap-2 text-xs', item.pinned ? 'text-cream-50/70' : 'text-cream-50/40')}>
+                    <Avatar name={item.authorName} tone="sage" className="h-5 w-5 text-[8px]" />
                     {item.authorName} · {item.status}
                   </p>
                 </div>
@@ -513,7 +513,7 @@ function ModBtn({ children, icon, busy, pinned, ...props }) {
   return (
     <motion.button
       whileTap={{ scale: 0.92 }}
-      className={cx('flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold transition', pinned ? 'bg-ink-950/10 hover:bg-ink-950/20' : 'neu-sm neu-press text-cream-50/70 hover:text-cream-50')}
+      className={cx('flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold transition', pinned ? 'bg-cream-50/15 hover:bg-cream-50/25' : 'neu-sm neu-press text-cream-50/70 hover:text-cream-50')}
       {...props}
     >
       {busy ? <Spinner className="h-3 w-3" /> : <><Icon name={icon} className="h-3 w-3" />{children}</>}

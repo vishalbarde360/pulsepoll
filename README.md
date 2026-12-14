@@ -21,7 +21,7 @@ pulsepoll/
 │   └── scripts/load-test.js 200 simulated voters
 └── frontend/                React + Vite + Tailwind
     └── src/
-        ├── pages/           Landing, Auth, Dashboard, Builder, Presenter, Join, Play, Summary
+        ├── pages/           Landing, Auth, Dashboard, Builder, Presenter, Join, Play, Summary, Profile
         ├── components/      UI kit, Results (bars, pie, word cloud, open text), Countdown
         ├── lib/             axios client with token refresh, socket helpers, utils
         └── store/           Zustand auth store
@@ -105,7 +105,10 @@ npm run load-test -- ABC234 200           # 200 bots join and vote (open a quest
 |---|---|---|
 | POST | `/api/auth/register`, `/api/auth/login` | public |
 | POST | `/api/auth/refresh` (httpOnly cookie, rotated), `/api/auth/logout` | cookie |
-| GET | `/api/auth/me` | host |
+| GET / PATCH | `/api/auth/me` (PATCH: name, role, organization, bio) | host |
+| PUT / DELETE | `/api/auth/avatar` (set or remove profile photo, 256 px data URL) | host |
+| POST | `/api/auth/password` (change password, signs out other devices) | host |
+| GET | `/api/auth/profile` (account details, lifetime stats, activity, recent sessions) | host |
 | GET / POST | `/api/sessions` (list: `page`, `limit`, `status`, `q`) | host |
 | GET / PATCH / DELETE | `/api/sessions/:id` | host |
 | POST | `/api/sessions/:id/duplicate` | host |

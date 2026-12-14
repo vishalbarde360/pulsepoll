@@ -65,7 +65,7 @@ export async function me(req, res) {
 
 /* PATCH /api/auth/me  — change display name */
 export async function updateMe(req, res) {
-  const user = await User.findByIdAndUpdate(req.user.id, { name: req.body.name }, { new: true });
+  const user = await User.findByIdAndUpdate(req.user.id, { $set: req.body }, { new: true, runValidators: true });
   if (!user) throw new AppError(404, 'NOT_FOUND', 'User not found');
   res.json({ user: user.toPublic(), accessToken: signAccessToken(user) });
 }
@@ -137,4 +137,18 @@ export async function profile(req, res) {
       participantCount: pMap.get(String(s._id)) || 0,
     })),
   });
+}
+
+/* PUT /api/auth/avatar — set or replace the profile photo */
+export async function setAvatar(req, res) {
+  const user = await User.findByIdAndUpdate(req.user.id, { avatar: req.body.avatar }, { new: true });
+  if (!user) throw new AppError(404, 'NOT_FOUND', 'User not found');
+  res.json({ user: user.toPublic() });
+}
+
+/* DELETE /api/auth/avatar — remove the profile photo */
+export async function removeAvatar(req, res) {
+  const user = await User.findByIdAndUpdate(req.user.id, { avatar: '' }, { new: true });
+  if (!user) throw new AppError(404, 'NOT_FOUND', 'User not found');
+  res.json({ user: user.toPublic() });
 }

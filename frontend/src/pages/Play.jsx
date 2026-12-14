@@ -139,7 +139,7 @@ export default function Play() {
             <Icon name="users" className="h-3.5 w-3.5 text-ink-400" /> <AnimatedNumber value={participants} />
           </span>
           <span className={cx('chip', connected ? 'neu-sage' : 'neu-inset-sm text-ink-600')} role="status">
-            <LiveDot tone="ink" className="!h-1.5 !w-1.5" />
+            <LiveDot tone="cream" className="!h-1.5 !w-1.5" />
             {connected ? 'Live' : 'Reconnecting'}
           </span>
         </div>
@@ -228,7 +228,7 @@ function PollPanel({ socket, question, results, myVote, onVoted, onError }) {
     <motion.section key={question.id} initial={{ opacity: 0, y: 30, filter: 'blur(8px)' }} animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }} transition={{ duration: 0.6, ease: [0.2, 0.8, 0.2, 1] }} className="card p-6">
       <div className="mb-4 flex items-center justify-between">
         <span className={cx('chip', isOpen ? 'neu-sage' : question.state === 'revealed' ? 'neu-sm text-sage-700' : 'neu-inset-sm text-ink-600')}>
-          {isOpen && <LiveDot tone="ink" className="!h-1.5 !w-1.5" />}
+          {isOpen && <LiveDot tone="cream" className="!h-1.5 !w-1.5" />}
           {isOpen ? 'Voting open' : question.state === 'revealed' ? 'Results' : 'Voting closed'}
         </span>
         {isOpen && <Countdown closesAt={question.closesAt} total={question.timerSec} />}
