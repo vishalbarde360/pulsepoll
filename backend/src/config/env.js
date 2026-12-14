@@ -10,6 +10,7 @@ if (missing.length) {
 export const env = {
   nodeEnv: process.env.NODE_ENV || 'development',
   isProd: process.env.NODE_ENV === 'production',
+  trustProxy: Number(process.env.TRUST_PROXY) || 1,
   port: Number(process.env.PORT) || 5000,
   mongoUri: process.env.MONGODB_URI,
   jwtSecret: process.env.JWT_SECRET,

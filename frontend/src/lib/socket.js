@@ -1,5 +1,9 @@
 import { io } from 'socket.io-client';
 import { API_URL, refreshAccessToken } from './api';
+
+// REST goes through the Vercel proxy (same site, so the login cookie survives a reload).
+// Vercel cannot proxy WebSockets, so the socket connects straight to the backend.
+const SOCKET_URL = (import.meta.env.VITE_SOCKET_URL || API_URL || '').replace(/\/$/, '') || undefined;
 import { useAuth } from '../store/authStore';
 
 const baseOptions = {
@@ -13,12 +17,12 @@ const baseOptions = {
 
 /** Anonymous participant socket. */
 export function createParticipantSocket() {
-  return io(API_URL || undefined, baseOptions);
+  return io(SOCKET_URL, baseOptions);
 }
 
 /** Host / presenter socket: sends the JWT and refreshes it when it expires. */
 export function createHostSocket() {
-  const socket = io(API_URL || undefined, {
+  const socket = io(SOCKET_URL, {
     ...baseOptions,
     auth: (cb) => cb({ token: useAuth.getState().accessToken }),
   });

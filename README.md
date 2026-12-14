@@ -126,8 +126,15 @@ Errors always use `{ "error": { "code", "message", "details" } }`.
 bcrypt (cost 12) · 15-minute access token in memory + 7-day rotating refresh cookie · login limit 5 failures / 15 min per IP · helmet · CORS allow-list · Zod validation · `$`-operator stripping (NoSQL injection) · per-socket rate limits (votes 30/min, Q&A 3/min) · 16 KB socket payload cap · profanity filter on nicknames, word cloud and Q&A · host ban · CSV formula-injection escaping.
 
 ## Deploy
-- **Backend → Render:** root `backend`, build `npm install`, start `npm start`, health check `/health`. Set `NODE_ENV=production`, `CLIENT_URL=https://your-app.vercel.app` and the secrets. WebSockets work on Render web services.
-- **Frontend → Vercel:** root `frontend`, framework Vite, env `VITE_API_URL=https://your-api.onrender.com`. Add a rewrite so client routes work: `vercel.json` → `{ "rewrites": [{ "source": "/(.*)", "destination": "/" }] }` (already included).
-- **Database → MongoDB Atlas** free cluster; allow Render's IPs.
 
-In production the refresh cookie is `SameSite=None; Secure` because frontend and API are on different domains.
+**Why a proxy?** The frontend (`*.vercel.app`) and the API (`*.onrender.com`) are different sites, so browsers treat the
+login refresh cookie as a third-party cookie and often block it. The host is then sent back to the login page on every reload.
+Sending REST calls through Vercel (`/api/...` on your own domain) makes the cookie first-party.
+
+1. **Backend on Render:** root `backend`, build `npm install`, start `npm start`, health check `/health`.
+   Environment: `NODE_ENV=production`, `TRUST_PROXY=2`, `CLIENT_URL=https://your-app.vercel.app`, `MONGODB_URI`, `JWT_SECRET`, `REFRESH_SECRET`.
+2. **Frontend on Vercel:** root `frontend`, framework Vite.
+   - In `frontend/vercel.json`, replace `https://YOUR-BACKEND.onrender.com` with your Render URL.
+   - Environment: `VITE_API_URL` empty, `VITE_SOCKET_URL=https://your-backend.onrender.com` (Vercel cannot proxy WebSockets).
+   - Redeploy after changing environment variables (Vite bakes them in at build time).
+3. **Database:** MongoDB Atlas free cluster; allow Render's IPs.

@@ -9,7 +9,9 @@ import { sanitize, apiLimiter, notFoundHandler, errorHandler } from './middlewar
 
 export function createApp() {
   const app = express();
-  app.set('trust proxy', 1); // Render / Vercel sit behind a proxy
+  // 1 = Render only. Set TRUST_PROXY=2 when requests come through the Vercel /api proxy,
+  // so rate limits see the real visitor IP instead of Vercel's.
+  app.set('trust proxy', env.trustProxy);
 
   app.use(
     helmet({
