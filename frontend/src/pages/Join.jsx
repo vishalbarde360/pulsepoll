@@ -40,8 +40,8 @@ function CodeBoxes({ value, onChange, invalid }) {
             <motion.div
               key={i}
               className={cx(
-                'grid aspect-[4/5] place-items-center rounded-2xl border-2 bg-white font-data text-3xl font-extrabold transition-colors',
-                invalid ? 'border-rose-300' : ch ? 'border-primary text-primary shadow-lg shadow-violet-500/20' : active ? 'border-fuchsia-400' : 'border-violet-100'
+                'grid aspect-[4/5] place-items-center rounded-2xl border-2 bg-white font-data text-3xl font-semibold transition-colors',
+                invalid ? 'border-terra-300' : ch ? 'border-primary text-primary shadow-lg shadow-sage-500/20' : active ? 'border-olive-400' : 'border-sage-100'
               )}
               animate={active ? { scale: [1, 1.06, 1] } : { scale: 1 }}
               transition={active ? { duration: 1.2, repeat: Infinity } : undefined}
@@ -52,7 +52,7 @@ function CodeBoxes({ value, onChange, invalid }) {
                     {ch}
                   </motion.span>
                 ) : active ? (
-                  <motion.span className="h-8 w-0.5 rounded bg-fuchsia-500" animate={{ opacity: [1, 0, 1] }} transition={{ duration: 1, repeat: Infinity }} />
+                  <motion.span className="h-8 w-0.5 rounded bg-olive-500" animate={{ opacity: [1, 0, 1] }} transition={{ duration: 1, repeat: Infinity }} />
                 ) : null}
               </AnimatePresence>
             </motion.div>
@@ -122,15 +122,15 @@ export default function Join() {
               exit={{ opacity: 0, x: -60, rotate: -4 }}
               transition={{ type: 'spring', stiffness: 160, damping: 20 }}
             >
-              <motion.div animate={{ rotate: [0, -10, 10, 0] }} transition={{ duration: 2, repeat: Infinity, repeatDelay: 1.5 }} className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-gradient-to-br from-violet-500 to-pink-500 text-3xl shadow-lg shadow-fuchsia-500/40">
+              <motion.div animate={{ rotate: [0, -10, 10, 0] }} transition={{ duration: 2, repeat: Infinity, repeatDelay: 1.5 }} className="mx-auto grid h-16 w-16 place-items-center rounded-2xl bg-gradient-to-br from-sage-500 to-sand-500 text-3xl shadow-lg shadow-olive-500/40">
                 🎟️
               </motion.div>
-              <h1 className="mt-4 text-center text-2xl font-extrabold">Join a session</h1>
-              <p className="mt-1 text-center text-slate-500">Enter the code shown on screen</p>
+              <h1 className="mt-4 text-center text-2xl font-semibold">Join a session</h1>
+              <p className="mt-1 text-center text-stone-500">Enter the code shown on screen</p>
               <CodeBoxes value={code} onChange={(v) => { setCode(v); setError(''); }} invalid={!!error} />
               <AnimatePresence>
                 {error && (
-                  <motion.p initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} role="alert" className="mt-4 rounded-xl bg-rose-50 px-4 py-3 text-center text-sm font-semibold text-rose-700">
+                  <motion.p initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: 'auto' }} exit={{ opacity: 0, height: 0 }} role="alert" className="mt-4 rounded-xl bg-terra-50 px-4 py-3 text-center text-sm font-semibold text-terra-700">
                     {error}
                   </motion.p>
                 )}
@@ -149,8 +149,8 @@ export default function Join() {
               transition={{ type: 'spring', stiffness: 160, damping: 20 }}
             >
               <div className="relative mx-auto h-24 w-24">
-                <span className="absolute inset-0 animate-pulse-ring rounded-full bg-fuchsia-300" />
-                <div className="relative grid h-24 w-24 place-items-center rounded-full bg-gradient-to-br from-violet-500 via-fuchsia-500 to-pink-500 shadow-xl shadow-fuchsia-500/40">
+                <span className="absolute inset-0 animate-pulse-ring rounded-full bg-olive-300" />
+                <div className="relative grid h-24 w-24 place-items-center rounded-full bg-gradient-to-br from-sage-500 via-olive-500 to-sand-500 shadow-xl shadow-olive-500/40">
                   <AnimatePresence mode="popLayout">
                     <motion.span key={avatar} className="text-5xl" initial={{ scale: 0, rotate: -90 }} animate={{ scale: 1, rotate: 0 }} exit={{ scale: 0, rotate: 90 }} transition={{ type: 'spring', stiffness: 300, damping: 15 }}>
                       {AVATARS[avatar]}
@@ -159,8 +159,8 @@ export default function Join() {
                 </div>
               </div>
               <p className="mt-5 text-sm font-bold text-primary">You are joining</p>
-              <h1 className="mt-1 text-2xl font-extrabold">{session.title}</h1>
-              <label htmlFor="nick" className="label mt-6 text-left">Nickname <span className="font-normal text-slate-400">(optional)</span></label>
+              <h1 className="mt-1 text-2xl font-semibold">{session.title}</h1>
+              <label htmlFor="nick" className="label mt-6 text-left">Nickname <span className="font-normal text-stone-400">(optional)</span></label>
               <input
                 id="nick"
                 className="input h-14 text-lg"
@@ -175,7 +175,7 @@ export default function Join() {
             </motion.form>
           )}
         </AnimatePresence>
-        <p className="mt-6 text-center text-xs font-semibold text-slate-400">🔒 No account needed. We don’t store any personal data.</p>
+        <p className="mt-6 text-center text-xs font-semibold text-stone-400">🔒 No account needed. We don’t store any personal data.</p>
       </div>
     </div>
   );

@@ -123,16 +123,16 @@ export default function Builder() {
     <div className="relative min-h-screen">
       <AuroraBackground intensity={0.4} />
       <HostHeader>
-        <Link to="/dashboard" className="hidden text-sm font-semibold text-slate-500 hover:text-primary sm:inline">← Dashboard</Link>
+        <Link to="/dashboard" className="hidden text-sm font-semibold text-stone-500 hover:text-primary sm:inline">← Dashboard</Link>
       </HostHeader>
       <main className="mx-auto grid max-w-6xl gap-6 px-4 py-8 lg:grid-cols-[1fr_340px]">
         <section>
           <div className="flex flex-wrap items-center gap-3">
             <StatusChip status={session.status} />
-            {session.code && <span className="font-data font-extrabold tracking-widest text-primary">{session.code}</span>}
+            {session.code && <span className="font-data font-semibold tracking-widest text-primary">{session.code}</span>}
           </div>
           <input
-            className="mt-2 w-full rounded-xl bg-transparent px-1 text-3xl font-extrabold outline-none hover:bg-white focus:bg-white focus:ring-4 focus:ring-primary/15"
+            className="mt-2 w-full rounded-xl bg-transparent px-1 text-3xl font-semibold outline-none hover:bg-white focus:bg-white focus:ring-4 focus:ring-primary/15"
             value={titleDraft}
             disabled={readOnly}
             maxLength={120}
@@ -173,17 +173,17 @@ export default function Builder() {
                     className={cx('card flex items-center gap-3 p-4 transition', preview?.id === q.id && 'ring-2 ring-primary/40')}
                     onClick={() => setPreviewId(q.id)}
                   >
-                    {!readOnly && <span className="cursor-grab select-none text-slate-300" title="Drag to reorder" aria-hidden="true">⠿</span>}
-                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl font-data font-extrabold text-white shadow-md" style={{ backgroundImage: gradientOf(i) }}>{i + 1}</span>
+                    {!readOnly && <span className="cursor-grab select-none text-stone-300" title="Drag to reorder" aria-hidden="true">⠿</span>}
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl font-data font-semibold text-white shadow-md" style={{ backgroundImage: gradientOf(i) }}>{i + 1}</span>
                     <div className="min-w-0 flex-1">
                       <p className="truncate font-semibold">{q.text}</p>
-                      <p className="text-xs font-medium text-slate-500">
+                      <p className="text-xs font-medium text-stone-500">
                         {QUESTION_TYPES[q.type].icon} {QUESTION_TYPES[q.type].label}
                         {q.options.length > 0 && ` · ${q.options.length} options`}
                         {q.timerSec && ` · ⏱ ${q.timerSec}s`}
                       </p>
                     </div>
-                    {q.state !== 'idle' && <span className="chip bg-slate-100 text-slate-500">{q.state}</span>}
+                    {q.state !== 'idle' && <span className="chip bg-stone-100 text-stone-500">{q.state}</span>}
                     {!readOnly && (
                       <div className="flex shrink-0 items-center">
                         <button className="btn btn-ghost min-h-9 px-2 py-1 text-sm" aria-label="Move up" onClick={(e) => { e.stopPropagation(); const l = move(i, i - 1); if (l) persistOrder(l); }}>↑</button>
@@ -191,7 +191,7 @@ export default function Builder() {
                         {q.state === 'idle' && (
                           <button className="btn btn-ghost min-h-9 px-3 py-1 text-sm" onClick={(e) => { e.stopPropagation(); setEditing(q.id); }}>Edit</button>
                         )}
-                        <button className="btn btn-ghost min-h-9 px-2 py-1 text-sm text-rose-600 hover:bg-rose-50" aria-label="Delete question" onClick={(e) => { e.stopPropagation(); setToDelete(q); }}>🗑</button>
+                        <button className="btn btn-ghost min-h-9 px-2 py-1 text-sm text-terra-600 hover:bg-terra-50" aria-label="Delete question" onClick={(e) => { e.stopPropagation(); setToDelete(q); }}>🗑</button>
                       </div>
                     )}
                   </div>
@@ -210,10 +210,10 @@ export default function Builder() {
               <motion.button
                 whileHover={{ scale: 1.01, y: -2 }}
                 whileTap={{ scale: 0.98 }}
-                className="group mt-3 flex w-full items-center justify-center gap-3 rounded-3xl border-2 border-dashed border-violet-300 bg-white/50 py-6 font-bold text-violet-500 backdrop-blur transition hover:border-fuchsia-400 hover:bg-white hover:text-fuchsia-600"
+                className="group mt-3 flex w-full items-center justify-center gap-3 rounded-3xl border-2 border-dashed border-sage-300 bg-white/50 py-6 font-bold text-sage-500 backdrop-blur transition hover:border-olive-400 hover:bg-white hover:text-olive-600"
                 onClick={() => setEditing('new')}
               >
-                <span className="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-violet-500 to-pink-500 text-xl text-white shadow-md transition group-hover:rotate-90">＋</span>
+                <span className="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-sage-500 to-sand-500 text-xl text-white shadow-md transition group-hover:rotate-90">＋</span>
                 Add question
               </motion.button>
             ))}
@@ -228,9 +228,9 @@ export default function Builder() {
             )}
             {session.status === 'live' && <Link to={`/sessions/${id}/present`} className="btn btn-primary w-full text-lg">▶ Open presenter</Link>}
             {session.status === 'ended' && <Link to={`/sessions/${id}/summary`} className="btn btn-primary w-full">View summary</Link>}
-            {questions.length === 0 && <p className="mt-2 text-center text-xs text-slate-500">Add a question to go live</p>}
+            {questions.length === 0 && <p className="mt-2 text-center text-xs text-stone-500">Add a question to go live</p>}
 
-            <div className="mt-4 divide-y divide-slate-100 border-t border-slate-100 pt-2">
+            <div className="mt-4 divide-y divide-stone-100 border-t border-stone-100 pt-2">
               <Toggle label="Hide results until reveal" description="Participants see results only after you press Reveal" checked={session.settings.hideResultsUntilReveal} onChange={(v) => !readOnly && saveSettings({ hideResultsUntilReveal: v })} />
               <Toggle label="Audience Q&A" description="Let participants ask and upvote questions" checked={session.settings.qnaEnabled} onChange={(v) => !readOnly && saveSettings({ qnaEnabled: v })} />
               <Toggle label="Pre-moderate Q&A" description="Questions appear only after you approve them" checked={session.settings.qnaPreModeration} onChange={(v) => !readOnly && saveSettings({ qnaPreModeration: v })} />
@@ -239,7 +239,7 @@ export default function Builder() {
 
           {preview && (
             <div>
-              <p className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-400">Participant preview</p>
+              <p className="mb-2 text-xs font-bold uppercase tracking-wide text-stone-400">Participant preview</p>
               <PhonePreview question={preview} />
             </div>
           )}
@@ -304,7 +304,7 @@ function QuestionEditor({ sessionId, initial, onSaved, onCancel }) {
   };
 
   return (
-    <form onSubmit={save} className="card gradient-border p-6 shadow-2xl shadow-violet-500/10">
+    <form onSubmit={save} className="card gradient-border p-6 shadow-2xl shadow-sage-500/10">
       <p className="label">Question type</p>
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
         {Object.entries(QUESTION_TYPES).map(([type, t]) => (
@@ -314,23 +314,23 @@ function QuestionEditor({ sessionId, initial, onSaved, onCancel }) {
             whileHover={{ y: -3 }}
             whileTap={{ scale: 0.95 }}
             onClick={() => setType(type)}
-            className={cx('relative overflow-hidden rounded-2xl border p-3 text-left transition-colors', q.type === type ? 'border-transparent text-white' : 'border-violet-100 bg-white hover:border-primary/50')}
+            className={cx('relative overflow-hidden rounded-2xl border p-3 text-left transition-colors', q.type === type ? 'border-transparent text-white' : 'border-sage-100 bg-white hover:border-primary/50')}
             aria-pressed={q.type === type}
           >
-            {q.type === type && <motion.span layoutId="type-pick" className="absolute inset-0 bg-gradient-to-br from-violet-600 to-fuchsia-500" transition={{ type: 'spring', stiffness: 400, damping: 30 }} />}
+            {q.type === type && <motion.span layoutId="type-pick" className="absolute inset-0 bg-gradient-to-br from-sage-600 to-olive-500" transition={{ type: 'spring', stiffness: 400, damping: 30 }} />}
             <span className="relative text-lg">{t.icon}</span>
             <span className="relative block text-sm font-bold">{t.short}</span>
           </motion.button>
         ))}
       </div>
-      <p className="mt-1 text-xs text-slate-500">{QUESTION_TYPES[q.type].hint}</p>
+      <p className="mt-1 text-xs text-stone-500">{QUESTION_TYPES[q.type].hint}</p>
 
       <label className="label mt-5" htmlFor="q-text">Question</label>
       <input id="q-text" className="input text-lg font-semibold" autoFocus maxLength={300} placeholder="What do you want to ask?" value={q.text} onChange={(e) => setQ({ ...q, text: e.target.value })} />
 
       {isChoice && (
         <div className="mt-5">
-          <p className="label">Options <span className="font-normal text-slate-400">· tap ✓ to mark the correct answer (optional)</span></p>
+          <p className="label">Options <span className="font-normal text-stone-400">· tap ✓ to mark the correct answer (optional)</span></p>
           <div className="space-y-2">
             {q.options.map((o, i) => (
               <div key={o.id} className="flex items-center gap-2">
@@ -339,7 +339,7 @@ function QuestionEditor({ sessionId, initial, onSaved, onCancel }) {
                   onClick={() => toggleCorrect(o.id)}
                   aria-label={`Mark option ${i + 1} correct`}
                   aria-pressed={q.correctOptionIds.includes(o.id)}
-                  className={cx('grid h-11 w-11 shrink-0 place-items-center rounded-xl border font-bold transition', q.correctOptionIds.includes(o.id) ? 'border-accent bg-accent text-white' : 'border-slate-200 text-slate-300 hover:text-accent')}
+                  className={cx('grid h-11 w-11 shrink-0 place-items-center rounded-xl border font-bold transition', q.correctOptionIds.includes(o.id) ? 'border-accent bg-accent text-white' : 'border-stone-200 text-stone-300 hover:text-accent')}
                 >
                   ✓
                 </button>
@@ -376,7 +376,7 @@ function QuestionEditor({ sessionId, initial, onSaved, onCancel }) {
         </select>
       </div>
 
-      {error && <p role="alert" className="mt-4 rounded-xl bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700">{error}</p>}
+      {error && <p role="alert" className="mt-4 rounded-xl bg-terra-50 px-4 py-3 text-sm font-medium text-terra-700">{error}</p>}
       <div className="mt-5 flex justify-end gap-2">
         {onCancel && <button type="button" className="btn btn-ghost" onClick={onCancel}>Cancel</button>}
         <button className="btn btn-primary" disabled={busy}>{busy && <Spinner className="h-4 w-4" />} {initial ? 'Save question' : 'Add question'}</button>
@@ -388,25 +388,25 @@ function QuestionEditor({ sessionId, initial, onSaved, onCancel }) {
 function PhonePreview({ question }) {
   return (
     <div className="relative mx-auto w-64 animate-float">
-      <div className="absolute -inset-6 -z-10 rounded-full bg-gradient-to-br from-violet-400/40 to-pink-400/40 blur-2xl" />
-      <div className="rounded-[2.4rem] border-[10px] border-night bg-surface p-4 shadow-2xl shadow-violet-900/30">
-        <div className="mx-auto mb-4 h-1.5 w-16 rounded-full bg-slate-300" />
+      <div className="absolute -inset-6 -z-10 rounded-full bg-gradient-to-br from-sage-400/40 to-sand-400/40 blur-2xl" />
+      <div className="rounded-[2.4rem] border-[10px] border-night bg-surface p-4 shadow-2xl shadow-sage-900/30">
+        <div className="mx-auto mb-4 h-1.5 w-16 rounded-full bg-stone-300" />
         <AnimatePresence mode="wait">
           <motion.div key={question.id + question.text} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }}>
-            <p className="text-sm font-extrabold">{question.text}</p>
+            <p className="text-sm font-semibold">{question.text}</p>
             <div className="mt-3 space-y-2">
               {(question.type === 'mcq' || question.type === 'multi') &&
                 question.options.map((o, i) => (
-                  <motion.div key={o.id} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.06 }} className="flex items-center gap-2 rounded-xl border-2 border-violet-100 bg-white px-2 py-1.5 text-xs font-bold">
+                  <motion.div key={o.id} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.06 }} className="flex items-center gap-2 rounded-xl border-2 border-sage-100 bg-white px-2 py-1.5 text-xs font-bold">
                     <span className="grid h-5 w-5 place-items-center rounded-md text-[10px] text-white" style={{ backgroundImage: gradientOf(i) }}>{String.fromCharCode(65 + i)}</span>
                     {o.label}
                   </motion.div>
                 ))}
-              {question.type === 'rating' && <div className="flex justify-between text-2xl text-amber-400">{'★★★★★'.split('').map((s, i) => <motion.span key={i} animate={{ scale: [1, 1.25, 1] }} transition={{ duration: 1.5, repeat: Infinity, delay: i * 0.15 }}>{s}</motion.span>)}</div>}
+              {question.type === 'rating' && <div className="flex justify-between text-2xl text-gold-400">{'★★★★★'.split('').map((s, i) => <motion.span key={i} animate={{ scale: [1, 1.25, 1] }} transition={{ duration: 1.5, repeat: Infinity, delay: i * 0.15 }}>{s}</motion.span>)}</div>}
               {(question.type === 'cloud' || question.type === 'open') && (
-                <div className="rounded-xl border-2 border-violet-100 bg-white px-3 py-6 text-xs text-slate-400">{question.type === 'cloud' ? 'Type a word…' : 'Type your answer…'}</div>
+                <div className="rounded-xl border-2 border-sage-100 bg-white px-3 py-6 text-xs text-stone-400">{question.type === 'cloud' ? 'Type a word…' : 'Type your answer…'}</div>
               )}
-              <div className="rounded-xl bg-gradient-to-r from-violet-600 to-pink-500 py-2 text-center text-xs font-bold text-white">Submit ✨</div>
+              <div className="rounded-xl bg-gradient-to-r from-sage-600 to-sand-500 py-2 text-center text-xs font-bold text-white">Submit ✨</div>
             </div>
           </motion.div>
         </AnimatePresence>

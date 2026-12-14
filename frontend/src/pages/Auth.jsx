@@ -11,9 +11,9 @@ function Showcase() {
   const bars = [72, 48, 90, 35];
   return (
     <div className="relative hidden overflow-hidden bg-night lg:block">
-      <div className="absolute -left-20 top-10 h-96 w-96 animate-blob rounded-full bg-violet-600/50 blur-3xl" />
-      <div className="absolute -bottom-20 right-0 h-96 w-96 animate-blob rounded-full bg-pink-500/40 blur-3xl [animation-delay:-7s]" />
-      <div className="absolute right-20 top-1/3 h-64 w-64 animate-blob rounded-full bg-cyan-400/30 blur-3xl [animation-delay:-12s]" />
+      <div className="absolute -left-20 top-10 h-96 w-96 animate-blob rounded-full bg-sage-600/50 blur-3xl" />
+      <div className="absolute -bottom-20 right-0 h-96 w-96 animate-blob rounded-full bg-sand-500/40 blur-3xl [animation-delay:-7s]" />
+      <div className="absolute right-20 top-1/3 h-64 w-64 animate-blob rounded-full bg-mist-400/30 blur-3xl [animation-delay:-12s]" />
       <div className="absolute inset-0 bg-grid-dark" />
 
       <div className="relative flex h-full flex-col justify-between p-14 text-white">
@@ -39,10 +39,10 @@ function Showcase() {
         </motion.div>
         <motion.div initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.5, type: 'spring' }} className="card-dark w-72 animate-float-slow p-5">
           <p className="text-3xl">☁️</p>
-          <p className="mt-2 font-extrabold"><span className="text-gradient text-2xl">innovation</span> <span className="text-fuchsia-300">teamwork</span> <span className="text-sm text-cyan-300">fun</span></p>
+          <p className="mt-2 font-semibold"><span className="text-gradient text-2xl">innovation</span> <span className="text-olive-300">teamwork</span> <span className="text-sm text-mist-300">fun</span></p>
         </motion.div>
         <div>
-          <p className="text-5xl font-extrabold leading-tight">
+          <p className="text-5xl font-semibold leading-tight">
             Engage any audience <span className="text-gradient">in seconds.</span>
           </p>
           <p className="mt-3 text-lg text-white/60">Polls, word clouds and Q&amp;A that come alive on the big screen.</p>
@@ -59,10 +59,10 @@ function AuthLayout({ title, subtitle, children, footer }) {
       <div className="flex flex-col justify-center px-6 py-10 sm:px-16">
         <Logo />
         <motion.div variants={stagger(0.08, 0.1)} initial="hidden" animate="show" className="card mt-10 w-full max-w-md p-8">
-          <motion.h1 variants={fadeUp} className="text-3xl font-extrabold">{title}</motion.h1>
-          <motion.p variants={fadeUp} className="mt-1 text-slate-500">{subtitle}</motion.p>
+          <motion.h1 variants={fadeUp} className="text-3xl font-semibold">{title}</motion.h1>
+          <motion.p variants={fadeUp} className="mt-1 text-stone-500">{subtitle}</motion.p>
           <motion.div variants={fadeUp} className="mt-8">{children}</motion.div>
-          <motion.p variants={fadeUp} className="mt-6 text-sm text-slate-500">{footer}</motion.p>
+          <motion.p variants={fadeUp} className="mt-6 text-sm text-stone-500">{footer}</motion.p>
         </motion.div>
       </div>
       <Showcase />
@@ -102,7 +102,7 @@ function Field({ id, label, icon, hint, hintError, ...props }) {
         <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-lg" aria-hidden="true">{icon}</span>
         <input id={id} className="input pl-12" {...props} />
       </div>
-      {hint && <p className={hintError ? 'mt-1 text-xs font-semibold text-rose-600' : 'mt-1 text-xs text-slate-400'}>{hint}</p>}
+      {hint && <p className={hintError ? 'mt-1 text-xs font-semibold text-terra-600' : 'mt-1 text-xs text-stone-400'}>{hint}</p>}
     </div>
   );
 }
@@ -118,7 +118,7 @@ function ErrorBox({ error, shake }) {
           animate={{ opacity: 1, x: [0, -10, 10, -6, 6, 0] }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.45 }}
-          className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-700"
+          className="rounded-xl border border-terra-200 bg-terra-50 px-4 py-3 text-sm font-semibold text-terra-700"
         >
           {error}
         </motion.p>
@@ -167,7 +167,7 @@ export function Register() {
               <motion.span
                 key={i}
                 className="h-1.5 flex-1 rounded-full"
-                animate={{ backgroundColor: i < strength ? ['#F43F5E', '#F59E0B', '#8B5CF6', '#22C55E'][strength - 1] : '#EDE9FE' }}
+                animate={{ backgroundColor: i < strength ? ['#B5654A', '#C9A66B', '#8E9D7E', '#7E9A6A'][strength - 1] : '#E6EBDF' }}
               />
             ))}
           </div>

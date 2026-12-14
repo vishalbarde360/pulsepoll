@@ -17,7 +17,7 @@ export default function Countdown({ closesAt, total, size = 'sm' }) {
   const lg = size === 'lg';
   return (
     <motion.div
-      className={cx('flex items-center gap-2 font-data font-extrabold', urgent ? 'text-rose-500' : 'text-primary', lg ? 'text-4xl' : 'text-lg')}
+      className={cx('flex items-center gap-2 font-data font-semibold', urgent ? 'text-terra-500' : 'text-primary', lg ? 'text-4xl' : 'text-lg')}
       animate={urgent ? { scale: [1, 1.12, 1] } : { scale: 1 }}
       transition={urgent ? { duration: 0.6, repeat: Infinity } : undefined}
       aria-live="polite"
@@ -26,8 +26,8 @@ export default function Countdown({ closesAt, total, size = 'sm' }) {
       <svg viewBox="0 0 36 36" className={lg ? 'h-14 w-14' : 'h-8 w-8'} aria-hidden="true">
         <defs>
           <linearGradient id="cd-g" x1="0" x2="1" y1="0" y2="1">
-            <stop offset="0" stopColor={urgent ? '#F43F5E' : '#7C3AED'} />
-            <stop offset="1" stopColor={urgent ? '#F97316' : '#EC4899'} />
+            <stop offset="0" stopColor={urgent ? '#B5654A' : '#5E6C52'} />
+            <stop offset="1" stopColor={urgent ? '#B97A45' : '#AD8259'} />
           </linearGradient>
         </defs>
         <circle cx="18" cy="18" r="15" fill="none" stroke="currentColor" strokeOpacity=".15" strokeWidth="4" />

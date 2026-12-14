@@ -34,10 +34,10 @@ export default function ResultsView({ question, results, size = 'sm', chart = 'b
           >
             ⭐
           </motion.span>
-          <span className={cx('text-gradient font-data font-extrabold', size === 'lg' ? 'text-8xl' : 'text-5xl')}>
+          <span className={cx('text-gradient font-data font-semibold', size === 'lg' ? 'text-8xl' : 'text-5xl')}>
             {results?.average ? <AnimatedNumber value={results.average} decimals={1} /> : '–'}
           </span>
-          <span className={cx('font-bold', dark ? 'text-white/60' : 'text-slate-500', size === 'lg' && 'text-2xl')}>
+          <span className={cx('font-bold', dark ? 'text-white/60' : 'text-stone-500', size === 'lg' && 'text-2xl')}>
             avg · {total} rating{total === 1 ? '' : 's'}
           </span>
         </div>
@@ -70,7 +70,7 @@ function Bars({ rows, total, size, correctIds, dark }) {
         const correct = correctIds.includes(r.id);
         const dim = correctIds.length > 0 && !correct;
         const isLeader = leader && leader.id === r.id && r.count > 0 && !correctIds.length;
-        const [c1, c2] = correct ? ['#FBBF24', '#F97316'] : OPTION_GRADIENTS[r.idx % OPTION_GRADIENTS.length];
+        const [c1, c2] = correct ? ['#D9BE86', '#B97A45'] : OPTION_GRADIENTS[r.idx % OPTION_GRADIENTS.length];
         return (
           <motion.li
             key={r.id}
@@ -88,20 +88,20 @@ function Bars({ rows, total, size, correctIds, dark }) {
                     initial={{ scale: 0, rotate: -20 }}
                     animate={{ scale: 1, rotate: 0 }}
                     transition={{ type: 'spring', stiffness: 400, damping: 12 }}
-                    className="chip bg-gradient-to-r from-amber-400 to-orange-500 text-white shadow-lg shadow-amber-500/40"
+                    className="chip bg-gradient-to-r from-gold-400 to-clay-500 text-white shadow-lg shadow-gold-500/40"
                   >
                     ✓ correct
                   </motion.span>
                 )}
               </span>
-              <span className={cx('shrink-0 font-data', dark ? 'text-white/80' : 'text-slate-600')}>
+              <span className={cx('shrink-0 font-data', dark ? 'text-white/80' : 'text-stone-600')}>
                 <AnimatedNumber value={pct} />%
-                <span className={cx('ml-2 text-[0.7em]', dark ? 'text-white/40' : 'text-slate-400')}>
+                <span className={cx('ml-2 text-[0.7em]', dark ? 'text-white/40' : 'text-stone-400')}>
                   (<AnimatedNumber value={r.count} />)
                 </span>
               </span>
             </div>
-            <div className={cx('relative overflow-hidden rounded-full', lg ? 'h-12 xl:h-16' : 'h-4', dark ? 'bg-white/10' : 'bg-violet-100/70')}>
+            <div className={cx('relative overflow-hidden rounded-full', lg ? 'h-12 xl:h-16' : 'h-4', dark ? 'bg-white/10' : 'bg-sage-100/70')}>
               <motion.div
                 className="relative h-full overflow-hidden rounded-full"
                 style={{ backgroundImage: `linear-gradient(90deg, ${c1}, ${c2})`, boxShadow: `0 0 ${lg ? 30 : 14}px ${c1}88` }}
@@ -137,7 +137,7 @@ export function WordCloud({ counts, size = 'sm', dark = false }) {
 
   if (!words.length) {
     return (
-      <div className={cx('flex flex-col items-center py-12 text-center', dark ? 'text-white/50' : 'text-slate-400')}>
+      <div className={cx('flex flex-col items-center py-12 text-center', dark ? 'text-white/50' : 'text-stone-400')}>
         <span className="animate-float text-5xl">☁️</span>
         <p className="mt-3 font-semibold">Waiting for the first words…</p>
       </div>
@@ -155,8 +155,8 @@ export function WordCloud({ counts, size = 'sm', dark = false }) {
             animate={{ opacity: 1, scale: 1, rotate: w.rot, y: [0, -6, 0] }}
             transition={{ ...spring, y: { duration: 3 + w.delay, repeat: Infinity, ease: 'easeInOut', delay: w.delay } }}
             whileHover={{ scale: 1.15 }}
-            className="bg-clip-text font-extrabold leading-tight text-transparent"
-            style={{ fontSize: `${base[0] + (base[1] - base[0]) * w.weight}rem`, backgroundImage: w.grad, filter: w.weight > 0.7 ? 'drop-shadow(0 6px 18px rgba(236,72,153,.35))' : undefined }}
+            className="bg-clip-text font-semibold leading-tight text-transparent"
+            style={{ fontSize: `${base[0] + (base[1] - base[0]) * w.weight}rem`, backgroundImage: w.grad, filter: w.weight > 0.7 ? 'drop-shadow(0 6px 18px rgba(94,108,82,.3))' : undefined }}
             title={`${w.n} vote${w.n === 1 ? '' : 's'}`}
           >
             {w.word}
@@ -170,7 +170,7 @@ export function WordCloud({ counts, size = 'sm', dark = false }) {
 function OpenResponses({ responses, size, dark }) {
   if (!responses.length) {
     return (
-      <div className={cx('flex flex-col items-center py-12', dark ? 'text-white/50' : 'text-slate-400')}>
+      <div className={cx('flex flex-col items-center py-12', dark ? 'text-white/50' : 'text-stone-400')}>
         <span className="animate-float text-5xl">💬</span>
         <p className="mt-3 font-semibold">No responses yet…</p>
       </div>

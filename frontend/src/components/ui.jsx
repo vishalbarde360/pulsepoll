@@ -6,36 +6,28 @@ import { useAuth } from '../store/authStore';
 import { cx } from '../lib/utils';
 import { LiveDot } from './fx';
 
-/* ---------- Logo with bouncing bars ---------- */
+/* ---------- Logo: a four-leaf sage mark that turns gently on hover ---------- */
 export function Logo({ className = '', to = '/', light = false }) {
-  const bars = [
-    { x: 12, h: 18, c: '#fff', d: 0 },
-    { x: 27, h: 30, c: '#fff', d: 0.15 },
-    { x: 42, h: 40, c: '#FBBF24', d: 0.3 },
-  ];
   return (
-    <Link to={to} className={cx('group inline-flex items-center gap-2.5 font-extrabold tracking-tight', className)}>
-      <motion.span
-        whileHover={{ rotate: -8, scale: 1.08 }}
-        className="relative grid h-10 w-10 place-items-center rounded-2xl bg-gradient-to-br from-violet-600 via-fuchsia-600 to-pink-500 shadow-lg shadow-fuchsia-500/40"
-      >
-        <svg viewBox="0 0 64 64" className="h-6 w-6" aria-hidden="true">
-          {bars.map((b) => (
-            <motion.rect
-              key={b.x}
-              x={b.x}
-              width="10"
-              rx="3"
-              fill={b.c}
-              initial={{ y: 52 - b.h, height: b.h }}
-              animate={{ y: [52 - b.h, 52 - b.h * 0.55, 52 - b.h], height: [b.h, b.h * 0.55, b.h] }}
-              transition={{ duration: 1.6, repeat: Infinity, delay: b.d, ease: 'easeInOut' }}
-            />
-          ))}
-        </svg>
-      </motion.span>
-      <span className={cx('text-xl', light && 'text-white')}>
-        Pulse<span className="text-gradient">Poll</span>
+    <Link to={to} className={cx('group inline-flex items-center gap-2.5 font-semibold tracking-tight', className)}>
+      <motion.svg viewBox="0 0 40 40" className="h-9 w-9" aria-hidden="true" whileHover={{ rotate: 90 }} transition={{ type: 'spring', stiffness: 120, damping: 12 }}>
+        {[0, 90, 180, 270].map((r, i) => (
+          <motion.ellipse
+            key={r}
+            cx="20"
+            cy="11"
+            rx="6.5"
+            ry="9"
+            fill={i % 2 ? '#8E9D7E' : '#4B5742'}
+            transform={`rotate(${r} 20 20)`}
+            animate={{ ry: [9, 8, 9] }}
+            transition={{ duration: 3, repeat: Infinity, delay: i * 0.4, ease: 'easeInOut' }}
+          />
+        ))}
+        <circle cx="20" cy="20" r="3.2" fill={light ? '#FAF8F4' : '#C9A66B'} />
+      </motion.svg>
+      <span className={cx('text-lg', light ? 'text-paper' : 'text-ink')}>
+        Pulse<span className={light ? 'text-sage-300' : 'text-sage-600'}>Poll</span>
       </span>
     </Link>
   );
@@ -65,14 +57,14 @@ export function FullPageSpinner({ label = 'Loading…' }) {
             <motion.span
               key={i}
               className="absolute inset-0 rounded-3xl border-4 border-transparent"
-              style={{ borderTopColor: ['#7C3AED', '#EC4899', '#06B6D4'][i], borderRightColor: ['#7C3AED', '#EC4899', '#06B6D4'][i] }}
+              style={{ borderTopColor: ['#5E6C52', '#AD8259', '#6C7F75'][i], borderRightColor: ['#5E6C52', '#AD8259', '#6C7F75'][i] }}
               animate={{ rotate: 360 }}
               transition={{ duration: 1.2 + i * 0.4, repeat: Infinity, ease: 'linear' }}
             />
           ))}
-          <span className="absolute inset-5 animate-pulse rounded-xl bg-gradient-to-br from-violet-500 to-pink-500" />
+          <span className="absolute inset-5 animate-pulse rounded-xl bg-gradient-to-br from-sage-500 to-sand-500" />
         </div>
-        <motion.span className="text-sm font-bold text-slate-500" animate={{ opacity: [0.4, 1, 0.4] }} transition={{ duration: 1.6, repeat: Infinity }}>
+        <motion.span className="text-sm font-bold text-stone-500" animate={{ opacity: [0.4, 1, 0.4] }} transition={{ duration: 1.6, repeat: Infinity }}>
           {label}
         </motion.span>
       </div>
@@ -81,13 +73,13 @@ export function FullPageSpinner({ label = 'Loading…' }) {
 }
 
 const STATUS_STYLES = {
-  draft: 'bg-slate-100 text-slate-600',
-  live: 'bg-gradient-to-r from-rose-500 to-pink-500 text-white shadow-md shadow-rose-500/30',
-  ended: 'bg-violet-100 text-violet-700',
-  idle: 'bg-slate-100 text-slate-500',
-  open: 'bg-gradient-to-r from-emerald-400 to-teal-500 text-white shadow-md shadow-emerald-500/30',
-  closed: 'bg-amber-100 text-amber-700',
-  revealed: 'bg-gradient-to-r from-cyan-400 to-blue-500 text-white shadow-md shadow-cyan-500/30',
+  draft: 'bg-stone-100 text-stone-600',
+  live: 'bg-gradient-to-r from-terra-500 to-sand-500 text-white shadow-md shadow-terra-500/30',
+  ended: 'bg-sage-100 text-sage-700',
+  idle: 'bg-stone-100 text-stone-500',
+  open: 'bg-gradient-to-r from-sage-400 to-sage-600 text-white shadow-md shadow-sage-500/30',
+  closed: 'bg-gold-100 text-gold-700',
+  revealed: 'bg-gradient-to-r from-mist-400 to-mist-600 text-white shadow-md shadow-mist-500/30',
 };
 
 export function StatusChip({ status }) {
@@ -127,7 +119,7 @@ export function Modal({ open, onClose, title, children, footer }) {
             exit={{ scale: 0.9, y: 20, opacity: 0 }}
             transition={{ type: 'spring', stiffness: 260, damping: 22 }}
           >
-            <h2 className="text-xl font-extrabold">{title}</h2>
+            <h2 className="text-xl font-semibold">{title}</h2>
             <div className="mt-3">{children}</div>
             {footer && <div className="mt-6 flex justify-end gap-2">{footer}</div>}
           </motion.div>
@@ -161,7 +153,7 @@ export function ConfirmModal({ open, title, message, confirmLabel = 'Confirm', d
         </>
       }
     >
-      <p className="text-slate-600">{message}</p>
+      <p className="text-stone-600">{message}</p>
     </Modal>
   );
 }
@@ -179,7 +171,7 @@ export function Toast({ message, tone = 'info', onDone }) {
           role="status"
           className={cx(
             'fixed bottom-6 left-1/2 z-[70] flex -translate-x-1/2 items-center gap-3 overflow-hidden rounded-2xl px-5 py-3.5 text-sm font-bold text-white shadow-2xl',
-            tone === 'error' ? 'bg-gradient-to-r from-rose-500 to-red-600 shadow-rose-500/30' : 'bg-gradient-to-r from-violet-600 to-fuchsia-600 shadow-violet-500/30'
+            tone === 'error' ? 'bg-gradient-to-r from-terra-500 to-terra-600 shadow-terra-500/30' : 'bg-gradient-to-r from-sage-600 to-olive-600 shadow-sage-500/30'
           )}
           initial={{ opacity: 0, y: 40, scale: 0.8 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -209,7 +201,7 @@ export function HostHeader({ children }) {
       initial={{ y: -70 }}
       animate={{ y: 0 }}
       transition={{ type: 'spring', stiffness: 140, damping: 20 }}
-      className="sticky top-0 z-30 border-b border-white/60 bg-white/60 backdrop-blur-xl"
+      className="sticky top-0 z-30 border-b border-sand-100 bg-paper/75 backdrop-blur-xl"
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4">
         <div className="flex items-center gap-5">
@@ -218,10 +210,10 @@ export function HostHeader({ children }) {
         </div>
         <div className="flex items-center gap-3">
           <div className="hidden items-center gap-2 sm:flex">
-            <span className="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-violet-500 to-pink-500 font-extrabold text-white shadow-md shadow-fuchsia-500/30">
+            <span className="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-sage-500 to-sand-500 font-semibold text-white shadow-md shadow-olive-500/30">
               {user?.name?.[0]?.toUpperCase()}
             </span>
-            <span className="text-sm font-bold text-slate-600">{user?.name?.split(' ')[0]}</span>
+            <span className="text-sm font-bold text-stone-600">{user?.name?.split(' ')[0]}</span>
           </div>
           <button className="btn btn-ghost min-h-9 px-3 py-1.5 text-sm" onClick={logout}>Log out</button>
         </div>
@@ -234,11 +226,11 @@ export function EmptyState({ icon = '✨', title, text, action }) {
   return (
     <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="card flex flex-col items-center px-6 py-16 text-center">
       <div className="relative">
-        <span className="absolute inset-0 animate-pulse-ring rounded-3xl bg-violet-300" />
-        <div className="relative grid h-20 w-20 animate-float place-items-center rounded-3xl bg-gradient-to-br from-violet-100 to-pink-100 text-4xl shadow-inner">{icon}</div>
+        <span className="absolute inset-0 animate-pulse-ring rounded-3xl bg-sage-300" />
+        <div className="relative grid h-20 w-20 animate-float place-items-center rounded-3xl bg-gradient-to-br from-sage-100 to-sand-100 text-4xl shadow-inner">{icon}</div>
       </div>
-      <h3 className="mt-6 text-xl font-extrabold">{title}</h3>
-      {text && <p className="mt-1 max-w-sm text-slate-500">{text}</p>}
+      <h3 className="mt-6 text-xl font-semibold">{title}</h3>
+      {text && <p className="mt-1 max-w-sm text-stone-500">{text}</p>}
       {action && <div className="mt-6">{action}</div>}
     </motion.div>
   );
@@ -249,14 +241,14 @@ export function Toggle({ checked, onChange, label, description }) {
     <label className="flex cursor-pointer items-start justify-between gap-4 py-2.5">
       <span>
         <span className="block text-sm font-bold">{label}</span>
-        {description && <span className="block text-xs text-slate-500">{description}</span>}
+        {description && <span className="block text-xs text-stone-500">{description}</span>}
       </span>
       <button
         type="button"
         role="switch"
         aria-checked={checked}
         onClick={() => onChange(!checked)}
-        className={cx('relative mt-0.5 h-7 w-12 shrink-0 rounded-full transition-colors duration-300', checked ? 'bg-gradient-to-r from-violet-600 to-fuchsia-500 shadow-md shadow-fuchsia-500/30' : 'bg-slate-300')}
+        className={cx('relative mt-0.5 h-7 w-12 shrink-0 rounded-full transition-colors duration-300', checked ? 'bg-gradient-to-r from-sage-600 to-olive-500 shadow-md shadow-olive-500/30' : 'bg-stone-300')}
       >
         <motion.span
           layout

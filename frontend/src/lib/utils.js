@@ -57,18 +57,18 @@ export function formatDate(d) {
 
 export const cx = (...classes) => classes.filter(Boolean).join(' ');
 
-export const OPTION_COLORS = ['#7C3AED', '#EC4899', '#06B6D4', '#F59E0B', '#22C55E', '#F43F5E', '#6366F1', '#14B8A6'];
+export const OPTION_COLORS = ['#5E6C52', '#AD8259', '#6C7F75', '#C9A66B', '#7E784C', '#B5654A', '#8E9D7E', '#57402D'];
 
-// Gradient pairs used for bars, option buttons and avatars.
+// Earthy gradient pairs used for bars, option buttons and avatars.
 export const OPTION_GRADIENTS = [
-  ['#8B5CF6', '#6D28D9'],
-  ['#F472B6', '#DB2777'],
-  ['#22D3EE', '#0891B2'],
-  ['#FBBF24', '#F97316'],
-  ['#4ADE80', '#16A34A'],
-  ['#FB7185', '#E11D48'],
-  ['#818CF8', '#4F46E5'],
-  ['#2DD4BF', '#0D9488'],
+  ['#738365', '#4B5742'], // sage
+  ['#C29C72', '#8F6A47'], // sand
+  ['#889A90', '#56675E'], // mist
+  ['#D9BE86', '#B18C50'], // gold
+  ['#9B9463', '#65603C'], // olive
+  ['#C77F64', '#9B5039'], // terracotta
+  ['#AEBB9F', '#738365'], // light sage
+  ['#72543A', '#3E2E21'], // walnut
 ];
 export const gradientOf = (i) => {
   const [a, b] = OPTION_GRADIENTS[i % OPTION_GRADIENTS.length];

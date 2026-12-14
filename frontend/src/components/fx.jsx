@@ -3,35 +3,52 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, animate, motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { cx } from '../lib/utils';
 
-/* ---------- Aurora background: drifting gradient blobs + dotted grid + floating sparks ---------- */
+/* ---------- Background: large calm sage circles (like editorial print) + drifting seeds ---------- */
 export function AuroraBackground({ dark = false, intensity = 1, className = '' }) {
-  const sparks = useMemo(
+  const seeds = useMemo(
     () =>
-      Array.from({ length: Math.round(14 * intensity) }, (_, i) => ({
+      Array.from({ length: Math.round(10 * intensity) }, (_, i) => ({
         id: i,
         left: Math.random() * 100,
         top: Math.random() * 100,
-        size: 3 + Math.random() * 5,
-        delay: Math.random() * 6,
-        duration: 6 + Math.random() * 8,
+        size: 4 + Math.random() * 5,
+        delay: Math.random() * 8,
+        duration: 10 + Math.random() * 10,
       })),
     [intensity]
   );
-  const blobs = dark
-    ? ['bg-violet-600/40', 'bg-fuchsia-500/30', 'bg-cyan-500/25']
-    : ['bg-violet-400/35', 'bg-fuchsia-300/40', 'bg-cyan-300/35'];
   return (
     <div aria-hidden="true" className={cx('pointer-events-none fixed inset-0 -z-10 overflow-hidden', dark ? 'bg-night' : 'bg-surface', className)}>
-      <div className={cx('absolute -left-32 -top-32 h-[34rem] w-[34rem] animate-blob rounded-full blur-3xl', blobs[0])} />
-      <div className={cx('absolute -right-24 top-1/4 h-[30rem] w-[30rem] animate-blob rounded-full blur-3xl [animation-delay:-6s]', blobs[1])} />
-      <div className={cx('absolute -bottom-40 left-1/3 h-[32rem] w-[32rem] animate-blob rounded-full blur-3xl [animation-delay:-12s]', blobs[2])} />
-      <div className={cx('absolute inset-0', dark ? 'bg-grid-dark' : 'bg-grid', '[mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]')} />
-      {sparks.map((s) => (
+      {dark ? (
+        <>
+          <div className="absolute -left-40 -top-40 h-[36rem] w-[36rem] animate-blob rounded-full bg-sage-700/40 blur-3xl" />
+          <div className="absolute -bottom-48 -right-32 h-[38rem] w-[38rem] animate-blob rounded-full bg-olive-700/35 blur-3xl [animation-delay:-10s]" />
+        </>
+      ) : (
+        <>
+          {/* solid sage shapes in the corners, as in the reference */}
+          <motion.div
+            className="absolute -left-[18rem] -top-[14rem] h-[40rem] w-[40rem] rounded-full bg-sage-500/70"
+            animate={{ x: [0, 18, 0], y: [0, 12, 0] }}
+            transition={{ duration: 22, repeat: Infinity, ease: 'easeInOut' }}
+          />
+          <motion.div
+            className="absolute -bottom-[16rem] -right-[14rem] h-[34rem] w-[34rem] rounded-full bg-sage-500/60"
+            animate={{ x: [0, -16, 0], y: [0, -10, 0] }}
+            transition={{ duration: 26, repeat: Infinity, ease: 'easeInOut' }}
+          />
+          <div className="absolute -right-24 top-1/3 h-[26rem] w-[26rem] rounded-full border border-sage-300/60" />
+          <div className="absolute -left-20 bottom-10 h-[20rem] w-[20rem] animate-spin-slow rounded-full border border-dashed border-sand-300/70" />
+          <div className="absolute inset-x-0 top-1/2 h-[45%] bg-gradient-to-b from-transparent via-sand-100/40 to-transparent" />
+        </>
+      )}
+      <div className={cx('absolute inset-0', dark ? 'bg-grid-dark' : 'bg-grid', '[mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_70%)]')} />
+      {seeds.map((s) => (
         <motion.span
           key={s.id}
-          className={cx('absolute rounded-full', dark ? 'bg-white/60' : 'bg-primary/40')}
+          className={cx('absolute rounded-full', dark ? 'bg-sage-200/40' : 'bg-sage-600/25')}
           style={{ left: `${s.left}%`, top: `${s.top}%`, width: s.size, height: s.size }}
-          animate={{ y: [0, -40, 0], opacity: [0, 1, 0], scale: [0.6, 1.2, 0.6] }}
+          animate={{ y: [0, -50, 0], x: [0, 12, 0], opacity: [0, 0.9, 0] }}
           transition={{ duration: s.duration, delay: s.delay, repeat: Infinity, ease: 'easeInOut' }}
         />
       ))}
@@ -40,7 +57,7 @@ export function AuroraBackground({ dark = false, intensity = 1, className = '' }
 }
 
 /* ---------- Confetti ---------- */
-const CONFETTI_COLORS = ['#7C3AED', '#EC4899', '#F59E0B', '#06B6D4', '#22C55E', '#F43F5E', '#A78BFA'];
+const CONFETTI_COLORS = ['#5E6C52', '#AD8259', '#C9A66B', '#6C7F75', '#7E9A6A', '#B5654A', '#AEBB9F'];
 
 export function useConfetti() {
   const [bursts, setBursts] = useState([]);
@@ -127,7 +144,7 @@ export function TiltCard({ children, className = '', max = 8 }) {
       {children}
       <motion.div
         className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-        style={{ background: useTransform([glowX, glowY], ([gx, gy]) => `radial-gradient(400px circle at ${gx} ${gy}, rgba(167,139,250,0.22), transparent 45%)`) }}
+        style={{ background: useTransform([glowX, glowY], ([gx, gy]) => `radial-gradient(400px circle at ${gx} ${gy}, rgba(174,187,159,0.25), transparent 45%)`) }}
       />
     </motion.div>
   );
@@ -197,7 +214,7 @@ export function Reveal({ children, className = '', delay = 0 }) {
 }
 
 /* ---------- Pulsing live dot ---------- */
-export function LiveDot({ color = 'bg-rose-500', className = '' }) {
+export function LiveDot({ color = 'bg-terra-500', className = '' }) {
   return (
     <span className={cx('relative inline-flex h-2.5 w-2.5', className)}>
       <span className={cx('absolute inset-0 animate-pulse-ring rounded-full', color)} />

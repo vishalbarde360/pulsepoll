@@ -62,16 +62,16 @@ export default function Summary() {
       <AuroraBackground intensity={0.6} />
       {confetti}
       <HostHeader>
-        <Link to="/dashboard" className="hidden text-sm font-bold text-slate-500 hover:text-primary sm:inline">← Dashboard</Link>
+        <Link to="/dashboard" className="hidden text-sm font-bold text-stone-500 hover:text-primary sm:inline">← Dashboard</Link>
       </HostHeader>
       <main className="mx-auto max-w-5xl px-4 py-8">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <StatusChip status={session.status} />
-            <h1 className="mt-3 text-4xl font-extrabold">
+            <h1 className="mt-3 text-4xl font-semibold">
               {session.title} <span className="inline-block animate-wiggle">🏆</span>
             </h1>
-            <p className="mt-1 font-medium text-slate-500">
+            <p className="mt-1 font-medium text-stone-500">
               {session.startedAt ? `Ran ${formatDate(session.startedAt)}` : `Created ${formatDate(session.createdAt)}`}
               {session.endedAt && ` · ended ${formatDate(session.endedAt)}`}
             </p>
@@ -89,7 +89,7 @@ export default function Summary() {
             <motion.div key={t.label} variants={fadeUp} whileHover={{ y: -6, rotate: i % 2 ? 1.5 : -1.5 }} className="relative overflow-hidden rounded-3xl p-5 text-white shadow-xl" style={{ backgroundImage: gradientOf(i) }}>
               <span className="absolute -right-3 -top-3 text-6xl opacity-25">{t.icon}</span>
               <p className="relative text-sm font-bold text-white/85">{t.label}</p>
-              <p className="relative mt-1 font-data text-4xl font-extrabold"><AnimatedNumber value={t.value} /></p>
+              <p className="relative mt-1 font-data text-4xl font-semibold"><AnimatedNumber value={t.value} /></p>
             </motion.div>
           ))}
         </motion.div>
@@ -100,14 +100,14 @@ export default function Summary() {
             <Reveal key={item.question.id} delay={0.05}>
               <article className="card relative overflow-hidden p-7">
                 <div className="absolute inset-y-0 left-0 w-1.5" style={{ backgroundImage: gradientOf(i) }} />
-                <div className="flex flex-wrap items-center gap-2 text-sm font-bold text-slate-500">
+                <div className="flex flex-wrap items-center gap-2 text-sm font-bold text-stone-500">
                   <span className="rounded-full px-2.5 py-0.5 font-data text-white" style={{ backgroundImage: gradientOf(i) }}>Q{i + 1}</span>
                   <span>{QUESTION_TYPES[item.question.type].icon} {QUESTION_TYPES[item.question.type].label}</span>·
                   <span>{item.results.total} response{item.results.total === 1 ? '' : 's'}</span>
                 </div>
-                <h2 className="mt-2 text-2xl font-extrabold">{item.question.text}</h2>
+                <h2 className="mt-2 text-2xl font-semibold">{item.question.text}</h2>
                 {item.top && item.question.type !== 'open' && (
-                  <p className="mt-2 inline-flex items-center gap-2 rounded-full bg-amber-50 px-3 py-1 text-sm font-semibold text-amber-700">
+                  <p className="mt-2 inline-flex items-center gap-2 rounded-full bg-gold-50 px-3 py-1 text-sm font-semibold text-gold-700">
                     👑 Top answer: <b>{item.top.label}</b> ({item.top.count})
                   </p>
                 )}

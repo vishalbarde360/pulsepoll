@@ -62,8 +62,8 @@ function NotFound() {
   return (
     <div className="grid min-h-screen place-items-center p-6 text-center">
       <div>
-        <p className="font-data text-7xl font-extrabold text-primary">404</p>
-        <p className="mt-2 text-lg text-slate-600">This page wandered off.</p>
+        <p className="font-data text-7xl font-semibold text-primary">404</p>
+        <p className="mt-2 text-lg text-stone-600">This page wandered off.</p>
         <a href="/" className="btn btn-primary mt-6">Go home</a>
       </div>
     </div>

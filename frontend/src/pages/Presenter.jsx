@@ -168,8 +168,8 @@ export default function Presenter() {
       <div className="relative grid min-h-screen place-items-center p-6 text-center">
         <AuroraBackground dark />
         <div className="card max-w-md p-10">
-          <h1 className="text-2xl font-extrabold">{session.title}</h1>
-          <p className="mt-2 text-slate-500">This session is still a draft. Go live to get a join code.</p>
+          <h1 className="text-2xl font-semibold">{session.title}</h1>
+          <p className="mt-2 text-stone-500">This session is still a draft. Go live to get a join code.</p>
           <div className="mt-6 flex justify-center gap-2">
             <Link className="btn btn-secondary" to={`/sessions/${id}/edit`}>Edit questions</Link>
             <button className="btn btn-primary" onClick={goLive}>▶ Go live</button>
@@ -204,13 +204,13 @@ export default function Presenter() {
         <div className="flex items-center gap-5">
           <div className="text-right leading-tight">
             <p className="text-xs font-semibold text-white/50">Join at <span className="text-white">{host}/join</span></p>
-            <p className="text-gradient font-data text-3xl font-extrabold tracking-[0.25em]">{session.code}</p>
+            <p className="text-gradient font-data text-3xl font-semibold tracking-[0.25em]">{session.code}</p>
           </div>
-          <div className="flex items-center gap-2 rounded-2xl bg-gradient-to-r from-violet-600 to-fuchsia-600 px-4 py-2 font-data text-2xl font-extrabold shadow-lg shadow-fuchsia-500/30" aria-label={`${state.participants} participants`}>
+          <div className="flex items-center gap-2 rounded-2xl bg-gradient-to-r from-sage-600 to-olive-600 px-4 py-2 font-data text-2xl font-semibold shadow-lg shadow-olive-500/30" aria-label={`${state.participants} participants`}>
             👥 <AnimatedNumber value={state.participants} />
           </div>
           <span title={connected ? 'Connected' : 'Reconnecting…'}>
-            <LiveDot color={connected ? 'bg-emerald-400' : 'bg-rose-500'} />
+            <LiveDot color={connected ? 'bg-sage-400' : 'bg-terra-500'} />
           </span>
         </div>
       </motion.header>
@@ -231,7 +231,7 @@ export default function Presenter() {
                 className="mx-auto max-w-6xl"
               >
                 <div className="mb-5 flex flex-wrap items-center gap-3">
-                  <span className="rounded-full px-3 py-1 font-data text-sm font-extrabold" style={{ backgroundImage: gradientOf(currentIndex) }}>
+                  <span className="rounded-full px-3 py-1 font-data text-sm font-semibold" style={{ backgroundImage: gradientOf(currentIndex) }}>
                     Q{currentIndex + 1}/{questions.length}
                   </span>
                   <StatusChip status={current.state} />
@@ -239,7 +239,7 @@ export default function Presenter() {
                   <div className="ml-auto">{current.state === 'open' && <Countdown closesAt={current.closesAt} total={current.timerSec} size="lg" />}</div>
                 </div>
                 <motion.h1
-                  className="text-[clamp(2rem,4vw,4rem)] font-extrabold leading-tight"
+                  className="text-[clamp(2rem,4vw,4rem)] font-semibold leading-tight"
                   initial="hidden"
                   animate="show"
                   variants={{ show: { transition: { staggerChildren: 0.04 } } }}
@@ -288,7 +288,7 @@ export default function Presenter() {
           >
             <div className="flex flex-wrap items-center justify-center gap-2">
               <select
-                className="min-h-10 w-56 rounded-xl border border-white/15 bg-white/10 px-3 text-sm font-semibold text-white outline-none focus:ring-2 focus:ring-fuchsia-400 [&>option]:text-ink"
+                className="min-h-10 w-56 rounded-xl border border-white/15 bg-white/10 px-3 text-sm font-semibold text-white outline-none focus:ring-2 focus:ring-olive-400 [&>option]:text-ink"
                 aria-label="Jump to question"
                 value={current?.id || ''}
                 onChange={(e) => e.target.value && act('question:open', e.target.value)}
@@ -311,11 +311,11 @@ export default function Presenter() {
                 {session.settings.hideResultsUntilReveal ? '🙈 Hidden' : '👀 Visible'}
               </CtrlButton>
               <CtrlButton onClick={() => setShowQna((v) => !v)} kbd="Q">
-                🙋 Q&amp;A {pendingQna > 0 && <motion.span animate={{ scale: [1, 1.25, 1] }} transition={{ duration: 1, repeat: Infinity }} className="chip bg-amber-400 text-ink">{pendingQna}</motion.span>}
+                🙋 Q&amp;A {pendingQna > 0 && <motion.span animate={{ scale: [1, 1.25, 1] }} transition={{ duration: 1, repeat: Infinity }} className="chip bg-gold-400 text-ink">{pendingQna}</motion.span>}
               </CtrlButton>
               <CtrlButton onClick={fullscreen} kbd="F">⛶</CtrlButton>
               <CtrlButton onClick={() => setShowControls(false)} kbd="H">Hide</CtrlButton>
-              <button className="btn min-h-10 border border-rose-400/40 bg-rose-500/15 text-sm text-rose-200 hover:bg-rose-500/30" onClick={() => setConfirmEnd(true)}>End session</button>
+              <button className="btn min-h-10 border border-terra-400/40 bg-terra-500/15 text-sm text-terra-200 hover:bg-terra-500/30" onClick={() => setConfirmEnd(true)}>End session</button>
             </div>
           </motion.footer>
         ) : (
@@ -361,21 +361,21 @@ function Lobby({ code, host, participants }) {
             initial={{ opacity: 0, y: 60, rotateX: -90 }}
             animate={{ opacity: 1, y: [0, -10, 0], rotateX: 0 }}
             transition={{ opacity: { delay: i * 0.08 }, rotateX: { delay: i * 0.08, type: 'spring' }, y: { duration: 2.4, repeat: Infinity, delay: i * 0.15, ease: 'easeInOut' } }}
-            className="grid h-[clamp(5rem,11vw,9rem)] w-[clamp(4rem,9vw,7.5rem)] place-items-center rounded-3xl font-data text-[clamp(3rem,7vw,6rem)] font-extrabold shadow-2xl"
-            style={{ backgroundImage: gradientOf(i), boxShadow: '0 20px 50px -15px rgba(236,72,153,.6)' }}
+            className="grid h-[clamp(5rem,11vw,9rem)] w-[clamp(4rem,9vw,7.5rem)] place-items-center rounded-3xl font-data text-[clamp(3rem,7vw,6rem)] font-semibold shadow-2xl"
+            style={{ backgroundImage: gradientOf(i), boxShadow: '0 20px 50px -15px rgba(42,49,38,.35)' }}
           >
             {ch}
           </motion.span>
         ))}
       </div>
       <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }} className="relative">
-        <div className="absolute -inset-1 animate-spin-slow rounded-[2rem] bg-[conic-gradient(from_0deg,#7C3AED,#EC4899,#F59E0B,#06B6D4,#7C3AED)] blur-md" />
+        <div className="absolute -inset-1 animate-spin-slow rounded-[2rem] bg-[conic-gradient(from_0deg,#5E6C52,#AD8259,#C9A66B,#6C7F75,#5E6C52)] blur-md" />
         <div className="relative rounded-[1.8rem] bg-white p-5">
-          <QRCodeSVG value={joinUrl(code)} size={210} fgColor="#0B0A1F" level="M" />
+          <QRCodeSVG value={joinUrl(code)} size={210} fgColor="#23231F" level="M" />
         </div>
       </motion.div>
       <motion.p key={participants} initial={{ scale: 1.2 }} animate={{ scale: 1 }} className="mt-8 text-2xl font-bold text-white/70">
-        <span className="text-gradient font-data text-4xl font-extrabold"><AnimatedNumber value={participants} /></span>{' '}
+        <span className="text-gradient font-data text-4xl font-semibold"><AnimatedNumber value={participants} /></span>{' '}
         {participants === 1 ? 'person has' : 'people have'} joined
       </motion.p>
       <div className="mt-4 flex -space-x-3">
@@ -432,12 +432,12 @@ function QnaBoard({ items, socket, sessionId, enabled, onError }) {
   return (
     <div className="flex h-full w-[420px] flex-col">
       <div className="border-b border-white/10 p-4">
-        <h2 className="text-lg font-extrabold">🙋 Audience Q&amp;A</h2>
-        {!enabled && <p className="text-xs text-amber-300">Q&amp;A is turned off in session settings.</p>}
+        <h2 className="text-lg font-semibold">🙋 Audience Q&amp;A</h2>
+        {!enabled && <p className="text-xs text-gold-300">Q&amp;A is turned off in session settings.</p>}
         <div className="mt-3 flex gap-1 rounded-xl bg-white/5 p-1 text-sm font-bold">
           {[['active', 'Live'], ['pending', 'Pending'], ['done', 'Done']].map(([k, label]) => (
             <button key={k} onClick={() => setFilter(k)} className={cx('relative flex-1 rounded-lg py-1.5', filter === k ? 'text-white' : 'text-white/50')}>
-              {filter === k && <motion.span layoutId="qna-filter" className="absolute inset-0 rounded-lg bg-gradient-to-r from-violet-600 to-fuchsia-500" />}
+              {filter === k && <motion.span layoutId="qna-filter" className="absolute inset-0 rounded-lg bg-gradient-to-r from-sage-600 to-olive-500" />}
               <span className="relative">{label} <span className="font-data text-xs opacity-70">{counts[k]}</span></span>
             </button>
           ))}
@@ -459,10 +459,10 @@ function QnaBoard({ items, socket, sessionId, enabled, onError }) {
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: 40, scale: 0.9 }}
               transition={{ type: 'spring', stiffness: 260, damping: 24 }}
-              className={cx('rounded-2xl border p-4', item.pinned ? 'border-amber-400/60 bg-amber-400/10 shadow-lg shadow-amber-500/10' : 'border-white/10 bg-white/5')}
+              className={cx('rounded-2xl border p-4', item.pinned ? 'border-gold-400/60 bg-gold-400/10 shadow-lg shadow-gold-500/10' : 'border-white/10 bg-white/5')}
             >
               <div className="flex gap-3">
-                <div className="flex shrink-0 flex-col items-center rounded-xl bg-gradient-to-br from-violet-600 to-pink-500 px-2.5 py-1 font-data font-extrabold">
+                <div className="flex shrink-0 flex-col items-center rounded-xl bg-gradient-to-br from-sage-600 to-sand-500 px-2.5 py-1 font-data font-semibold">
                   <span className="text-xs">▲</span>
                   <AnimatedNumber value={item.upvotes} />
                 </div>
@@ -491,7 +491,7 @@ function ModBtn({ children, danger, busy, ...props }) {
   return (
     <motion.button
       whileTap={{ scale: 0.9 }}
-      className={cx('rounded-lg border px-2.5 py-1 text-xs font-bold transition', danger ? 'border-rose-400/40 text-rose-300 hover:bg-rose-500/20' : 'border-white/15 text-white/70 hover:border-fuchsia-400 hover:text-white')}
+      className={cx('rounded-lg border px-2.5 py-1 text-xs font-bold transition', danger ? 'border-terra-400/40 text-terra-300 hover:bg-terra-500/20' : 'border-white/15 text-white/70 hover:border-olive-400 hover:text-white')}
       {...props}
     >
       {busy ? <Spinner className="h-3 w-3" /> : children}
