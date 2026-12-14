@@ -41,7 +41,8 @@ api.interceptors.response.use(
   async (error) => {
     const original = error.config;
     const status = error.response?.status;
-    const isAuthCall = original?.url?.startsWith('/auth/');
+    // Login, register and refresh must not trigger a refresh themselves.
+    const isAuthCall = /^\/auth\/(login|register|refresh)/.test(original?.url || '');
     if (status === 401 && original && !original._retry && !isAuthCall) {
       original._retry = true;
       try {

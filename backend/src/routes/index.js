@@ -11,6 +11,8 @@ import {
   createQuestionSchema,
   updateQuestionSchema,
   reorderSchema,
+  updateProfileSchema,
+  changePasswordSchema,
 } from '../validators/schemas.js';
 
 const router = Router();
@@ -21,6 +23,9 @@ router.post('/auth/login', loginLimiter, validate(loginSchema), auth.login);
 router.post('/auth/refresh', auth.refresh);
 router.post('/auth/logout', auth.logout);
 router.get('/auth/me', requireAuth, auth.me);
+router.patch('/auth/me', requireAuth, validate(updateProfileSchema), auth.updateMe);
+router.post('/auth/password', requireAuth, validate(changePasswordSchema), auth.changePassword);
+router.get('/auth/profile', requireAuth, auth.profile);
 
 /* public join */
 router.get('/join/:code', joinLimiter, s.lookupJoinCode);

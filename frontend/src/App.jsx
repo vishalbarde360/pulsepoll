@@ -15,6 +15,7 @@ const Builder = lazy(() => import('./pages/Builder'));
 const Presenter = lazy(() => import('./pages/Presenter'));
 const Summary = lazy(() => import('./pages/Summary'));
 const Play = lazy(() => import('./pages/Play'));
+const Profile = lazy(() => import('./pages/Profile'));
 
 function RequireAuth({ children }) {
   const status = useAuth((s) => s.status);
@@ -51,6 +52,7 @@ export default function App() {
           <Route path="/sessions/:id/edit" element={<RequireAuth><Builder /></RequireAuth>} />
           <Route path="/sessions/:id/present" element={<RequireAuth><Presenter /></RequireAuth>} />
           <Route path="/sessions/:id/summary" element={<RequireAuth><Summary /></RequireAuth>} />
+          <Route path="/profile" element={<RequireAuth><Profile /></RequireAuth>} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>

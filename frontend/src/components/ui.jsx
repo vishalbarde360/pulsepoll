@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { api } from '../lib/api';
@@ -214,11 +214,33 @@ export function HostHeader({ children }) {
   const user = useAuth((s) => s.user);
   const clear = useAuth((s) => s.clear);
   const navigate = useNavigate();
+  const [open, setOpen] = useState(false);
+  const menuRef = useRef(null);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const close = (e) => {
+      if (e.type === 'keydown' ? e.key === 'Escape' : !menuRef.current?.contains(e.target)) setOpen(false);
+    };
+    window.addEventListener('mousedown', close);
+    window.addEventListener('keydown', close);
+    return () => {
+      window.removeEventListener('mousedown', close);
+      window.removeEventListener('keydown', close);
+    };
+  }, [open]);
+
   const logout = async () => {
     try { await api.post('/auth/logout'); } catch { /* ignore */ }
     clear();
     navigate('/');
   };
+
+  const items = [
+    { to: '/profile', icon: 'user', label: 'My profile' },
+    { to: '/dashboard', icon: 'layout', label: 'Dashboard' },
+  ];
+
   return (
     <motion.header
       initial={{ y: -60, opacity: 0 }}
@@ -231,15 +253,52 @@ export function HostHeader({ children }) {
           <Logo to="/dashboard" />
           {children}
         </div>
-        <div className="flex items-center gap-2">
-          <div className="hidden items-center gap-2.5 rounded-full border hairline bg-cream-50 py-1 pl-1 pr-3.5 sm:flex">
-            <Avatar name={user?.name} className="h-7 w-7 text-[10px]" />
-            <span className="text-sm font-medium text-ink-700">{user?.name?.split(' ')[0]}</span>
-          </div>
-          <button className="btn btn-ghost min-h-9 px-3" onClick={logout} aria-label="Log out">
-            <Icon name="logout" className="h-4 w-4" />
-            <span className="hidden sm:inline">Log out</span>
+        <div ref={menuRef} className="relative">
+          <button
+            onClick={() => setOpen((v) => !v)}
+            aria-haspopup="menu"
+            aria-expanded={open}
+            className={cx('flex items-center gap-2.5 rounded-full border py-1 pl-1 pr-3 transition', open ? 'border-ink-900 bg-cream-50' : 'hairline bg-cream-50 hover:border-ink-900/30')}
+          >
+            <Avatar name={user?.name} className="h-8 w-8 text-[11px]" />
+            <span className="hidden text-sm font-medium text-ink-700 sm:inline">{user?.name?.split(' ')[0]}</span>
+            <motion.span animate={{ rotate: open ? 180 : 0 }} className="text-ink-400">
+              <Icon name="arrowDown" className="h-3.5 w-3.5" />
+            </motion.span>
           </button>
+          <AnimatePresence>
+            {open && (
+              <motion.div
+                role="menu"
+                initial={{ opacity: 0, y: -8, scale: 0.96 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -6, scale: 0.97 }}
+                transition={{ duration: 0.18, ease: 'easeOut' }}
+                className="absolute right-0 mt-2 w-64 origin-top-right overflow-hidden rounded-3xl border hairline bg-cream-50 p-2 shadow-[0_30px_60px_-25px_rgba(15,17,14,0.45)]"
+              >
+                <div className="flex items-center gap-3 rounded-2xl bg-ink-900 p-3 text-cream-50">
+                  <Avatar name={user?.name} tone="sage" className="h-10 w-10 text-xs" />
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-semibold">{user?.name}</p>
+                    <p className="truncate text-xs text-cream-50/55">{user?.email}</p>
+                  </div>
+                </div>
+                <div className="mt-2 space-y-0.5">
+                  {items.map((it, i) => (
+                    <motion.div key={it.to} initial={{ opacity: 0, x: -6 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.04 * (i + 1) }}>
+                      <Link to={it.to} role="menuitem" onClick={() => setOpen(false)} className="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-medium text-ink-700 transition hover:bg-ink-900/5 hover:text-ink-900">
+                        <Icon name={it.icon} className="h-4 w-4 text-ink-400" /> {it.label}
+                      </Link>
+                    </motion.div>
+                  ))}
+                  <div className="my-1 h-px bg-ink-900/[0.06]" />
+                  <button role="menuitem" onClick={logout} className="flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-sm font-medium text-ink-700 transition hover:bg-ink-900 hover:text-cream-50">
+                    <Icon name="logout" className="h-4 w-4" /> Log out
+                  </button>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       </div>
     </motion.header>
