@@ -26,16 +26,16 @@
   --color-ink-900: #181b17;
   --color-ink-950: #0f110e;
 
-  --color-sage-50: #f4f7f0;
-  --color-sage-100: #e7eedd;
-  --color-sage-200: #d2dfc0;
-  --color-sage-300: #bacc9f;
-  --color-sage-400: #a3b888;
-  --color-sage-500: #8aa06e;
-  --color-sage-600: #6e8456;
-  --color-sage-700: #566845;
-  --color-sage-800: #445237;
-  --color-sage-900: #36412d;
+  --color-sage-50: #eef5f1;
+  --color-sage-100: #d6e8dd;
+  --color-sage-200: #add1bc;
+  --color-sage-300: #7fb597;
+  --color-sage-400: #4f9572;
+  --color-sage-500: #2f7752;
+  --color-sage-600: #205c3c;
+  --color-sage-700: #1a4b31;
+  --color-sage-800: #153c28;
+  --color-sage-900: #10301f;
 
   --color-cream-50: #fbfaf6;
   --color-cream-100: #f5f2ea;
@@ -94,7 +94,7 @@
     font-feature-settings: "ss01", "cv11";
   }
   h1, h2, h3 { letter-spacing: -0.035em; }
-  ::selection { background: var(--color-sage-300); color: var(--color-ink-950); }
+  ::selection { background: var(--color-sage-600); color: var(--color-cream-50); }
   :focus-visible { outline: 2px solid var(--color-sage-500); outline-offset: 3px; }
   ::-webkit-scrollbar { width: 10px; height: 10px; }
   ::-webkit-scrollbar-thumb { background: var(--color-ink-200); border-radius: 99px; border: 3px solid transparent; background-clip: content-box; }
@@ -131,14 +131,14 @@
   }
   /* Raised sage accent (the one coloured surface) */
   .neu-sage {
-    background: linear-gradient(145deg, #b2c697, #93a77a);
-    color: var(--color-ink-950);
-    box-shadow: 6px 6px 14px var(--neu-dark), -6px -6px 14px var(--neu-light), inset 1px 1px 1px rgba(255, 255, 255, 0.35);
+    background: linear-gradient(145deg, #2a7049, #1a4b31);
+    color: var(--color-cream-50);
+    box-shadow: 6px 6px 14px var(--neu-dark), -6px -6px 14px var(--neu-light), inset 1px 1px 1px rgba(255, 255, 255, 0.18);
   }
   .neu-sage-inset {
-    background: #9db283;
-    color: var(--color-ink-950);
-    box-shadow: inset 4px 4px 9px rgba(74, 92, 56, 0.45), inset -4px -4px 9px rgba(210, 228, 186, 0.55);
+    background: #1c5135;
+    color: var(--color-cream-50);
+    box-shadow: inset 4px 4px 9px rgba(6, 24, 15, 0.55), inset -4px -4px 9px rgba(70, 140, 100, 0.45);
   }
   .neu-press {
     transition: box-shadow 0.25s ease, transform 0.25s ease;
@@ -155,19 +155,19 @@
   }
   .btn-primary,
   .btn-accent {
-    background: linear-gradient(145deg, #b2c697, #93a77a);
-    color: var(--color-ink-950);
-    box-shadow: 6px 6px 14px var(--neu-dark), -6px -6px 14px var(--neu-light), inset 1px 1px 1px rgba(255, 255, 255, 0.35);
+    background: linear-gradient(145deg, #2a7049, #1a4b31);
+    color: var(--color-cream-50);
+    box-shadow: 6px 6px 14px var(--neu-dark), -6px -6px 14px var(--neu-light), inset 1px 1px 1px rgba(255, 255, 255, 0.18);
   }
   .btn-primary:hover,
   .btn-accent:hover {
     transform: translateY(-1px);
-    box-shadow: 9px 9px 18px var(--neu-dark), -9px -9px 18px var(--neu-light), inset 1px 1px 1px rgba(255, 255, 255, 0.35);
+    box-shadow: 9px 9px 18px var(--neu-dark), -9px -9px 18px var(--neu-light), inset 1px 1px 1px rgba(255, 255, 255, 0.18);
   }
   .btn-primary:active,
   .btn-accent:active {
     transform: translateY(0);
-    box-shadow: inset 4px 4px 9px rgba(74, 92, 56, 0.45), inset -4px -4px 9px rgba(210, 228, 186, 0.55);
+    box-shadow: inset 4px 4px 9px rgba(6, 24, 15, 0.55), inset -4px -4px 9px rgba(70, 140, 100, 0.45);
   }
   .btn-secondary,
   .btn-light,
@@ -208,7 +208,7 @@
     box-shadow: inset 5px 5px 10px var(--neu-dark), inset -5px -5px 10px var(--neu-light);
   }
   .input:focus {
-    box-shadow: inset 5px 5px 10px var(--neu-dark), inset -5px -5px 10px var(--neu-light), 0 0 0 2px rgba(163, 184, 136, 0.75);
+    box-shadow: inset 5px 5px 10px var(--neu-dark), inset -5px -5px 10px var(--neu-light), 0 0 0 2px rgba(79, 149, 114, 0.75);
   }
   .label { @apply mb-2 block text-[13px] font-semibold text-ink-700; }
   .chip { @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em]; }

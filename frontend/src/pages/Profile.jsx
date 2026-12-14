@@ -169,7 +169,7 @@ export default function Profile() {
               <Spotlight className="neu-sage flex-1 rounded-3xl">
                 <div className="p-7">
                   <Icon name="trophy" className="h-6 w-6" />
-                  <p className="mt-5 text-sm text-ink-800/70">Biggest audience</p>
+                  <p className="mt-5 text-sm text-cream-50/70">Biggest audience</p>
                   {stats.biggestSession ? (
                     <>
                       <p className="mt-1 line-clamp-2 text-xl font-semibold">{stats.biggestSession.title}</p>

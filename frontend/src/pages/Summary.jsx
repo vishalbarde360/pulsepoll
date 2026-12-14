@@ -92,9 +92,9 @@ export default function Summary() {
         <motion.div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4" variants={stagger(0.08, 0.2)} initial="hidden" animate="show">
           {tiles.map((t, i) => (
             <motion.div key={t.label} variants={fadeUp} whileHover={{ y: -4 }} className={cx('rounded-3xl p-6', i === 0 ? 'neu-lg' : i === 1 ? 'neu-sage' : 'card')}>
-              <Icon name={t.icon} className={cx('h-5 w-5', i === 0 ? 'text-sage-700' : i === 1 ? 'text-ink-900' : 'text-ink-400')} />
+              <Icon name={t.icon} className={cx('h-5 w-5', i === 0 ? 'text-sage-700' : i === 1 ? 'text-cream-50' : 'text-ink-400')} />
               <p className="mt-6 font-data text-4xl font-semibold tracking-tight"><AnimatedNumber value={t.value} /></p>
-              <p className={cx('mt-1 text-sm', i === 0 ? 'text-ink-500' : i === 1 ? 'text-ink-800/70' : 'text-ink-500')}>{t.label}</p>
+              <p className={cx('mt-1 text-sm', i === 0 ? 'text-ink-500' : i === 1 ? 'text-cream-50/70' : 'text-ink-500')}>{t.label}</p>
             </motion.div>
           ))}
         </motion.div>
